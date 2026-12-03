@@ -239,8 +239,10 @@ ul.fix li::marker { content: "✓ "; color: var(--c); font-weight: 700; }
 .meta > div { display: flex; flex-direction: column; gap: .5mm; }
 .meta .k { font-size: 5.2pt; font-weight: 700; text-transform: uppercase; letter-spacing: .04em; color: #6e7781; }
 .meta .v { font-size: 5.6pt; color: #1f2328; line-height: 1.15; white-space: nowrap; }
-.dots { display: inline-flex; gap: .7mm; vertical-align: middle; }
-.dots i { width: 2.2mm; height: 2.2mm; border-radius: 50%; border: 0.25mm solid var(--c); }
+.dots { display: inline-flex; gap: .7mm; vertical-align: middle; flex: none; white-space: nowrap; }
+.dots i { flex: none; width: 2.2mm; height: 2.2mm; border-radius: 50%; border: 0.25mm solid var(--c); }
+.intro .legend .dots { gap: 1mm; margin-right: 1.2mm; }
+.intro .legend .dots i { width: 2.8mm; height: 2.8mm; border-width: 0.35mm; }
 .dots i.on { background: var(--c); }
 .typ { font-size: 5.8pt; font-weight: 700; border-radius: 1mm; padding: .5mm 1.2mm; align-self: flex-start; margin-top: .3mm; }
 .typ.generativ { background: #f3e8ff; color: #6b21a8; }
