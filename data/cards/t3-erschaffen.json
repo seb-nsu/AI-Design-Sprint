@@ -1,0 +1,271 @@
+{
+  "TXT": [
+    {
+      "name": "Texte entwerfen",
+      "text": "Die KI schreibt aus wenigen Stichpunkten einen ersten Entwurf, etwa eine E-Mail, einen Bericht oder einen Beitrag. Der Mensch prüft und verfeinert ihn.",
+      "cases": [
+        ["Angebote schreiben", "Aus Notizen des Kundentermins entsteht ein Angebotsentwurf."],
+        ["Stellenanzeigen", "Die Personalabteilung erhält einen Entwurf, der zur Arbeitgebermarke passt."],
+        ["Pressemitteilungen", "Die Kommunikation startet mit einem Rohtext statt mit einem leeren Blatt."]
+      ]
+    },
+    {
+      "name": "Texte umschreiben und anpassen",
+      "text": "Die KI formuliert vorhandene Texte für einen anderen Zweck um, etwa kürzer, förmlicher, freundlicher oder für eine andere Zielgruppe.",
+      "cases": [
+        ["Ein Inhalt, viele Kanäle", "Aus einem Blogartikel entstehen Post, Newsletter-Teaser und Kurzmeldung."],
+        ["Tonalität im Service", "Antworten an verärgerte Kunden werden empathischer formuliert."],
+        ["Fachtext für Laien", "Technische Produktinformationen werden für Endkunden verständlich."]
+      ]
+    },
+    {
+      "name": "Antworten vorschlagen",
+      "text": "Die KI liest eine eingehende Nachricht und schlägt eine passende Antwort vor, die man übernehmen, anpassen oder verwerfen kann.",
+      "cases": [
+        ["Kundenservice", "Die Servicekraft erhält einen fertigen Antwortvorschlag inklusive Kundendaten."],
+        ["Bewertungen beantworten", "Hotels antworten persönlich auf viele Online-Rezensionen."],
+        ["Interne Anfragen", "Wiederkehrende Fragen an Einkauf oder IT werden schneller beantwortet."]
+      ]
+    },
+    {
+      "name": "Produkt- und Werbetexte erstellen",
+      "text": "Die KI schreibt aus Produktdaten verkaufsstarke Beschreibungen, Überschriften und Werbetexte, auch in vielen Varianten zum Testen.",
+      "cases": [
+        ["Onlineshop", "Tausende Artikel erhalten einzigartige, suchmaschinenfreundliche Beschreibungen."],
+        ["Anzeigenvarianten", "Das Marketing testet zehn Überschriften statt zwei."],
+        ["Immobilienexposés", "Aus Eckdaten und Fotos entsteht ein ansprechender Exposé-Text."]
+      ]
+    },
+    {
+      "name": "Im Dialog beraten",
+      "text": "Die KI führt ein Gespräch in natürlicher Sprache, stellt Rückfragen und hilft Schritt für Schritt weiter, rund um die Uhr. Fachbegriff: Conversational AI.",
+      "cases": [
+        ["Produktberatung", "Der Assistent fragt nach dem Einsatzzweck und empfiehlt das passende Modell."],
+        ["Erste Hilfe bei IT-Problemen", "Mitarbeitende lösen einfache Probleme selbst, bevor ein Ticket entsteht."],
+        ["Terminbuchung", "Patienten vereinbaren im Chat einen Termin, auch am Wochenende."]
+      ]
+    },
+    {
+      "name": "Protokolle und Berichte erstellen",
+      "text": "Die KI macht aus Gesprächen, Daten oder Notizen fertige Protokolle, Berichte oder Statusmeldungen in einem festen Format.",
+      "cases": [
+        ["Meeting-Protokoll", "Beschlüsse und Aufgaben mit Verantwortlichen stehen direkt nach dem Termin fest."],
+        ["Pflegedokumentation", "Pflegekräfte sprechen kurz ein, der Bericht entsteht strukturiert."],
+        ["Projektstatus", "Aus dem Aufgabenboard entsteht der wöchentliche Statusbericht."]
+      ]
+    },
+    {
+      "name": "Ideen sammeln",
+      "text": "Die KI liefert in kurzer Zeit viele Ideen, Blickwinkel und Varianten zu einer Fragestellung, als Anstoß für das Team, nicht als fertige Lösung.",
+      "cases": [
+        ["Workshops", "Das Team startet mit 30 Ideen und wählt die besten aus."],
+        ["Kampagnenkonzepte", "Die Agentur erhält ungewöhnliche Ansätze für eine Kampagne."],
+        ["Produktnamen", "Für ein neues Produkt entstehen Namensvorschläge samt Begründung."]
+      ]
+    },
+    {
+      "name": "Lern- und Schulungsinhalte erstellen",
+      "text": "Die KI erstellt aus vorhandenem Wissen Lernmaterial wie Erklärungen, Übungsaufgaben, Quizfragen oder Lernpfade.",
+      "cases": [
+        ["Onboarding", "Aus dem Handbuch entsteht ein Einführungskurs mit Wissenstest."],
+        ["Produktschulungen", "Der Vertrieb erhält zu jeder neuen Funktion kurze Lerneinheiten."],
+        ["Prüfungsvorbereitung", "Auszubildende üben mit automatisch erstellten Testfragen."]
+      ]
+    },
+    {
+      "name": "Texte prüfen und verbessern",
+      "text": "Die KI liest Texte gegen und schlägt Verbesserungen vor: Rechtschreibung, Verständlichkeit, Stil, Einhaltung von Vorgaben oder fehlende Argumente.",
+      "cases": [
+        ["Unternehmenssprache", "Texte werden auf Einhaltung der Markenrichtlinien geprüft."],
+        ["Verträge", "Das System weist auf unklare Formulierungen und fehlende Klauseln hin."],
+        ["Förderanträge", "Der Antrag wird vor dem Einreichen auf Lücken und Widersprüche geprüft."]
+      ]
+    }
+  ],
+  "COD": [
+    {
+      "name": "Code schreiben",
+      "text": "Die KI schreibt aus einer Beschreibung in normaler Sprache funktionierenden Programmcode. Entwickler prüfen und übernehmen ihn.",
+      "cases": [
+        ["Softwareentwicklung", "Wiederkehrende Bausteine entstehen in Minuten statt Stunden."],
+        ["Prototypen", "Eine Idee ist schon am Nachmittag als klickbarer Entwurf zu sehen."],
+        ["Fachabteilungen", "Kleine Auswertungen oder Skripte entstehen ohne Programmierkenntnisse."]
+      ]
+    },
+    {
+      "name": "Code erklären und dokumentieren",
+      "text": "Die KI liest bestehenden Code und erklärt verständlich, was er tut. Sie kann daraus auch Dokumentation erstellen.",
+      "cases": [
+        ["Altsysteme verstehen", "Das Team versteht alten Code, dessen Entwickler das Unternehmen verlassen haben."],
+        ["Einarbeitung", "Neue Entwickler finden sich schneller in einem großen Projekt zurecht."],
+        ["Dokumentation", "Technische Doku bleibt aktuell, weil sie aus dem Code erzeugt wird."]
+      ]
+    },
+    {
+      "name": "Fehler finden und beheben",
+      "text": "Die KI analysiert Fehlermeldungen und Code, findet die wahrscheinliche Ursache und schlägt eine Korrektur vor.",
+      "cases": [
+        ["Störungsbehebung", "Bei Produktionsfehlern liegt schneller eine Ursache auf dem Tisch."],
+        ["Code-Review", "Vor dem Zusammenführen werden typische Fehler und Sicherheitslücken markiert."],
+        ["Support für Fachanwender", "Fehler in Tabellenformeln oder Makros werden erklärt und behoben."]
+      ]
+    },
+    {
+      "name": "Tests erzeugen",
+      "text": "Die KI schreibt automatische Tests, die prüfen, ob Software richtig funktioniert, und deckt dabei auch Grenzfälle ab.",
+      "cases": [
+        ["Qualitätssicherung", "Neue Funktionen kommen direkt mit passenden Tests."],
+        ["Altcode absichern", "Bevor alter Code geändert wird, sichern Tests das bisherige Verhalten ab."],
+        ["Testdaten", "Realistische, aber erfundene Testdaten schützen echte Kundendaten."]
+      ]
+    },
+    {
+      "name": "Code übersetzen und modernisieren",
+      "text": "Die KI überträgt Programme von einer Programmiersprache in eine andere oder von einer veralteten auf eine aktuelle Technik.",
+      "cases": [
+        ["Legacy-Modernisierung", "Alte Großrechnerprogramme werden in eine moderne Sprache überführt."],
+        ["Plattformwechsel", "Eine Anwendung wird für eine neue Cloud-Umgebung angepasst."],
+        ["Updates", "Veraltete Bibliotheken werden im ganzen Projekt ersetzt."]
+      ]
+    },
+    {
+      "name": "Datenabfragen und Formeln erstellen",
+      "text": "Die KI baut aus einer Frage in Alltagssprache die passende Datenbankabfrage, Tabellenformel oder Automatisierungsregel.",
+      "cases": [
+        ["Controlling", "„Umsatz pro Kunde im Vorjahresvergleich“ wird zur fertigen Formel."],
+        ["Datenanalyse", "Analysten schreiben komplexe Datenbankabfragen schneller."],
+        ["Büroautomatisierung", "Wiederkehrende Tabellenaufgaben werden per Makro automatisiert."]
+      ]
+    }
+  ],
+  "MED": [
+    {
+      "name": "Bilder aus Beschreibungen erzeugen",
+      "text": "Die KI erstellt aus einer Textbeschreibung ein neues Bild, etwa eine Illustration, ein Foto-ähnliches Motiv oder eine Skizze. Rechte und Kennzeichnung sind zu beachten.",
+      "cases": [
+        ["Moodboards", "Das Designteam visualisiert Ideen, bevor ein Fotoshooting geplant wird."],
+        ["Präsentationen", "Passende Illustrationen entstehen ohne Bilddatenbank."],
+        ["Kampagnenentwürfe", "Mehrere Bildwelten werden vor der Produktion getestet."]
+      ]
+    },
+    {
+      "name": "Bilder bearbeiten und erweitern",
+      "text": "Die KI verändert vorhandene Bilder auf Zuruf: Hintergründe tauschen, Objekte entfernen, Bilder erweitern oder die Auflösung verbessern.",
+      "cases": [
+        ["Produktfotos", "Artikel werden freigestellt und vor passende Hintergründe gesetzt."],
+        ["Formatanpassung", "Ein Motiv wird für Banner, Story und Plakat passend erweitert."],
+        ["Archivbilder", "Alte, unscharfe Fotos werden für neue Publikationen aufgewertet."]
+      ]
+    },
+    {
+      "name": "Stimmen und Sprache erzeugen",
+      "text": "Die KI liest Texte mit natürlich klingender Stimme vor, in vielen Sprachen und Sprechweisen. Fachbegriff: Text-to-Speech.",
+      "cases": [
+        ["Schulungsvideos", "Erklärvideos werden ohne Tonstudio vertont und leicht aktualisiert."],
+        ["Telefonansagen", "Ansagen sind schnell geändert, wenn sich Öffnungszeiten ändern."],
+        ["Barrierefreiheit", "Artikel und Dokumente stehen auch als Audioversion bereit."]
+      ]
+    },
+    {
+      "name": "Videos erzeugen",
+      "text": "Die KI erstellt kurze Videoclips aus Text, Bildern oder Präsentationen, bis hin zu Erklärvideos mit virtuellen Sprechern.",
+      "cases": [
+        ["Produktvideos", "Aus Produktbildern entstehen kurze Clips für soziale Medien."],
+        ["Interne Kommunikation", "Die Geschäftsleitung verschickt Updates als Video in mehreren Sprachen."],
+        ["Storyboards", "Werbespots werden als bewegter Entwurf getestet, bevor gedreht wird."]
+      ]
+    },
+    {
+      "name": "Musik und Klänge erzeugen",
+      "text": "Die KI komponiert Hintergrundmusik, Jingles oder Soundeffekte passend zu Stimmung, Länge und Einsatzzweck.",
+      "cases": [
+        ["Videoproduktion", "Jedes Video erhält lizenzfreie Musik in passender Länge."],
+        ["Markenklang", "Für eine Marke entstehen Varianten eines akustischen Logos."],
+        ["Wartemusik", "Die Hotline erhält eine eigene, zur Marke passende Warteschleife."]
+      ]
+    },
+    {
+      "name": "Designs und Layouts vorschlagen",
+      "text": "Die KI erstellt Entwürfe für Präsentationen, Webseiten, Apps oder Drucksachen und hält sich dabei an vorgegebene Farben, Schriften und Regeln.",
+      "cases": [
+        ["Präsentationen", "Aus einer Gliederung entsteht ein gestaltetes Foliendeck im Firmendesign."],
+        ["App-Entwürfe", "Das Produktteam testet mehrere Bildschirmentwürfe mit Nutzern."],
+        ["Werbemittel", "Ein Plakatentwurf wird automatisch in viele Formate übertragen."]
+      ]
+    },
+    {
+      "name": "3D-Modelle und Varianten erzeugen",
+      "text": "Die KI erzeugt dreidimensionale Modelle oder schlägt technische Formen vor, die bestimmte Anforderungen erfüllen. Fachbegriff: Generatives Design.",
+      "cases": [
+        ["Leichtbau", "Bauteile werden mit weniger Material bei gleicher Stabilität entworfen."],
+        ["Produktvisualisierung", "Kunden sehen Produktvarianten in 3D, bevor sie gefertigt werden."],
+        ["Architektur", "Erste Gebäudeentwürfe entstehen aus Grundstück und Vorgaben."]
+      ]
+    }
+  ],
+  "AGT": [
+    {
+      "name": "Mehrstufige Aufgaben erledigen",
+      "text": "Die KI zerlegt ein Ziel in einzelne Schritte und arbeitet sie nacheinander ab, prüft Zwischenergebnisse und passt ihr Vorgehen an. Fachbegriff: KI-Agent.",
+      "cases": [
+        ["Marktrecherche", "Der Agent sammelt Informationen zu zehn Wettbewerbern und erstellt eine Vergleichstabelle."],
+        ["Reiseplanung", "Flug, Hotel und Termine werden passend zur Reiserichtlinie vorgeschlagen."],
+        ["Angebotsvergleich", "Der Agent holt Angebote ein, vergleicht sie und bereitet eine Entscheidung vor."]
+      ]
+    },
+    {
+      "name": "Software bedienen",
+      "text": "Die KI bedient Programme, Websites oder Formulare so, wie ein Mensch es tun würde, also klicken, tippen und navigieren, auch in Systemen ohne Schnittstelle.",
+      "cases": [
+        ["Altsysteme", "Daten werden zwischen Systemen übertragen, die nicht miteinander verbunden sind."],
+        ["Behördenportale", "Wiederkehrende Meldungen werden automatisch eingetragen."],
+        ["Softwaretests", "Neue Versionen werden wie von echten Nutzern durchgeklickt."]
+      ]
+    },
+    {
+      "name": "Werkzeuge und Systeme verknüpfen",
+      "text": "Die KI ruft selbstständig andere Systeme auf, etwa Kalender, CRM oder Datenbanken, und kombiniert deren Ergebnisse, um eine Aufgabe zu lösen.",
+      "cases": [
+        ["Terminkoordination", "Freie Zeiten mehrerer Personen werden gefunden und Einladungen verschickt."],
+        ["Kundenanfragen", "Der Assistent prüft Bestellstatus, Lager und Versand in einem Schritt."],
+        ["Reporting", "Zahlen aus mehreren Systemen werden zu einem Bericht zusammengeführt."]
+      ]
+    },
+    {
+      "name": "Vorgänge vorab bearbeiten",
+      "text": "Die KI bereitet Fälle so vor, dass ein Mensch nur noch entscheiden muss: Sie sammelt Informationen, prüft Regeln und schlägt ein Ergebnis vor.",
+      "cases": [
+        ["Schadenregulierung", "Einfache Schäden sind fertig vorbereitet, die Sachbearbeiterin gibt nur frei."],
+        ["Reisekostenabrechnung", "Belege werden geprüft, zugeordnet und zur Freigabe vorgelegt."],
+        ["Bewerbermanagement", "Unterlagen werden vollständig aufbereitet, die Auswahl trifft das Team."]
+      ]
+    },
+    {
+      "name": "Mehrere KI-Helfer zusammenarbeiten lassen",
+      "text": "Mehrere spezialisierte KI-Agenten teilen sich eine Aufgabe, etwa einer recherchiert, einer schreibt und einer prüft, und stimmen sich untereinander ab.",
+      "cases": [
+        ["Content-Produktion", "Recherche, Entwurf und Faktencheck laufen als abgestimmte Kette."],
+        ["Softwareentwicklung", "Ein Agent schreibt Code, ein anderer testet und meldet Fehler zurück."],
+        ["Ausschreibungen", "Agenten bearbeiten technische, rechtliche und kaufmännische Teile parallel."]
+      ]
+    },
+    {
+      "name": "Persönlich assistieren",
+      "text": "Die KI unterstützt eine einzelne Person im Arbeitsalltag, behält Aufgaben, E-Mails und Termine im Blick und erinnert an Wichtiges.",
+      "cases": [
+        ["Tagesbriefing", "Jeden Morgen gibt es eine Übersicht über Termine, offene Punkte und wichtige Mails."],
+        ["Besprechungsvorbereitung", "Vor jedem Kundentermin liegen die relevanten Infos bereit."],
+        ["Nachfassen", "Die KI erinnert an zugesagte Rückmeldungen und schlägt Texte dafür vor."]
+      ]
+    },
+    {
+      "name": "Physische Abläufe steuern",
+      "text": "Die KI steuert Maschinen, Roboter oder Fahrzeuge in der realen Welt und reagiert dabei auf das, was ihre Sensoren wahrnehmen.",
+      "cases": [
+        ["Intralogistik", "Fahrerlose Transportsysteme bringen Material selbstständig an die Linie."],
+        ["Kommissionierung", "Roboter greifen unterschiedliche Artikel aus Behältern."],
+        ["Landwirtschaft", "Maschinen erkennen Unkraut und behandeln nur die betroffenen Stellen."]
+      ]
+    }
+  ]
+}

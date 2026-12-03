@@ -1,0 +1,14 @@
+{
+  "name": "ai-design-sprint-karten",
+  "private": true,
+  "type": "module",
+  "description": "KI-Fähigkeitskarten und Ethik-Karten für den AI Design Sprint",
+  "scripts": {
+    "build": "node scripts/build.mjs",
+    "check": "node scripts/build.mjs --check",
+    "pdf": "node scripts/build.mjs --pdf"
+  },
+  "devDependencies": {
+    "playwright": "^1.47.0"
+  }
+}
