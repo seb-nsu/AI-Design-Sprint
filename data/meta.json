@@ -1,0 +1,758 @@
+{
+ "legend": {
+  "aufwand": {
+   "1": "Sofort nutzbar (Standard-Tool)",
+   "2": "Anpassung nötig (z. B. eigene Wissensbasis oder Schnittstelle anbinden)",
+   "3": "Individuelles KI-Projekt (Modell trainieren, tief integrieren)"
+  },
+  "daten": {
+   "1": "Keine eigenen Daten nötig",
+   "2": "Eigene Dokumente, Texte oder Beispiele",
+   "3": "Große historische Datenbestände oder Sensordaten"
+  },
+  "typ": {
+   "analytisch": "Analytische KI: erkennt, bewertet, sagt vorher",
+   "generativ": "Generative KI: erzeugt Inhalte oder handelt"
+  },
+  "hinweis": "Die Einstufung beschreibt einen typischen Einstieg. Je nach Unternehmen, vorhandenen Werkzeugen und Anspruch kann sie abweichen."
+ },
+ "cards": {
+  "CV-01": {
+   "aufwand": 2,
+   "daten": 2,
+   "typ": "analytisch",
+   "ethik": []
+  },
+  "CV-02": {
+   "aufwand": 2,
+   "daten": 2,
+   "typ": "analytisch",
+   "ethik": []
+  },
+  "CV-03": {
+   "aufwand": 3,
+   "daten": 3,
+   "typ": "analytisch",
+   "ethik": [
+    "ZUV-3"
+   ]
+  },
+  "CV-04": {
+   "aufwand": 2,
+   "daten": 1,
+   "typ": "analytisch",
+   "ethik": [
+    "DAT-4",
+    "KON-4",
+    "FAI-2"
+   ]
+  },
+  "CV-05": {
+   "aufwand": 1,
+   "daten": 1,
+   "typ": "analytisch",
+   "ethik": []
+  },
+  "CV-06": {
+   "aufwand": 3,
+   "daten": 2,
+   "typ": "analytisch",
+   "ethik": [
+    "DAT-4",
+    "KON-4"
+   ]
+  },
+  "CV-07": {
+   "aufwand": 3,
+   "daten": 3,
+   "typ": "analytisch",
+   "ethik": []
+  },
+  "CV-08": {
+   "aufwand": 2,
+   "daten": 1,
+   "typ": "analytisch",
+   "ethik": [
+    "DAT-4"
+   ]
+  },
+  "CV-09": {
+   "aufwand": 2,
+   "daten": 1,
+   "typ": "analytisch",
+   "ethik": []
+  },
+  "CV-10": {
+   "aufwand": 1,
+   "daten": 1,
+   "typ": "generativ",
+   "ethik": [
+    "ZUV-1"
+   ]
+  },
+  "AUD-01": {
+   "aufwand": 1,
+   "daten": 1,
+   "typ": "analytisch",
+   "ethik": [
+    "DAT-1"
+   ]
+  },
+  "AUD-02": {
+   "aufwand": 1,
+   "daten": 1,
+   "typ": "analytisch",
+   "ethik": [
+    "DAT-1",
+    "KON-4"
+   ]
+  },
+  "AUD-03": {
+   "aufwand": 2,
+   "daten": 2,
+   "typ": "analytisch",
+   "ethik": [
+    "KON-4",
+    "DAT-4"
+   ]
+  },
+  "AUD-04": {
+   "aufwand": 3,
+   "daten": 3,
+   "typ": "analytisch",
+   "ethik": []
+  },
+  "AUD-05": {
+   "aufwand": 2,
+   "daten": 1,
+   "typ": "analytisch",
+   "ethik": []
+  },
+  "AUD-06": {
+   "aufwand": 1,
+   "daten": 1,
+   "typ": "generativ",
+   "ethik": [
+    "ZUV-1"
+   ]
+  },
+  "NLP-01": {
+   "aufwand": 2,
+   "daten": 2,
+   "typ": "analytisch",
+   "ethik": []
+  },
+  "NLP-02": {
+   "aufwand": 1,
+   "daten": 1,
+   "typ": "analytisch",
+   "ethik": []
+  },
+  "NLP-03": {
+   "aufwand": 2,
+   "daten": 2,
+   "typ": "analytisch",
+   "ethik": [
+    "KON-4",
+    "FAI-3"
+   ]
+  },
+  "NLP-04": {
+   "aufwand": 1,
+   "daten": 1,
+   "typ": "generativ",
+   "ethik": [
+    "ZUV-1"
+   ]
+  },
+  "NLP-05": {
+   "aufwand": 1,
+   "daten": 1,
+   "typ": "generativ",
+   "ethik": [
+    "ZUV-1"
+   ]
+  },
+  "NLP-06": {
+   "aufwand": 2,
+   "daten": 2,
+   "typ": "analytisch",
+   "ethik": []
+  },
+  "NLP-07": {
+   "aufwand": 1,
+   "daten": 2,
+   "typ": "generativ",
+   "ethik": [
+    "ZUV-1",
+    "DAT-2"
+   ]
+  },
+  "NLP-08": {
+   "aufwand": 1,
+   "daten": 2,
+   "typ": "analytisch",
+   "ethik": []
+  },
+  "NLP-09": {
+   "aufwand": 1,
+   "daten": 1,
+   "typ": "generativ",
+   "ethik": [
+    "ZUV-1"
+   ]
+  },
+  "NLP-10": {
+   "aufwand": 2,
+   "daten": 2,
+   "typ": "analytisch",
+   "ethik": [
+    "FAI-2",
+    "TRA-4"
+   ]
+  },
+  "DOK-01": {
+   "aufwand": 2,
+   "daten": 2,
+   "typ": "analytisch",
+   "ethik": []
+  },
+  "DOK-02": {
+   "aufwand": 1,
+   "daten": 2,
+   "typ": "analytisch",
+   "ethik": []
+  },
+  "DOK-03": {
+   "aufwand": 2,
+   "daten": 2,
+   "typ": "analytisch",
+   "ethik": [
+    "KON-1"
+   ]
+  },
+  "DOK-04": {
+   "aufwand": 2,
+   "daten": 3,
+   "typ": "analytisch",
+   "ethik": []
+  },
+  "DOK-05": {
+   "aufwand": 2,
+   "daten": 2,
+   "typ": "analytisch",
+   "ethik": []
+  },
+  "DOK-06": {
+   "aufwand": 3,
+   "daten": 2,
+   "typ": "analytisch",
+   "ethik": []
+  },
+  "INF-01": {
+   "aufwand": 2,
+   "daten": 2,
+   "typ": "analytisch",
+   "ethik": []
+  },
+  "INF-02": {
+   "aufwand": 2,
+   "daten": 2,
+   "typ": "generativ",
+   "ethik": [
+    "ZUV-1",
+    "DAT-2",
+    "TRA-1"
+   ]
+  },
+  "INF-03": {
+   "aufwand": 2,
+   "daten": 2,
+   "typ": "analytisch",
+   "ethik": []
+  },
+  "INF-04": {
+   "aufwand": 2,
+   "daten": 3,
+   "typ": "analytisch",
+   "ethik": []
+  },
+  "INF-05": {
+   "aufwand": 3,
+   "daten": 3,
+   "typ": "analytisch",
+   "ethik": [
+    "DAT-1"
+   ]
+  },
+  "INF-06": {
+   "aufwand": 1,
+   "daten": 1,
+   "typ": "analytisch",
+   "ethik": [
+    "ZUV-1"
+   ]
+  },
+  "INF-07": {
+   "aufwand": 2,
+   "daten": 3,
+   "typ": "generativ",
+   "ethik": [
+    "ZUV-1",
+    "KON-1"
+   ]
+  },
+  "INF-08": {
+   "aufwand": 1,
+   "daten": 2,
+   "typ": "generativ",
+   "ethik": [
+    "ZUV-1",
+    "KON-1"
+   ]
+  },
+  "VOR-01": {
+   "aufwand": 3,
+   "daten": 3,
+   "typ": "analytisch",
+   "ethik": [
+    "ZUV-2"
+   ]
+  },
+  "VOR-02": {
+   "aufwand": 3,
+   "daten": 3,
+   "typ": "analytisch",
+   "ethik": [
+    "DAT-1"
+   ]
+  },
+  "VOR-03": {
+   "aufwand": 3,
+   "daten": 3,
+   "typ": "analytisch",
+   "ethik": [
+    "ZUV-2"
+   ]
+  },
+  "VOR-04": {
+   "aufwand": 2,
+   "daten": 3,
+   "typ": "analytisch",
+   "ethik": [
+    "FAI-3"
+   ]
+  },
+  "VOR-05": {
+   "aufwand": 3,
+   "daten": 3,
+   "typ": "analytisch",
+   "ethik": [
+    "FAI-2",
+    "TRA-2",
+    "KON-4"
+   ]
+  },
+  "VOR-06": {
+   "aufwand": 3,
+   "daten": 3,
+   "typ": "analytisch",
+   "ethik": [
+    "FAI-3",
+    "TRA-2"
+   ]
+  },
+  "VOR-07": {
+   "aufwand": 3,
+   "daten": 3,
+   "typ": "analytisch",
+   "ethik": [
+    "ZUV-2"
+   ]
+  },
+  "VOR-08": {
+   "aufwand": 2,
+   "daten": 1,
+   "typ": "analytisch",
+   "ethik": []
+  },
+  "VOR-09": {
+   "aufwand": 3,
+   "daten": 3,
+   "typ": "analytisch",
+   "ethik": [
+    "ZUV-3"
+   ]
+  },
+  "MUS-01": {
+   "aufwand": 3,
+   "daten": 3,
+   "typ": "analytisch",
+   "ethik": [
+    "FAI-2",
+    "TRA-4",
+    "KON-1"
+   ]
+  },
+  "MUS-02": {
+   "aufwand": 2,
+   "daten": 3,
+   "typ": "analytisch",
+   "ethik": [
+    "ZUV-2"
+   ]
+  },
+  "MUS-03": {
+   "aufwand": 2,
+   "daten": 3,
+   "typ": "analytisch",
+   "ethik": [
+    "DAT-3"
+   ]
+  },
+  "MUS-04": {
+   "aufwand": 2,
+   "daten": 3,
+   "typ": "analytisch",
+   "ethik": []
+  },
+  "MUS-05": {
+   "aufwand": 2,
+   "daten": 3,
+   "typ": "analytisch",
+   "ethik": [
+    "DAT-4"
+   ]
+  },
+  "MUS-06": {
+   "aufwand": 2,
+   "daten": 3,
+   "typ": "analytisch",
+   "ethik": []
+  },
+  "MUS-07": {
+   "aufwand": 2,
+   "daten": 2,
+   "typ": "analytisch",
+   "ethik": [
+    "KON-1",
+    "TRA-2"
+   ]
+  },
+  "EMP-01": {
+   "aufwand": 2,
+   "daten": 3,
+   "typ": "analytisch",
+   "ethik": [
+    "GES-3"
+   ]
+  },
+  "EMP-02": {
+   "aufwand": 2,
+   "daten": 3,
+   "typ": "analytisch",
+   "ethik": [
+    "GES-3",
+    "DAT-1"
+   ]
+  },
+  "EMP-03": {
+   "aufwand": 3,
+   "daten": 3,
+   "typ": "analytisch",
+   "ethik": [
+    "GES-3"
+   ]
+  },
+  "EMP-04": {
+   "aufwand": 3,
+   "daten": 3,
+   "typ": "analytisch",
+   "ethik": [
+    "FAI-2",
+    "TRA-2",
+    "TRA-4"
+   ]
+  },
+  "EMP-05": {
+   "aufwand": 1,
+   "daten": 2,
+   "typ": "analytisch",
+   "ethik": []
+  },
+  "EMP-06": {
+   "aufwand": 2,
+   "daten": 2,
+   "typ": "analytisch",
+   "ethik": [
+    "GES-1",
+    "FAI-2"
+   ]
+  },
+  "EMP-07": {
+   "aufwand": 2,
+   "daten": 3,
+   "typ": "analytisch",
+   "ethik": []
+  },
+  "EMP-08": {
+   "aufwand": 3,
+   "daten": 3,
+   "typ": "analytisch",
+   "ethik": [
+    "ZUV-3",
+    "GES-4"
+   ]
+  },
+  "TXT-01": {
+   "aufwand": 1,
+   "daten": 1,
+   "typ": "generativ",
+   "ethik": [
+    "ZUV-1",
+    "DAT-2",
+    "TRA-1"
+   ]
+  },
+  "TXT-02": {
+   "aufwand": 1,
+   "daten": 1,
+   "typ": "generativ",
+   "ethik": [
+    "ZUV-1"
+   ]
+  },
+  "TXT-03": {
+   "aufwand": 2,
+   "daten": 2,
+   "typ": "generativ",
+   "ethik": [
+    "ZUV-1",
+    "KON-1"
+   ]
+  },
+  "TXT-04": {
+   "aufwand": 1,
+   "daten": 2,
+   "typ": "generativ",
+   "ethik": [
+    "GES-3",
+    "TRA-1"
+   ]
+  },
+  "TXT-05": {
+   "aufwand": 2,
+   "daten": 2,
+   "typ": "generativ",
+   "ethik": [
+    "TRA-1",
+    "ZUV-1",
+    "TRA-3"
+   ]
+  },
+  "TXT-06": {
+   "aufwand": 1,
+   "daten": 1,
+   "typ": "generativ",
+   "ethik": [
+    "ZUV-1",
+    "DAT-1"
+   ]
+  },
+  "TXT-07": {
+   "aufwand": 1,
+   "daten": 1,
+   "typ": "generativ",
+   "ethik": [
+    "GES-2"
+   ]
+  },
+  "TXT-08": {
+   "aufwand": 1,
+   "daten": 2,
+   "typ": "generativ",
+   "ethik": [
+    "ZUV-1"
+   ]
+  },
+  "TXT-09": {
+   "aufwand": 1,
+   "daten": 1,
+   "typ": "generativ",
+   "ethik": [
+    "KON-1"
+   ]
+  },
+  "COD-01": {
+   "aufwand": 1,
+   "daten": 1,
+   "typ": "generativ",
+   "ethik": [
+    "ZUV-1",
+    "DAT-3",
+    "GES-2"
+   ]
+  },
+  "COD-02": {
+   "aufwand": 1,
+   "daten": 2,
+   "typ": "generativ",
+   "ethik": [
+    "ZUV-1"
+   ]
+  },
+  "COD-03": {
+   "aufwand": 1,
+   "daten": 2,
+   "typ": "generativ",
+   "ethik": [
+    "KON-1"
+   ]
+  },
+  "COD-04": {
+   "aufwand": 1,
+   "daten": 2,
+   "typ": "generativ",
+   "ethik": [
+    "ZUV-3"
+   ]
+  },
+  "COD-05": {
+   "aufwand": 2,
+   "daten": 2,
+   "typ": "generativ",
+   "ethik": [
+    "ZUV-3",
+    "ZUV-4"
+   ]
+  },
+  "COD-06": {
+   "aufwand": 1,
+   "daten": 1,
+   "typ": "generativ",
+   "ethik": [
+    "ZUV-1"
+   ]
+  },
+  "MED-01": {
+   "aufwand": 1,
+   "daten": 1,
+   "typ": "generativ",
+   "ethik": [
+    "TRA-1",
+    "GES-3"
+   ]
+  },
+  "MED-02": {
+   "aufwand": 1,
+   "daten": 1,
+   "typ": "generativ",
+   "ethik": [
+    "TRA-1",
+    "GES-3"
+   ]
+  },
+  "MED-03": {
+   "aufwand": 1,
+   "daten": 1,
+   "typ": "generativ",
+   "ethik": [
+    "GES-3",
+    "TRA-1"
+   ]
+  },
+  "MED-04": {
+   "aufwand": 1,
+   "daten": 1,
+   "typ": "generativ",
+   "ethik": [
+    "GES-3",
+    "TRA-1"
+   ]
+  },
+  "MED-05": {
+   "aufwand": 1,
+   "daten": 1,
+   "typ": "generativ",
+   "ethik": [
+    "TRA-1"
+   ]
+  },
+  "MED-06": {
+   "aufwand": 1,
+   "daten": 2,
+   "typ": "generativ",
+   "ethik": []
+  },
+  "MED-07": {
+   "aufwand": 3,
+   "daten": 2,
+   "typ": "generativ",
+   "ethik": [
+    "ZUV-3"
+   ]
+  },
+  "AGT-01": {
+   "aufwand": 2,
+   "daten": 1,
+   "typ": "generativ",
+   "ethik": [
+    "KON-3",
+    "DAT-3"
+   ]
+  },
+  "AGT-02": {
+   "aufwand": 2,
+   "daten": 1,
+   "typ": "generativ",
+   "ethik": [
+    "KON-3",
+    "DAT-3"
+   ]
+  },
+  "AGT-03": {
+   "aufwand": 2,
+   "daten": 2,
+   "typ": "generativ",
+   "ethik": [
+    "KON-3",
+    "DAT-2"
+   ]
+  },
+  "AGT-04": {
+   "aufwand": 3,
+   "daten": 2,
+   "typ": "generativ",
+   "ethik": [
+    "KON-1",
+    "KON-2"
+   ]
+  },
+  "AGT-05": {
+   "aufwand": 3,
+   "daten": 2,
+   "typ": "generativ",
+   "ethik": [
+    "KON-3",
+    "KON-2"
+   ]
+  },
+  "AGT-06": {
+   "aufwand": 1,
+   "daten": 2,
+   "typ": "generativ",
+   "ethik": [
+    "DAT-2"
+   ]
+  },
+  "AGT-07": {
+   "aufwand": 3,
+   "daten": 3,
+   "typ": "analytisch",
+   "ethik": [
+    "ZUV-3",
+    "KON-3"
+   ]
+  }
+ }
+}

@@ -5,7 +5,8 @@ Zwei druckfertige Kartendecks auf Deutsch für Workshops nach dem AI-Design-Spri
 | Deck | Inhalt | Druckdatei |
 |---|---|---|
 | **KI-Fähigkeitskarten** | 93 Karten, 3 Themen, 12 Kategorien | [`dist/ki-faehigkeitskarten.pdf`](dist/ki-faehigkeitskarten.pdf) |
-| **Ethik-Karten** (Ethical Risk Mitigation) | 24 Karten, 6 Dimensionen | [`dist/ethik-karten.pdf`](dist/ethik-karten.pdf) |
+| **Ethik-Karten** (Ethical Risk Mitigation) | 1 Ablaufkarte, 6 Dimensionskarten, 24 Detailkarten | [`dist/ethik-karten.pdf`](dist/ethik-karten.pdf) |
+| **Workshop-Canvas** | A3-Arbeitsbogen für eine KI-Idee | [`dist/workshop-canvas.pdf`](dist/workshop-canvas.pdf) |
 
 Den gesamten Text zum Lesen und Durchsuchen gibt es im [Katalog](docs/katalog.md).
 
@@ -15,6 +16,15 @@ Jede Karte beschreibt eine zeitlose **Fähigkeit** von KI, kein bestimmtes Produ
 
 - **Vorderseite:** Name der Fähigkeit und eine kurze Erklärung in einfacher Sprache, ohne technisches Vorwissen.
 - **Rückseite:** Drei konkrete Anwendungsfälle aus dem Unternehmensalltag.
+
+Zusätzlich auf jeder Karte:
+
+- **Aufwand** (Vorderseite, 1–3 Punkte): Sofort nutzbar · Anpassung nötig · Individuelles KI-Projekt
+- **Datenbedarf** (Vorderseite, 1–3 Punkte): Keine eigenen Daten · Eigene Dokumente oder Beispiele · Große Datenbestände oder Sensordaten
+- **KI-Typ** (Vorderseite): Generativ oder Analytisch
+- **Ethik-Check** (Rückseite, bei sensiblen Fähigkeiten): bis zu 3 Ethik-Karten, die das Team bei dieser Fähigkeit prüfen sollte
+
+Die Einstufung beschreibt einen typischen Einstieg und kann je nach Unternehmen abweichen. Sie steht in [`data/meta.json`](data/meta.json).
 
 | Thema | Kategorie | Karten |
 |---|---|---|
@@ -36,12 +46,16 @@ Jede Karte beschreibt eine zeitlose **Fähigkeit** von KI, kein bestimmtes Produ
 
 Mit den Ethik-Karten prüft ein Team eine geplante KI-Idee auf Risiken und Fairness-Fragen.
 
-- **Vorderseite:** Risiko, Leitfrage für das Team und kurze Erklärung.
-- **Rückseite:** Warnsignale und konkrete Gegenmaßnahmen.
+Dimensionen: Fairness und Diskriminierung · Transparenz und Erklärbarkeit · Datenschutz und Sicherheit · Menschliche Kontrolle und Verantwortung · Zuverlässigkeit und Qualität · Gesellschaft, Arbeit und Umwelt.
 
-Dimensionen: Fairness und Diskriminierung · Transparenz und Erklärbarkeit · Datenschutz und Sicherheit · Menschliche Kontrolle und Verantwortung · Zuverlässigkeit und Qualität · Gesellschaft, Arbeit und Umwelt (je 4 Karten).
+Das Deck funktioniert als **Trichter in zwei Stufen**:
 
-**So geht's:** KI-Idee in die Mitte legen, Karte für Karte die Leitfrage beantworten und das Risiko mit einer Ampel bewerten (Grün = kein Thema, Gelb = beobachten, Rot = vor dem Start klären). Für jede rote Karte mindestens eine Gegenmaßnahme und eine verantwortliche Person festhalten.
+1. **Grob-Check (ca. 5 Min.):** Mit den 6 Dimensionskarten (oder dem Ablaufbogen auf Seite 1 des PDFs) bewertet das Team jede Dimension mit einer Ampel: Grün = kein Thema, Gelb = beobachten, Rot = vor dem Start klären.
+2. **Detail-Check (ca. 10 Min.):** Nur für Dimensionen mit Gelb oder Rot werden die 4 Detailkarten gezogen. Vorderseite: Risiko und Leitfrage. Rückseite: Warnsignale und Gegenmaßnahmen. Für jedes relevante Risiko eine Maßnahme und eine verantwortliche Person festhalten.
+
+## Workshop-Canvas
+
+Ein A3-Bogen (quer), der eine KI-Idee von Anfang bis Ende abbildet: Prozess und Problem → gewählte Fähigkeitskarten → KI-Idee in einem Satz → Nutzen → Machbarkeit (Aufwand, Daten) → Ethik-Ampel → Risiken und Gegenmaßnahmen → offene Fragen → Bewertung (Nutzen/Aufwand) → nächste Schritte.
 
 ## Drucken
 
@@ -60,7 +74,8 @@ data/
   cards/t1-wahrnehmen.json  Karten für Thema 1
   cards/t2-analysieren.json Karten für Thema 2
   cards/t3-erschaffen.json  Karten für Thema 3
-  ethics.json               Ethik-Karten
+  meta.json                 Aufwand, Datenbedarf, KI-Typ, Ethik-Verweise je Karte
+  ethics.json               Ethik-Karten und Dimensionen
 ```
 
 Danach neu erzeugen:

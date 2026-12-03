@@ -19,6 +19,7 @@ const esc = (s) =>
 
 const deck = read("data/deck.json");
 const ethics = read("data/ethics.json");
+const meta = read("data/meta.json");
 
 // ---------- Daten zusammenführen ----------
 const cardFiles = {};
@@ -45,6 +46,17 @@ for (const theme of deck.themes) {
     });
   }
 }
+const ethicsByCode = {};
+for (const [dimId, list] of Object.entries(ethics.cards)) {
+  list.forEach((c, i) => (ethicsByCode[`${dimId}-${i + 1}`] = c));
+}
+for (const c of capabilityCards) {
+  const m = meta.cards[c.code];
+  if (!m) throw new Error(`Metadaten fehlen für ${c.code}`);
+  for (const r of m.ethik) if (!ethicsByCode[r]) throw new Error(`${c.code}: unbekannte Ethik-Karte ${r}`);
+  c.meta = m;
+}
+if (Object.keys(meta.cards).length !== capabilityCards.length) throw new Error("meta.json passt nicht zur Kartenzahl");
 
 const ethicsCards = [];
 for (const [dimId, dim] of Object.entries(ethics.dimensions)) {
@@ -54,6 +66,64 @@ for (const [dimId, dim] of Object.entries(ethics.dimensions)) {
 }
 
 // ---------- Karten-HTML ----------
+const AUFWAND_KURZ = { 1: "Sofort nutzbar", 2: "Anpassung nötig", 3: "KI-Projekt" };
+const DATEN_KURZ = { 1: "Keine eigenen", 2: "Eigene Dokumente", 3: "Große Bestände" };
+const dots = (n) =>
+  `<span class="dots">${[1, 2, 3].map((i) => `<i class="${i <= n ? "on" : ""}"></i>`).join("")}</span>`;
+
+// Dimensionskarten für den Grob-Check (Stufe 1 des Ethik-Trichters)
+const dimFront = (d) => `
+<div class="card front ethics dimcard" style="--c:${d.color}">
+  <div class="band"><span>Stufe 1 · Grob-Check</span><span class="code">${d.id}</span></div>
+  <div class="body">
+    <div class="cat">Dimension</div>
+    <h2>${esc(d.name)}</h2>
+    <p class="q">${esc(d.question)}</p>
+    <div class="lbl">Eher Gelb oder Rot, wenn …</div>
+    <ul class="warn">${d.flags.map((f) => `<li>${esc(f)}</li>`).join("")}</ul>
+  </div>
+  <div class="ampel"><span class="g">Grün</span><span class="y">Gelb</span><span class="r">Rot</span></div>
+  <div class="foot"><span>Ethik-Karten</span><span>${d.id}</span></div>
+</div>`;
+
+const dimBack = (d) => `
+<div class="card back ethics dimcard" style="--c:${d.color}">
+  <div class="band"><span>Stufe 2 · Detail-Check</span><span class="code">${d.id}</span></div>
+  <div class="body">
+    <h3>Bei Gelb oder Rot ziehen:</h3>
+    <ol>${ethics.cards[d.id]
+      .map((c, i) => `<li><b>${d.id}-${i + 1} ${esc(c.name)}</b><span>${esc(c.question)}</span></li>`)
+      .join("")}</ol>
+  </div>
+  <div class="foot"><span>${esc(d.name)}</span><span>Ethik-Karten</span></div>
+</div>`;
+
+const ablaufFront = () => `
+<div class="card front ethics" style="--c:#101828">
+  <div class="band"><span>So geht's</span><span class="code">ABLAUF</span></div>
+  <div class="body">
+    <div class="cat">Ethik-Trichter</div>
+    <h2>In zwei Stufen zur Risiko&shy;bewertung</h2>
+    <p><b>1. Grob-Check (5 Min.)</b><br>Die 6 Dimensionskarten durchgehen und jede mit Grün, Gelb oder Rot bewerten.</p>
+    <p><b>2. Detail-Check (10 Min.)</b><br>Nur bei Gelb oder Rot die 4 Detailkarten der Dimension ziehen, Warnsignale prüfen und Gegenmaßnahmen mit Verantwortlichen notieren.</p>
+  </div>
+  <div class="foot"><span>Ethik-Karten</span><span></span></div>
+</div>`;
+
+const ablaufBack = () => `
+<div class="card back ethics" style="--c:#101828">
+  <div class="band"><span>Ampel</span><span class="code">ABLAUF</span></div>
+  <div class="body">
+    <h3>Was bedeuten die Farben?</h3>
+    <ul class="ampel-list">
+      <li><span class="g">Grün</span> Kein relevantes Risiko erkennbar. Weiter zur nächsten Dimension.</li>
+      <li><span class="y">Gelb</span> Risiko möglich. Im Detail-Check prüfen und im Projekt beobachten.</li>
+      <li><span class="r">Rot</span> Ernstes Risiko. Vor dem Start klären, Gegenmaßnahme und verantwortliche Person festlegen.</li>
+    </ul>
+    <p class="note">Tipp: Die Fähigkeitskarten nennen auf der Rückseite unter „Ethik-Check“ die Detailkarten, die für diese Fähigkeit besonders wichtig sind.</p>
+  </div>
+  <div class="foot"><span>Ethik-Karten</span><span></span></div>
+</div>`;
 const capFront = (c) => `
 <div class="card front" style="--c:${c.cat.color}">
   <div class="band"><span>${esc(c.theme.name)}</span><span class="code">${c.code}</span></div>
@@ -61,6 +131,11 @@ const capFront = (c) => `
     <div class="cat">${esc(c.cat.name)}</div>
     <h2>${esc(c.name)}</h2>
     <p>${esc(c.text)}</p>
+  </div>
+  <div class="meta">
+    <div><span class="k">Aufwand</span>${dots(c.meta.aufwand)}<span class="v">${AUFWAND_KURZ[c.meta.aufwand]}</span></div>
+    <div><span class="k">Daten</span>${dots(c.meta.daten)}<span class="v">${DATEN_KURZ[c.meta.daten]}</span></div>
+    <div><span class="k">KI-Typ</span><span class="typ ${c.meta.typ}">${c.meta.typ === "generativ" ? "Generativ" : "Analytisch"}</span></div>
   </div>
   <div class="foot"><span>${esc(c.cat.short)}</span><span>${c.no}/${capabilityCards.length}</span></div>
 </div>`;
@@ -73,6 +148,13 @@ const capBack = (c) => `
     <ol>${c.cases
       .map(([t, s]) => `<li><b>${esc(t)}</b><span>${esc(s)}</span></li>`)
       .join("")}</ol>
+    ${
+      c.meta.ethik.length
+        ? `<div class="refs"><div class="lbl">Ethik-Check</div>${c.meta.ethik
+            .map((r) => `<div><b>${r}</b> ${esc(ethicsByCode[r].name)}</div>`)
+            .join("")}</div>`
+        : ""
+    }
   </div>
   <div class="foot"><span>${esc(c.cat.name)}</span><span>KI-Fähigkeitskarten</span></div>
 </div>`;
@@ -104,6 +186,7 @@ const ethBack = (c) => `
 
 // Karten in Bögen zu 9 aufteilen; Rückseiten pro Zeile gespiegelt.
 function sheets(cards, front, back) {
+  // null-Einträge erzeugen leere Plätze (z. B. um einen neuen Bogen zu beginnen)
   const out = [];
   for (let i = 0; i < cards.length; i += 9) {
     const chunk = cards.slice(i, i + 9);
@@ -143,15 +226,45 @@ h2 { font-size: 14pt; line-height: 1.15; margin: 0 0 2.6mm; }
 .ethics.front p:not(.q) { font-size: 8.4pt; }
 h3 { font-size: 9.4pt; margin: 0 0 2mm; padding-bottom: 1.4mm; border-bottom: 0.3mm solid var(--c); }
 ol { list-style: none; margin: 0; padding: 0; counter-reset: uc; }
-ol li { counter-increment: uc; position: relative; padding-left: 5.4mm; margin-bottom: 2.8mm; font-size: 8pt; line-height: 1.34; }
+ol li { counter-increment: uc; position: relative; padding-left: 5.4mm; margin-bottom: 2mm; font-size: 7.6pt; line-height: 1.3; }
 ol li::before { content: counter(uc); position: absolute; left: 0; top: .2mm; width: 3.8mm; height: 3.8mm; border-radius: 50%;
   background: var(--c); color: #fff; font-size: 6pt; font-weight: 700; display: flex; align-items: center; justify-content: center; }
-ol li b { display: block; font-size: 8.3pt; }
+ol li b { display: block; font-size: 7.9pt; }
 .lbl { font-size: 6.8pt; font-weight: 700; text-transform: uppercase; letter-spacing: .03em; color: var(--c); margin: .6mm 0 .8mm; }
 ul { margin: 0 0 1.6mm; padding-left: 3.6mm; }
 ul li { font-size: 7.6pt; line-height: 1.3; margin-bottom: .7mm; }
 ul.warn li::marker { content: "! "; color: var(--c); font-weight: 700; }
 ul.fix li::marker { content: "✓ "; color: var(--c); font-weight: 700; }
+.meta { display: grid; grid-template-columns: 1fr 1fr .9fr; gap: 1.4mm; padding: 1.6mm 3mm 1.6mm; border-top: 0.2mm solid #eaeef2; }
+.meta > div { display: flex; flex-direction: column; gap: .5mm; }
+.meta .k { font-size: 5.2pt; font-weight: 700; text-transform: uppercase; letter-spacing: .04em; color: #6e7781; }
+.meta .v { font-size: 5.6pt; color: #1f2328; line-height: 1.15; white-space: nowrap; }
+.dots { display: inline-flex; gap: .7mm; vertical-align: middle; }
+.dots i { width: 2.2mm; height: 2.2mm; border-radius: 50%; border: 0.25mm solid var(--c); }
+.dots i.on { background: var(--c); }
+.typ { font-size: 5.8pt; font-weight: 700; border-radius: 1mm; padding: .5mm 1.2mm; align-self: flex-start; margin-top: .3mm; }
+.typ.generativ { background: #f3e8ff; color: #6b21a8; }
+.typ.analytisch { background: #e0f2fe; color: #075985; }
+.refs { margin-top: auto; padding: 1.4mm 1.8mm; background: #fff7ed; border-left: 0.7mm solid #c2410c; border-radius: .6mm; }
+.refs .lbl { color: #c2410c; margin: 0 0 .5mm; font-size: 5.8pt; }
+.refs div { font-size: 6.4pt; line-height: 1.3; }
+.ampel { display: flex; gap: 1.6mm; padding: 1.4mm 3mm; border-top: 0.2mm solid #eaeef2; }
+.ampel span, .ampel-list span, .abl .lamp span { font-size: 6pt; font-weight: 700; display: inline-flex; align-items: center; gap: .8mm; }
+.ampel span::before, .abl .lamp span::before { content: ""; width: 3mm; height: 3mm; border-radius: 50%; border: 0.4mm solid currentColor; }
+.g { color: #067647; } .y { color: #b54708; } .r { color: #b42318; }
+.ampel-list { list-style: none; padding: 0; }
+.ampel-list li { font-size: 7.4pt; margin-bottom: 2mm; }
+.ampel-list span { display: block; font-size: 7.4pt; }
+.note { font-size: 7pt; line-height: 1.35; color: #57606a; margin-top: auto; }
+.dimcard .q { margin-bottom: 2.4mm; }
+.dimcard ol li { margin-bottom: 1.5mm; } .dimcard ol li b { font-size: 7.2pt; } .dimcard ol li span { font-size: 6.6pt; }
+.intro .legend { display: grid; grid-template-columns: repeat(3, 1fr); gap: 4mm; font-size: 8.4pt; margin-top: 5mm; }
+.intro .legend h3 { font-size: 9pt; margin: 0 0 1.5mm; border: 0; padding: 0; }
+.intro .legend > div { line-height: 1.9; }
+.abl td { font-size: 8.6pt; }
+.abl .lamp { white-space: nowrap; }
+.abl .lamp span { margin-right: 2mm; font-size: 7.5pt; }
+.abl .lamp span::before { width: 4mm; height: 4mm; }
 .foot { display: flex; justify-content: space-between; font-size: 5.6pt; color: #6e7781; padding: 1.4mm 3mm 2mm; border-top: 0.2mm solid #eaeef2; }
 .intro { width: 210mm; min-height: 297mm; margin: 0 auto 8mm; background: #fff; padding: 18mm 18mm; page-break-after: always; break-after: page; }
 .intro h1 { font-size: 22pt; margin: 0 0 2mm; }
@@ -200,17 +313,24 @@ ${deck.themes
       .join("")}</table></div>`
   )
   .join("")}
+<div class="legend" style="--c:#1f2328">
+<div><h3>Aufwand</h3>${[1, 2, 3].map((i) => `${dots(i)} ${esc(meta.legend.aufwand[i])}`).join("<br>")}</div>
+<div><h3>Datenbedarf</h3>${[1, 2, 3].map((i) => `${dots(i)} ${esc(meta.legend.daten[i])}`).join("<br>")}</div>
+<div><h3>KI-Typ</h3><span class="typ generativ">Generativ</span> ${esc(meta.legend.typ.generativ.split(": ")[1])}<br><span class="typ analytisch">Analytisch</span> ${esc(meta.legend.typ.analytisch.split(": ")[1])}</div>
+</div>
+<p class="hint">${esc(meta.legend.hinweis)} Unter „Ethik-Check“ auf der Rückseite stehen die Ethik-Karten, die für diese Fähigkeit besonders wichtig sind.</p>
 <p class="hint">${PRINT_HINT}</p>
 </section>`;
 
 const ethIntro = `<section class="intro">
 <h1>${esc(ethics.title)}</h1>
-<p class="sub">${esc(ethics.subtitle)}: 6 Dimensionen, ${ethicsCards.length} Karten.</p>
+<p class="sub">${esc(ethics.subtitle)}: 1 Ablaufkarte, 6 Dimensionskarten für den Grob-Check und ${ethicsCards.length} Detailkarten.</p>
 <p style="font-size:10pt;line-height:1.5">${esc(ethics.usage)}</p>
-<table>${Object.entries(ethics.dimensions)
+<h2 style="font-size:13pt;margin:6mm 0 2mm">Ablaufbogen: Grob-Check je Dimension</h2>
+<table class="abl">${Object.entries(ethics.dimensions)
   .map(
     ([id, d]) =>
-      `<tr><td class="sw" style="background:${d.color}"></td><td><b>${id}</b></td><td>${esc(d.name)}</td><td>${ethics.cards[id].map((c) => esc(c.name)).join(" · ")}</td></tr>`
+      `<tr><td class="sw" style="background:${d.color}"></td><td><b>${id}</b><br>${esc(d.name)}</td><td>${esc(d.question)}<br><small style="color:#57606a">Detailkarten: ${ethics.cards[id].map((c, i) => `${id}-${i + 1} ${esc(c.name)}`).join(" · ")}</small></td><td class="lamp"><span class="g">Grün</span><span class="y">Gelb</span><span class="r">Rot</span></td></tr>`
   )
   .join("")}</table>
 <p class="hint">${PRINT_HINT}</p>
@@ -218,9 +338,88 @@ const ethIntro = `<section class="intro">
 
 mkdirSync(join(root, "dist"), { recursive: true });
 const capHtml = page(deck.title, capIntro, sheets(capabilityCards, capFront, capBack));
-const ethHtml = page(ethics.title, ethIntro, sheets(ethicsCards, ethFront, ethBack));
+const dims = Object.entries(ethics.dimensions).map(([id, d]) => ({ id, ...d }));
+const ethItems = [
+  { f: ablaufFront(), b: ablaufBack() },
+  ...dims.map((d) => ({ f: dimFront(d), b: dimBack(d) })),
+  null,
+  null,
+  ...ethicsCards.map((c) => ({ f: ethFront(c), b: ethBack(c) })),
+];
+const ethHtml = page(ethics.title, ethIntro, sheets(ethItems, (x) => x.f, (x) => x.b));
 writeFileSync(join(root, "dist/ki-faehigkeitskarten.html"), capHtml);
 writeFileSync(join(root, "dist/ethik-karten.html"), ethHtml);
+
+// ---------- Workshop-Canvas (A3 quer) ----------
+const box = (n, title, hint, extra = "", cls = "") =>
+  `<div class="box ${cls}"><div class="bh"><span class="n">${n}</span>${esc(title)}</div><div class="hint">${hint}</div>${extra}</div>`;
+const scale = (labels) =>
+  `<div class="scale">${labels.map((l) => `<label><i></i>${esc(l)}</label>`).join("")}</div>`;
+const canvasHtml = `<!doctype html>
+<html lang="de"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AI Design Sprint Canvas</title>
+<style>
+@page { size: A3 landscape; margin: 0; }
+* { box-sizing: border-box; }
+html { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+body { margin: 0; font-family: "Inter", "Segoe UI", Helvetica, Arial, sans-serif; color: #1f2328; background: #e9ecef; }
+.canvas { width: 420mm; height: 297mm; background: #fff; margin: 0 auto; padding: 12mm 14mm; display: flex; flex-direction: column; gap: 4mm; }
+header { display: flex; align-items: flex-end; gap: 8mm; }
+header h1 { font-size: 20pt; margin: 0; white-space: nowrap; }
+header .f { flex: 1; border-bottom: 0.3mm solid #8c959f; font-size: 7.5pt; color: #57606a; padding-bottom: 6mm; }
+header .f.s { flex: .45; }
+.grid { flex: 1; display: grid; gap: 4mm; grid-template-columns: 1fr 1.25fr 1fr 1.1fr; grid-template-rows: 1fr 1fr .62fr; }
+.box { border: 0.35mm solid #d0d7de; border-radius: 2.5mm; padding: 3.2mm 3.6mm; display: flex; flex-direction: column; overflow: hidden; }
+.bh { font-size: 11pt; font-weight: 700; display: flex; align-items: center; gap: 2.2mm; margin-bottom: 1mm; }
+.n { width: 6mm; height: 6mm; border-radius: 50%; background: #1f2328; color: #fff; font-size: 8pt; display: inline-flex; align-items: center; justify-content: center; flex: none; }
+.hint { font-size: 7.6pt; color: #57606a; line-height: 1.4; }
+.slots { margin-top: auto; display: grid; grid-template-columns: repeat(3, 1fr); gap: 2.5mm; }
+.slot { border: 0.35mm dashed #afb8c1; border-radius: 1.5mm; aspect-ratio: 63 / 88; display: flex; align-items: flex-end; justify-content: center; font-size: 6.5pt; color: #8c959f; padding-bottom: 2mm; }
+.sentence { margin-top: auto; font-size: 10pt; line-height: 2.6; color: #57606a; }
+.sentence u { display: inline-block; width: 100%; border-bottom: 0.3mm solid #afb8c1; text-decoration: none; }
+.sub { font-size: 7pt; font-weight: 700; text-transform: uppercase; letter-spacing: .04em; color: #57606a; margin: 2.4mm 0 1mm; }
+.scale { display: flex; flex-direction: column; gap: 1mm; }
+.scale label { font-size: 8pt; display: flex; align-items: center; gap: 1.6mm; }
+.scale i { width: 3.4mm; height: 3.4mm; border: 0.35mm solid #57606a; border-radius: .6mm; flex: none; }
+.amp { display: grid; grid-template-columns: auto auto 1fr auto; gap: 3.2mm 2.5mm; align-items: center; margin-top: 2mm; }
+.amp .d { font-size: 8pt; font-weight: 700; }
+.amp .dn { font-size: 7.4pt; color: #57606a; }
+.amp .ln { border-bottom: 0.3mm solid #d0d7de; align-self: end; height: 4mm; }
+.amp-h { display: grid; grid-template-columns: 1fr auto; font-size: 6.8pt; color: #8c959f; margin-top: 2mm; }
+.amp .l { display: flex; gap: 1.6mm; }
+.amp .l i { width: 4.4mm; height: 4.4mm; border-radius: 50%; border: 0.45mm solid; }
+.amp .l i:nth-child(1) { border-color: #067647; } .amp .l i:nth-child(2) { border-color: #b54708; } .amp .l i:nth-child(3) { border-color: #b42318; }
+.matrix { margin-top: auto; display: grid; grid-template-columns: 5mm 1fr 1fr; grid-template-rows: 1fr 1fr 5mm; gap: 1mm; height: 36mm; font-size: 6.8pt; color: #57606a; }
+.matrix .q { border: 0.3mm solid #d0d7de; border-radius: 1mm; padding: 1mm 1.4mm; }
+.matrix .ya { writing-mode: vertical-rl; transform: rotate(180deg); text-align: center; grid-row: 1 / 3; }
+.matrix .xa { grid-column: 2 / 4; text-align: center; }
+.q.best { background: #ecfdf3; }
+.rows { margin-top: auto; display: grid; grid-template-columns: 2.2fr 1fr .8fr; font-size: 7pt; color: #57606a; }
+.rows span { border-bottom: 0.3mm solid #d0d7de; padding: 4.6mm 0 .6mm; }
+.span2 { grid-column: span 2; }
+.foot { font-size: 6.8pt; color: #8c959f; display: flex; justify-content: space-between; }
+@media print { body { background: none; } }
+</style></head><body>
+<section class="canvas">
+<header><h1>AI Design Sprint Canvas</h1><div class="f">Name der KI-Idee</div><div class="f s">Team</div><div class="f s">Datum</div></header>
+<div class="grid">
+${box(1, "Prozess und Problem", "Welcher Ablauf soll besser werden? Wer ist betroffen? Was hakt heute, wie oft, und was kostet das?")}
+${box(2, "Gewählte Fähigkeiten", "Legt bis zu drei Fähigkeitskarten hierher oder notiert ihre Codes (z. B. NLP-04).", `<div class="slots"><div class="slot">Karte</div><div class="slot">Karte</div><div class="slot">Karte</div></div>`)}
+${box(3, "Die KI-Idee in einem Satz", "Beschreibt die Lösung so, dass sie jemand ohne Vorwissen versteht.", `<div class="sentence">Wir nutzen <u></u> damit <u></u> für <u></u></div>`)}
+${box(4, "Nutzen", "Was wird schneller, besser, günstiger oder angenehmer? Woran messen wir den Erfolg?", `<div class="sub">Kennzahl und Zielwert</div><div class="rows" style="grid-template-columns:1fr"><span></span><span></span></div>`)}
+${box(5, "Machbarkeit", "Übernehmt die Einstufung von den Karten und passt sie an eure Lage an.", `<div class="sub">Aufwand</div>${scale(Object.values(meta.legend.aufwand).map((t) => t.split(" (")[0]))}<div class="sub">Datenbedarf</div>${scale(Object.values(meta.legend.daten))}<div class="sub">Welche Daten haben wir? Welche fehlen?</div>`)}
+${box(6, "Ethik-Ampel (Grob-Check)", "Jede Dimension mit Grün, Gelb oder Rot bewerten. Bei Gelb oder Rot die Detailkarten ziehen und Maßnahmen in Feld 7 festhalten.", `<div class="amp">${dims
+  .map((d) => `<span class="d" style="color:${d.color}">${d.id}</span><span class="dn">${esc(d.name)}</span><span class="ln"></span><span class="l"><i></i><i></i><i></i></span>`)
+  .join("")}</div>`, "span2")}
+${box(7, "Risiken und Gegenmaßnahmen", "Aus dem Detail-Check: Welches Risiko (Kartencode), welche Maßnahme, wer kümmert sich?", `<div class="rows"><span>Risiko und Maßnahme</span><span>Wer</span><span>Bis wann</span><span></span><span></span><span></span><span></span><span></span><span></span></div>`)}
+${box(8, "Offene Fragen und Annahmen", "Was müssen wir noch herausfinden, bevor wir starten? Welche Annahmen sind am riskantesten?")}
+${box(9, "Bewertung", "Wo steht die Idee? Markiert sie mit einem Punkt.", `<div class="matrix"><span class="ya">Nutzen</span><div class="q">hoch / aufwendig: planen</div><div class="q best">hoch / einfach: zuerst umsetzen</div><div class="q">gering / aufwendig: zurückstellen</div><div class="q">gering / einfach: nebenbei</div><span></span><span class="xa">Aufwand: hoch → gering</span></div>`)}
+${box(10, "Nächste Schritte", "Was passiert in den nächsten zwei Wochen?", `<div class="rows"><span>Schritt</span><span>Wer</span><span>Bis wann</span><span></span><span></span><span></span><span></span><span></span><span></span></div>`, "span2")}
+</div>
+<div class="foot"><span>KI-Fähigkeitskarten und Ethik-Karten für den AI Design Sprint</span><span>A3 quer drucken, mit Haftnotizen und Karten befüllen</span></div>
+</section>
+</body></html>`;
+writeFileSync(join(root, "dist/workshop-canvas.html"), canvasHtml);
 
 // ---------- Markdown-Katalog ----------
 let md = `# ${deck.title}\n\n> Automatisch erzeugt aus \`data/\` mit \`node scripts/build.mjs\`. Bitte nicht von Hand bearbeiten.\n\n`;
@@ -233,15 +432,23 @@ for (const t of deck.themes) {
     md += `### ${id} · ${c.name} (${c.short}) – ${cards.length} Karten\n\n`;
     for (const k of cards) {
       md += `#### ${k.code} ${k.name}\n\n${k.text}\n\n`;
+      md += `*Aufwand: ${AUFWAND_KURZ[k.meta.aufwand]} · Daten: ${DATEN_KURZ[k.meta.daten]} · KI-Typ: ${k.meta.typ === "generativ" ? "Generativ" : "Analytisch"}*\n\n`;
       md += k.cases.map(([a, b], i) => `${i + 1}. **${a}:** ${b}`).join("\n") + "\n\n";
+      if (k.meta.ethik.length)
+        md += `Ethik-Check: ${k.meta.ethik.map((r) => `${r} ${ethicsByCode[r].name}`).join(" · ")}\n\n`;
     }
   }
 }
-md += `---\n\n# ${ethics.title}\n\n${ethics.usage}\n\n`;
+md += `**Legende Aufwand:** ${[1, 2, 3].map((i) => `${i} = ${meta.legend.aufwand[i]}`).join("; ")}\n\n`;
+md += `**Legende Daten:** ${[1, 2, 3].map((i) => `${i} = ${meta.legend.daten[i]}`).join("; ")}\n\n`;
+md += `${meta.legend.hinweis}\n\n`;
+md += `---\n\n# ${ethics.title}\n\n${ethics.usage}\n\n## Stufe 1: Grob-Check je Dimension\n\n| Dimension | Leitfrage | Eher Gelb/Rot, wenn … |\n|---|---|---|\n`;
+for (const d of dims) md += `| **${d.id}** ${d.name} | ${d.question} | ${d.flags.join(" ")} |\n`;
+md += `\n## Stufe 2: Detailkarten\n\n`;
 for (const [id, d] of Object.entries(ethics.dimensions)) {
-  md += `## ${id} · ${d.name}\n\n`;
+  md += `### ${id} · ${d.name}\n\n`;
   for (const k of ethicsCards.filter((x) => x.dimId === id)) {
-    md += `### ${k.code} ${k.name}\n\n**Leitfrage:** ${k.question}\n\n${k.text}\n\n`;
+    md += `#### ${k.code} ${k.name}\n\n**Leitfrage:** ${k.question}\n\n${k.text}\n\n`;
     md += `**Warnsignale**\n\n${k.signals.map((s) => `- ${s}`).join("\n")}\n\n`;
     md += `**Gegenmaßnahmen**\n\n${k.measures.map((s) => `- ${s}`).join("\n")}\n\n`;
   }
@@ -261,8 +468,8 @@ if (process.argv.includes("--pdf") || process.argv.includes("--check")) {
   let overflow = 0;
   for (const name of ["ki-faehigkeitskarten", "ethik-karten"]) {
     await pg.goto("file://" + join(root, "dist", name + ".html"));
-    const bad = await pg.$$eval(".card:not(.empty) .body", (els) =>
-      els.filter((e) => e.scrollHeight > e.clientHeight + 1).map((e) => e.querySelector("h2,h3")?.textContent)
+    const bad = await pg.$$eval(".card:not(.empty)", (els) =>
+      els.filter((e) => e.scrollHeight > e.clientHeight + 1).map((e) => e.querySelector(".code")?.textContent + " " + e.querySelector("h2,h3")?.textContent)
     );
     if (bad.length) console.log(`Zu viel Text in ${name}:`, bad);
     overflow += bad.length;
@@ -270,6 +477,11 @@ if (process.argv.includes("--pdf") || process.argv.includes("--check")) {
       await pg.pdf({ path: join(root, "dist", name + ".pdf"), format: "A4", printBackground: true, preferCSSPageSize: true });
       console.log(`dist/${name}.pdf erstellt`);
     }
+  }
+  if (process.argv.includes("--pdf")) {
+    await pg.goto("file://" + join(root, "dist/workshop-canvas.html"));
+    await pg.pdf({ path: join(root, "dist/workshop-canvas.pdf"), printBackground: true, preferCSSPageSize: true });
+    console.log("dist/workshop-canvas.pdf erstellt");
   }
   await browser.close();
   if (overflow) process.exitCode = 1;

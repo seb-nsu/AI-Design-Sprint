@@ -24,15 +24,45 @@ h2 { font-size: 14pt; line-height: 1.15; margin: 0 0 2.6mm; }
 .ethics.front p:not(.q) { font-size: 8.4pt; }
 h3 { font-size: 9.4pt; margin: 0 0 2mm; padding-bottom: 1.4mm; border-bottom: 0.3mm solid var(--c); }
 ol { list-style: none; margin: 0; padding: 0; counter-reset: uc; }
-ol li { counter-increment: uc; position: relative; padding-left: 5.4mm; margin-bottom: 2.8mm; font-size: 8pt; line-height: 1.34; }
+ol li { counter-increment: uc; position: relative; padding-left: 5.4mm; margin-bottom: 2mm; font-size: 7.6pt; line-height: 1.3; }
 ol li::before { content: counter(uc); position: absolute; left: 0; top: .2mm; width: 3.8mm; height: 3.8mm; border-radius: 50%;
   background: var(--c); color: #fff; font-size: 6pt; font-weight: 700; display: flex; align-items: center; justify-content: center; }
-ol li b { display: block; font-size: 8.3pt; }
+ol li b { display: block; font-size: 7.9pt; }
 .lbl { font-size: 6.8pt; font-weight: 700; text-transform: uppercase; letter-spacing: .03em; color: var(--c); margin: .6mm 0 .8mm; }
 ul { margin: 0 0 1.6mm; padding-left: 3.6mm; }
 ul li { font-size: 7.6pt; line-height: 1.3; margin-bottom: .7mm; }
 ul.warn li::marker { content: "! "; color: var(--c); font-weight: 700; }
 ul.fix li::marker { content: "✓ "; color: var(--c); font-weight: 700; }
+.meta { display: grid; grid-template-columns: 1fr 1fr .9fr; gap: 1.4mm; padding: 1.6mm 3mm 1.6mm; border-top: 0.2mm solid #eaeef2; }
+.meta > div { display: flex; flex-direction: column; gap: .5mm; }
+.meta .k { font-size: 5.2pt; font-weight: 700; text-transform: uppercase; letter-spacing: .04em; color: #6e7781; }
+.meta .v { font-size: 5.6pt; color: #1f2328; line-height: 1.15; white-space: nowrap; }
+.dots { display: inline-flex; gap: .7mm; vertical-align: middle; }
+.dots i { width: 2.2mm; height: 2.2mm; border-radius: 50%; border: 0.25mm solid var(--c); }
+.dots i.on { background: var(--c); }
+.typ { font-size: 5.8pt; font-weight: 700; border-radius: 1mm; padding: .5mm 1.2mm; align-self: flex-start; margin-top: .3mm; }
+.typ.generativ { background: #f3e8ff; color: #6b21a8; }
+.typ.analytisch { background: #e0f2fe; color: #075985; }
+.refs { margin-top: auto; padding: 1.4mm 1.8mm; background: #fff7ed; border-left: 0.7mm solid #c2410c; border-radius: .6mm; }
+.refs .lbl { color: #c2410c; margin: 0 0 .5mm; font-size: 5.8pt; }
+.refs div { font-size: 6.4pt; line-height: 1.3; }
+.ampel { display: flex; gap: 1.6mm; padding: 1.4mm 3mm; border-top: 0.2mm solid #eaeef2; }
+.ampel span, .ampel-list span, .abl .lamp span { font-size: 6pt; font-weight: 700; display: inline-flex; align-items: center; gap: .8mm; }
+.ampel span::before, .abl .lamp span::before { content: ""; width: 3mm; height: 3mm; border-radius: 50%; border: 0.4mm solid currentColor; }
+.g { color: #067647; } .y { color: #b54708; } .r { color: #b42318; }
+.ampel-list { list-style: none; padding: 0; }
+.ampel-list li { font-size: 7.4pt; margin-bottom: 2mm; }
+.ampel-list span { display: block; font-size: 7.4pt; }
+.note { font-size: 7pt; line-height: 1.35; color: #57606a; margin-top: auto; }
+.dimcard .q { margin-bottom: 2.4mm; }
+.dimcard ol li { margin-bottom: 1.5mm; } .dimcard ol li b { font-size: 7.2pt; } .dimcard ol li span { font-size: 6.6pt; }
+.intro .legend { display: grid; grid-template-columns: repeat(3, 1fr); gap: 4mm; font-size: 8.4pt; margin-top: 5mm; }
+.intro .legend h3 { font-size: 9pt; margin: 0 0 1.5mm; border: 0; padding: 0; }
+.intro .legend > div { line-height: 1.9; }
+.abl td { font-size: 8.6pt; }
+.abl .lamp { white-space: nowrap; }
+.abl .lamp span { margin-right: 2mm; font-size: 7.5pt; }
+.abl .lamp span::before { width: 4mm; height: 4mm; }
 .foot { display: flex; justify-content: space-between; font-size: 5.6pt; color: #6e7781; padding: 1.4mm 3mm 2mm; border-top: 0.2mm solid #eaeef2; }
 .intro { width: 210mm; min-height: 297mm; margin: 0 auto 8mm; background: #fff; padding: 18mm 18mm; page-break-after: always; break-after: page; }
 .intro h1 { font-size: 22pt; margin: 0 0 2mm; }
@@ -49,12 +79,158 @@ ul.fix li::marker { content: "✓ "; color: var(--c); font-weight: 700; }
 <body>
 <section class="intro">
 <h1>Ethik-Karten: Risiken prüfen und mindern</h1>
-<p class="sub">Ethical Risk Mitigation Cards für den AI Design Sprint: 6 Dimensionen, 24 Karten.</p>
-<p style="font-size:10pt;line-height:1.5">Legt eure KI-Idee in die Mitte. Zieht nacheinander die Karten jeder Dimension, beantwortet die Leitfrage gemeinsam und bewertet das Risiko mit Ampelfarben: Grün = kein Thema, Gelb = beobachten, Rot = vor dem Start klären. Für jede rote Karte notiert ihr mindestens eine Gegenmaßnahme und eine verantwortliche Person.</p>
-<table><tr><td class="sw" style="background:#b42318"></td><td><b>FAI</b></td><td>Fairness und Diskriminierung</td><td>Verzerrte Trainingsdaten · Ungleiche Fehlerquoten · Versteckte Stellvertreter-Merkmale · Ausschluss durch Zugang</td></tr><tr><td class="sw" style="background:#175cd3"></td><td><b>TRA</b></td><td>Transparenz und Erklärbarkeit</td><td>Unerkannte KI · Nicht nachvollziehbare Entscheidungen · Unklare Grenzen des Systems · Fehlende Widerspruchsmöglichkeit</td></tr><tr><td class="sw" style="background:#344054"></td><td><b>DAT</b></td><td>Datenschutz und Sicherheit</td><td>Zu viele personenbezogene Daten · Daten verlassen das Unternehmen · Manipulation der KI · Überwachung von Menschen</td></tr><tr><td class="sw" style="background:#6941c6"></td><td><b>KON</b></td><td>Menschliche Kontrolle und Verantwortung</td><td>Blindes Vertrauen in die KI · Unklare Verantwortung · Zu viel Autonomie · Hochrisiko-Einsatz</td></tr><tr><td class="sw" style="background:#b54708"></td><td><b>ZUV</b></td><td>Zuverlässigkeit und Qualität</td><td>Erfundene Inhalte · Nachlassende Qualität · Unbekannte Grenzfälle · Abhängigkeit vom Anbieter</td></tr><tr><td class="sw" style="background:#067647"></td><td><b>GES</b></td><td>Gesellschaft, Arbeit und Umwelt</td><td>Auswirkungen auf Arbeitsplätze · Verlust von Fähigkeiten · Manipulation und Fehlinformation · Ressourcen- und Energieverbrauch</td></tr></table>
+<p class="sub">Ethical Risk Mitigation Cards für den AI Design Sprint: 1 Ablaufkarte, 6 Dimensionskarten für den Grob-Check und 24 Detailkarten.</p>
+<p style="font-size:10pt;line-height:1.5">Die Ethik-Karten funktionieren als Trichter in zwei Stufen. Stufe 1, Grob-Check (ca. 5 Minuten): Mit den 6 Dimensionskarten bewertet das Team die KI-Idee je Dimension mit einer Ampel: Grün = kein Thema, Gelb = beobachten, Rot = vor dem Start klären. Stufe 2, Detail-Check (ca. 10 Minuten): Nur für Dimensionen mit Gelb oder Rot zieht das Team die 4 zugehörigen Detailkarten, prüft die Warnsignale und notiert Gegenmaßnahmen mit einer verantwortlichen Person.</p>
+<h2 style="font-size:13pt;margin:6mm 0 2mm">Ablaufbogen: Grob-Check je Dimension</h2>
+<table class="abl"><tr><td class="sw" style="background:#b42318"></td><td><b>FAI</b><br>Fairness und Diskriminierung</td><td>Könnte die Lösung bestimmte Menschen oder Gruppen benachteiligen oder ausschließen?<br><small style="color:#57606a">Detailkarten: FAI-1 Verzerrte Trainingsdaten · FAI-2 Ungleiche Fehlerquoten · FAI-3 Versteckte Stellvertreter-Merkmale · FAI-4 Ausschluss durch Zugang</small></td><td class="lamp"><span class="g">Grün</span><span class="y">Gelb</span><span class="r">Rot</span></td></tr><tr><td class="sw" style="background:#175cd3"></td><td><b>TRA</b><br>Transparenz und Erklärbarkeit</td><td>Verstehen Betroffene, dass KI im Spiel ist, wie sie zu Ergebnissen kommt und wie sie widersprechen können?<br><small style="color:#57606a">Detailkarten: TRA-1 Unerkannte KI · TRA-2 Nicht nachvollziehbare Entscheidungen · TRA-3 Unklare Grenzen des Systems · TRA-4 Fehlende Widerspruchsmöglichkeit</small></td><td class="lamp"><span class="g">Grün</span><span class="y">Gelb</span><span class="r">Rot</span></td></tr><tr><td class="sw" style="background:#344054"></td><td><b>DAT</b><br>Datenschutz und Sicherheit</td><td>Verarbeiten wir personenbezogene oder vertrauliche Daten, oder ließe sich die Lösung missbrauchen?<br><small style="color:#57606a">Detailkarten: DAT-1 Zu viele personenbezogene Daten · DAT-2 Daten verlassen das Unternehmen · DAT-3 Manipulation der KI · DAT-4 Überwachung von Menschen</small></td><td class="lamp"><span class="g">Grün</span><span class="y">Gelb</span><span class="r">Rot</span></td></tr><tr><td class="sw" style="background:#6941c6"></td><td><b>KON</b><br>Menschliche Kontrolle und Verantwortung</td><td>Entscheidet oder handelt die KI bei Dingen, die Menschen spürbar betreffen oder schwer rückgängig zu machen sind?<br><small style="color:#57606a">Detailkarten: KON-1 Blindes Vertrauen in die KI · KON-2 Unklare Verantwortung · KON-3 Zu viel Autonomie · KON-4 Hochrisiko-Einsatz</small></td><td class="lamp"><span class="g">Grün</span><span class="y">Gelb</span><span class="r">Rot</span></td></tr><tr><td class="sw" style="background:#b54708"></td><td><b>ZUV</b><br>Zuverlässigkeit und Qualität</td><td>Was passiert, wenn die KI sich irrt, mit der Zeit schlechter wird oder ausfällt?<br><small style="color:#57606a">Detailkarten: ZUV-1 Erfundene Inhalte · ZUV-2 Nachlassende Qualität · ZUV-3 Unbekannte Grenzfälle · ZUV-4 Abhängigkeit vom Anbieter</small></td><td class="lamp"><span class="g">Grün</span><span class="y">Gelb</span><span class="r">Rot</span></td></tr><tr><td class="sw" style="background:#067647"></td><td><b>GES</b><br>Gesellschaft, Arbeit und Umwelt</td><td>Verändert die Lösung Arbeit, Fähigkeiten, Meinungsbildung oder Ressourcenverbrauch spürbar?<br><small style="color:#57606a">Detailkarten: GES-1 Auswirkungen auf Arbeitsplätze · GES-2 Verlust von Fähigkeiten · GES-3 Manipulation und Fehlinformation · GES-4 Ressourcen- und Energieverbrauch</small></td><td class="lamp"><span class="g">Grün</span><span class="y">Gelb</span><span class="r">Rot</span></td></tr></table>
 <p class="hint">Drucken: A4, Skalierung 100 % (tatsächliche Größe), beidseitig mit Bindung an der langen Kante. Auf jeden Bogen mit Vorderseiten folgt der Bogen mit den passenden Rückseiten. Die leere Seite nach dieser Übersicht sorgt dafür, dass Vorder- und Rückseiten auf demselben Blatt landen. Kartengröße 63 × 88 mm (Spielkartenformat); an den gestrichelten Linien schneiden.</p>
 </section>
 <section class="intro blank" aria-hidden="true"></section>
+<section class="sheet">
+<div class="card front ethics" style="--c:#101828">
+  <div class="band"><span>So geht's</span><span class="code">ABLAUF</span></div>
+  <div class="body">
+    <div class="cat">Ethik-Trichter</div>
+    <h2>In zwei Stufen zur Risiko&shy;bewertung</h2>
+    <p><b>1. Grob-Check (5 Min.)</b><br>Die 6 Dimensionskarten durchgehen und jede mit Grün, Gelb oder Rot bewerten.</p>
+    <p><b>2. Detail-Check (10 Min.)</b><br>Nur bei Gelb oder Rot die 4 Detailkarten der Dimension ziehen, Warnsignale prüfen und Gegenmaßnahmen mit Verantwortlichen notieren.</p>
+  </div>
+  <div class="foot"><span>Ethik-Karten</span><span></span></div>
+</div>
+<div class="card front ethics dimcard" style="--c:#b42318">
+  <div class="band"><span>Stufe 1 · Grob-Check</span><span class="code">FAI</span></div>
+  <div class="body">
+    <div class="cat">Dimension</div>
+    <h2>Fairness und Diskriminierung</h2>
+    <p class="q">Könnte die Lösung bestimmte Menschen oder Gruppen benachteiligen oder ausschließen?</p>
+    <div class="lbl">Eher Gelb oder Rot, wenn …</div>
+    <ul class="warn"><li>Die KI entscheidet oder bewertet etwas über Menschen.</li><li>Die Daten bilden nicht alle Betroffenen gleich gut ab.</li></ul>
+  </div>
+  <div class="ampel"><span class="g">Grün</span><span class="y">Gelb</span><span class="r">Rot</span></div>
+  <div class="foot"><span>Ethik-Karten</span><span>FAI</span></div>
+</div>
+<div class="card front ethics dimcard" style="--c:#175cd3">
+  <div class="band"><span>Stufe 1 · Grob-Check</span><span class="code">TRA</span></div>
+  <div class="body">
+    <div class="cat">Dimension</div>
+    <h2>Transparenz und Erklärbarkeit</h2>
+    <p class="q">Verstehen Betroffene, dass KI im Spiel ist, wie sie zu Ergebnissen kommt und wie sie widersprechen können?</p>
+    <div class="lbl">Eher Gelb oder Rot, wenn …</div>
+    <ul class="warn"><li>Kunden oder Mitarbeitende interagieren direkt mit der KI.</li><li>Ergebnisse haben Folgen für Einzelne.</li></ul>
+  </div>
+  <div class="ampel"><span class="g">Grün</span><span class="y">Gelb</span><span class="r">Rot</span></div>
+  <div class="foot"><span>Ethik-Karten</span><span>TRA</span></div>
+</div>
+<div class="card front ethics dimcard" style="--c:#344054">
+  <div class="band"><span>Stufe 1 · Grob-Check</span><span class="code">DAT</span></div>
+  <div class="body">
+    <div class="cat">Dimension</div>
+    <h2>Datenschutz und Sicherheit</h2>
+    <p class="q">Verarbeiten wir personenbezogene oder vertrauliche Daten, oder ließe sich die Lösung missbrauchen?</p>
+    <div class="lbl">Eher Gelb oder Rot, wenn …</div>
+    <ul class="warn"><li>Personendaten, Bilder, Stimmen oder Geschäftsgeheimnisse sind im Spiel.</li><li>Ein externer KI-Dienst wird genutzt.</li></ul>
+  </div>
+  <div class="ampel"><span class="g">Grün</span><span class="y">Gelb</span><span class="r">Rot</span></div>
+  <div class="foot"><span>Ethik-Karten</span><span>DAT</span></div>
+</div>
+<div class="card front ethics dimcard" style="--c:#6941c6">
+  <div class="band"><span>Stufe 1 · Grob-Check</span><span class="code">KON</span></div>
+  <div class="body">
+    <div class="cat">Dimension</div>
+    <h2>Menschliche Kontrolle und Verantwortung</h2>
+    <p class="q">Entscheidet oder handelt die KI bei Dingen, die Menschen spürbar betreffen oder schwer rückgängig zu machen sind?</p>
+    <div class="lbl">Eher Gelb oder Rot, wenn …</div>
+    <ul class="warn"><li>Die KI handelt ohne menschliche Freigabe.</li><li>Es geht um Arbeit, Geld, Bildung, Gesundheit oder Sicherheit.</li></ul>
+  </div>
+  <div class="ampel"><span class="g">Grün</span><span class="y">Gelb</span><span class="r">Rot</span></div>
+  <div class="foot"><span>Ethik-Karten</span><span>KON</span></div>
+</div>
+<div class="card front ethics dimcard" style="--c:#b54708">
+  <div class="band"><span>Stufe 1 · Grob-Check</span><span class="code">ZUV</span></div>
+  <div class="body">
+    <div class="cat">Dimension</div>
+    <h2>Zuverlässigkeit und Qualität</h2>
+    <p class="q">Was passiert, wenn die KI sich irrt, mit der Zeit schlechter wird oder ausfällt?</p>
+    <div class="lbl">Eher Gelb oder Rot, wenn …</div>
+    <ul class="warn"><li>Fehler würden Kunden, Geld oder Sicherheit treffen.</li><li>Es gibt keinen Plan B ohne KI.</li></ul>
+  </div>
+  <div class="ampel"><span class="g">Grün</span><span class="y">Gelb</span><span class="r">Rot</span></div>
+  <div class="foot"><span>Ethik-Karten</span><span>ZUV</span></div>
+</div>
+<div class="card front ethics dimcard" style="--c:#067647">
+  <div class="band"><span>Stufe 1 · Grob-Check</span><span class="code">GES</span></div>
+  <div class="body">
+    <div class="cat">Dimension</div>
+    <h2>Gesellschaft, Arbeit und Umwelt</h2>
+    <p class="q">Verändert die Lösung Arbeit, Fähigkeiten, Meinungsbildung oder Ressourcenverbrauch spürbar?</p>
+    <div class="lbl">Eher Gelb oder Rot, wenn …</div>
+    <ul class="warn"><li>Aufgaben von Mitarbeitenden fallen weg oder ändern sich stark.</li><li>Die Lösung beeinflusst, was Menschen glauben oder kaufen.</li></ul>
+  </div>
+  <div class="ampel"><span class="g">Grün</span><span class="y">Gelb</span><span class="r">Rot</span></div>
+  <div class="foot"><span>Ethik-Karten</span><span>GES</span></div>
+</div><div class="card empty"></div><div class="card empty"></div></section>
+<section class="sheet backs">
+<div class="card back ethics dimcard" style="--c:#175cd3">
+  <div class="band"><span>Stufe 2 · Detail-Check</span><span class="code">TRA</span></div>
+  <div class="body">
+    <h3>Bei Gelb oder Rot ziehen:</h3>
+    <ol><li><b>TRA-1 Unerkannte KI</b><span>Wissen Menschen, dass sie mit einer KI sprechen oder dass ein Inhalt von einer KI stammt?</span></li><li><b>TRA-2 Nicht nachvollziehbare Entscheidungen</b><span>Können wir einer betroffenen Person erklären, warum die KI zu diesem Ergebnis gekommen ist?</span></li><li><b>TRA-3 Unklare Grenzen des Systems</b><span>Wissen Nutzende, wofür die KI gedacht ist und wofür nicht?</span></li><li><b>TRA-4 Fehlende Widerspruchsmöglichkeit</b><span>Wie können Betroffene ein KI-Ergebnis anfechten und korrigieren lassen?</span></li></ol>
+  </div>
+  <div class="foot"><span>Transparenz und Erklärbarkeit</span><span>Ethik-Karten</span></div>
+</div>
+<div class="card back ethics dimcard" style="--c:#b42318">
+  <div class="band"><span>Stufe 2 · Detail-Check</span><span class="code">FAI</span></div>
+  <div class="body">
+    <h3>Bei Gelb oder Rot ziehen:</h3>
+    <ol><li><b>FAI-1 Verzerrte Trainingsdaten</b><span>Spiegeln unsere Daten alle Menschen wider, für die die KI entscheidet, oder nur einen Teil davon?</span></li><li><b>FAI-2 Ungleiche Fehlerquoten</b><span>Macht die KI bei manchen Gruppen mehr Fehler als bei anderen?</span></li><li><b>FAI-3 Versteckte Stellvertreter-Merkmale</b><span>Nutzt die KI Merkmale, die indirekt auf Herkunft, Geschlecht, Alter oder Gesundheit schließen lassen?</span></li><li><b>FAI-4 Ausschluss durch Zugang</b><span>Wer kann die KI-Lösung nicht oder nur schlecht nutzen?</span></li></ol>
+  </div>
+  <div class="foot"><span>Fairness und Diskriminierung</span><span>Ethik-Karten</span></div>
+</div>
+<div class="card back ethics" style="--c:#101828">
+  <div class="band"><span>Ampel</span><span class="code">ABLAUF</span></div>
+  <div class="body">
+    <h3>Was bedeuten die Farben?</h3>
+    <ul class="ampel-list">
+      <li><span class="g">Grün</span> Kein relevantes Risiko erkennbar. Weiter zur nächsten Dimension.</li>
+      <li><span class="y">Gelb</span> Risiko möglich. Im Detail-Check prüfen und im Projekt beobachten.</li>
+      <li><span class="r">Rot</span> Ernstes Risiko. Vor dem Start klären, Gegenmaßnahme und verantwortliche Person festlegen.</li>
+    </ul>
+    <p class="note">Tipp: Die Fähigkeitskarten nennen auf der Rückseite unter „Ethik-Check“ die Detailkarten, die für diese Fähigkeit besonders wichtig sind.</p>
+  </div>
+  <div class="foot"><span>Ethik-Karten</span><span></span></div>
+</div>
+<div class="card back ethics dimcard" style="--c:#b54708">
+  <div class="band"><span>Stufe 2 · Detail-Check</span><span class="code">ZUV</span></div>
+  <div class="body">
+    <h3>Bei Gelb oder Rot ziehen:</h3>
+    <ol><li><b>ZUV-1 Erfundene Inhalte</b><span>Was passiert, wenn die KI überzeugend klingende, aber falsche Antworten gibt?</span></li><li><b>ZUV-2 Nachlassende Qualität</b><span>Woran merken wir, dass die KI mit der Zeit schlechter wird?</span></li><li><b>ZUV-3 Unbekannte Grenzfälle</b><span>Wie verhält sich die KI bei seltenen, ungewöhnlichen oder extremen Fällen?</span></li><li><b>ZUV-4 Abhängigkeit vom Anbieter</b><span>Was tun wir, wenn der KI-Anbieter sein Modell ändert, teurer wird oder ausfällt?</span></li></ol>
+  </div>
+  <div class="foot"><span>Zuverlässigkeit und Qualität</span><span>Ethik-Karten</span></div>
+</div>
+<div class="card back ethics dimcard" style="--c:#6941c6">
+  <div class="band"><span>Stufe 2 · Detail-Check</span><span class="code">KON</span></div>
+  <div class="body">
+    <h3>Bei Gelb oder Rot ziehen:</h3>
+    <ol><li><b>KON-1 Blindes Vertrauen in die KI</b><span>Prüfen Menschen KI-Vorschläge noch wirklich, oder klicken sie nur auf „Übernehmen“?</span></li><li><b>KON-2 Unklare Verantwortung</b><span>Wer ist verantwortlich, wenn die KI einen Fehler macht?</span></li><li><b>KON-3 Zu viel Autonomie</b><span>Darf die KI Dinge tun, die man nur schwer rückgängig machen kann?</span></li><li><b>KON-4 Hochrisiko-Einsatz</b><span>Fällt unser Vorhaben in einen Bereich, den der EU AI Act als hochriskant einstuft?</span></li></ol>
+  </div>
+  <div class="foot"><span>Menschliche Kontrolle und Verantwortung</span><span>Ethik-Karten</span></div>
+</div>
+<div class="card back ethics dimcard" style="--c:#344054">
+  <div class="band"><span>Stufe 2 · Detail-Check</span><span class="code">DAT</span></div>
+  <div class="body">
+    <h3>Bei Gelb oder Rot ziehen:</h3>
+    <ol><li><b>DAT-1 Zu viele personenbezogene Daten</b><span>Brauchen wir wirklich alle Daten, die wir verwenden wollen?</span></li><li><b>DAT-2 Daten verlassen das Unternehmen</b><span>Wohin fließen Eingaben und Dokumente, wenn wir einen externen KI-Dienst nutzen?</span></li><li><b>DAT-3 Manipulation der KI</b><span>Was passiert, wenn jemand die KI gezielt austricksen will?</span></li><li><b>DAT-4 Überwachung von Menschen</b><span>Könnte die Lösung genutzt werden, um Mitarbeitende oder Kunden unangemessen zu überwachen?</span></li></ol>
+  </div>
+  <div class="foot"><span>Datenschutz und Sicherheit</span><span>Ethik-Karten</span></div>
+</div><div class="card empty"></div><div class="card empty"></div>
+<div class="card back ethics dimcard" style="--c:#067647">
+  <div class="band"><span>Stufe 2 · Detail-Check</span><span class="code">GES</span></div>
+  <div class="body">
+    <h3>Bei Gelb oder Rot ziehen:</h3>
+    <ol><li><b>GES-1 Auswirkungen auf Arbeitsplätze</b><span>Wie verändert die KI die Arbeit der Menschen, die heute diese Aufgabe erledigen?</span></li><li><b>GES-2 Verlust von Fähigkeiten</b><span>Verlernen Menschen wichtige Fähigkeiten, weil die KI sie übernimmt?</span></li><li><b>GES-3 Manipulation und Fehlinformation</b><span>Könnte unsere Lösung Menschen täuschen, unter Druck setzen oder Falschinformationen verbreiten?</span></li><li><b>GES-4 Ressourcen- und Energieverbrauch</b><span>Steht der Nutzen der KI in einem vernünftigen Verhältnis zu Energie- und Kostenaufwand?</span></li></ol>
+  </div>
+  <div class="foot"><span>Gesellschaft, Arbeit und Umwelt</span><span>Ethik-Karten</span></div>
+</div></section>
 <section class="sheet">
 <div class="card front ethics" style="--c:#b42318">
   <div class="band"><span>Ethik-Karte</span><span class="code">FAI-1</span></div>

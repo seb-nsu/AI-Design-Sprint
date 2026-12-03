@@ -2,14 +2,62 @@
   "title": "Ethik-Karten: Risiken prüfen und mindern",
   "subtitle": "Ethical Risk Mitigation Cards für den AI Design Sprint",
   "language": "de",
-  "usage": "Legt eure KI-Idee in die Mitte. Zieht nacheinander die Karten jeder Dimension, beantwortet die Leitfrage gemeinsam und bewertet das Risiko mit Ampelfarben: Grün = kein Thema, Gelb = beobachten, Rot = vor dem Start klären. Für jede rote Karte notiert ihr mindestens eine Gegenmaßnahme und eine verantwortliche Person.",
+  "usage": "Die Ethik-Karten funktionieren als Trichter in zwei Stufen. Stufe 1, Grob-Check (ca. 5 Minuten): Mit den 6 Dimensionskarten bewertet das Team die KI-Idee je Dimension mit einer Ampel: Grün = kein Thema, Gelb = beobachten, Rot = vor dem Start klären. Stufe 2, Detail-Check (ca. 10 Minuten): Nur für Dimensionen mit Gelb oder Rot zieht das Team die 4 zugehörigen Detailkarten, prüft die Warnsignale und notiert Gegenmaßnahmen mit einer verantwortlichen Person.",
   "dimensions": {
-    "FAI": { "name": "Fairness und Diskriminierung", "color": "#b42318" },
-    "TRA": { "name": "Transparenz und Erklärbarkeit", "color": "#175cd3" },
-    "DAT": { "name": "Datenschutz und Sicherheit", "color": "#344054" },
-    "KON": { "name": "Menschliche Kontrolle und Verantwortung", "color": "#6941c6" },
-    "ZUV": { "name": "Zuverlässigkeit und Qualität", "color": "#b54708" },
-    "GES": { "name": "Gesellschaft, Arbeit und Umwelt", "color": "#067647" }
+    "FAI": {
+      "name": "Fairness und Diskriminierung",
+      "color": "#b42318",
+      "question": "Könnte die Lösung bestimmte Menschen oder Gruppen benachteiligen oder ausschließen?",
+      "flags": [
+        "Die KI entscheidet oder bewertet etwas über Menschen.",
+        "Die Daten bilden nicht alle Betroffenen gleich gut ab."
+      ]
+    },
+    "TRA": {
+      "name": "Transparenz und Erklärbarkeit",
+      "color": "#175cd3",
+      "question": "Verstehen Betroffene, dass KI im Spiel ist, wie sie zu Ergebnissen kommt und wie sie widersprechen können?",
+      "flags": [
+        "Kunden oder Mitarbeitende interagieren direkt mit der KI.",
+        "Ergebnisse haben Folgen für Einzelne."
+      ]
+    },
+    "DAT": {
+      "name": "Datenschutz und Sicherheit",
+      "color": "#344054",
+      "question": "Verarbeiten wir personenbezogene oder vertrauliche Daten, oder ließe sich die Lösung missbrauchen?",
+      "flags": [
+        "Personendaten, Bilder, Stimmen oder Geschäftsgeheimnisse sind im Spiel.",
+        "Ein externer KI-Dienst wird genutzt."
+      ]
+    },
+    "KON": {
+      "name": "Menschliche Kontrolle und Verantwortung",
+      "color": "#6941c6",
+      "question": "Entscheidet oder handelt die KI bei Dingen, die Menschen spürbar betreffen oder schwer rückgängig zu machen sind?",
+      "flags": [
+        "Die KI handelt ohne menschliche Freigabe.",
+        "Es geht um Arbeit, Geld, Bildung, Gesundheit oder Sicherheit."
+      ]
+    },
+    "ZUV": {
+      "name": "Zuverlässigkeit und Qualität",
+      "color": "#b54708",
+      "question": "Was passiert, wenn die KI sich irrt, mit der Zeit schlechter wird oder ausfällt?",
+      "flags": [
+        "Fehler würden Kunden, Geld oder Sicherheit treffen.",
+        "Es gibt keinen Plan B ohne KI."
+      ]
+    },
+    "GES": {
+      "name": "Gesellschaft, Arbeit und Umwelt",
+      "color": "#067647",
+      "question": "Verändert die Lösung Arbeit, Fähigkeiten, Meinungsbildung oder Ressourcenverbrauch spürbar?",
+      "flags": [
+        "Aufgaben von Mitarbeitenden fallen weg oder ändern sich stark.",
+        "Die Lösung beeinflusst, was Menschen glauben oder kaufen."
+      ]
+    }
   },
   "cards": {
     "FAI": [
@@ -17,29 +65,57 @@
         "name": "Verzerrte Trainingsdaten",
         "question": "Spiegeln unsere Daten alle Menschen wider, für die die KI entscheidet, oder nur einen Teil davon?",
         "text": "Lernt eine KI aus einseitigen oder historisch unfairen Daten, übernimmt sie diese Muster und kann sie sogar verstärken.",
-        "signals": ["Daten stammen überwiegend aus einer Region, Altersgruppe oder Kundengruppe.", "Frühere Entscheidungen waren selbst nicht neutral."],
-        "measures": ["Zusammensetzung der Daten dokumentieren und Lücken benennen.", "Fehlende Gruppen gezielt ergänzen oder stärker gewichten.", "Ergebnisse vor dem Start getrennt nach Gruppen auswerten."]
+        "signals": [
+          "Daten stammen überwiegend aus einer Region, Altersgruppe oder Kundengruppe.",
+          "Frühere Entscheidungen waren selbst nicht neutral."
+        ],
+        "measures": [
+          "Zusammensetzung der Daten dokumentieren und Lücken benennen.",
+          "Fehlende Gruppen gezielt ergänzen oder stärker gewichten.",
+          "Ergebnisse vor dem Start getrennt nach Gruppen auswerten."
+        ]
       },
       {
         "name": "Ungleiche Fehlerquoten",
         "question": "Macht die KI bei manchen Gruppen mehr Fehler als bei anderen?",
         "text": "Eine KI kann im Durchschnitt gut sein und trotzdem bei bestimmten Gruppen, etwa Frauen, Älteren oder Menschen mit Akzent, deutlich schlechter abschneiden.",
-        "signals": ["Es wird nur eine Gesamtgenauigkeit berichtet.", "Beschwerden häufen sich bei bestimmten Kundengruppen."],
-        "measures": ["Fairness-Kennzahlen je Gruppe festlegen und regelmäßig messen.", "Schwellenwerte definieren, ab denen nachgebessert wird.", "Betroffene Gruppen in Tests einbeziehen."]
+        "signals": [
+          "Es wird nur eine Gesamtgenauigkeit berichtet.",
+          "Beschwerden häufen sich bei bestimmten Kundengruppen."
+        ],
+        "measures": [
+          "Fairness-Kennzahlen je Gruppe festlegen und regelmäßig messen.",
+          "Schwellenwerte definieren, ab denen nachgebessert wird.",
+          "Betroffene Gruppen in Tests einbeziehen."
+        ]
       },
       {
         "name": "Versteckte Stellvertreter-Merkmale",
         "question": "Nutzt die KI Merkmale, die indirekt auf Herkunft, Geschlecht, Alter oder Gesundheit schließen lassen?",
         "text": "Auch wenn geschützte Merkmale entfernt werden, können Postleitzahl, Vorname oder Einkaufsverhalten sie verraten und so zu Benachteiligung führen.",
-        "signals": ["Merkmale wie Wohnort oder Sprache haben großen Einfluss auf das Ergebnis.", "Niemand kann erklären, warum ein Merkmal wichtig ist."],
-        "measures": ["Einflussreiche Merkmale auf mögliche Stellvertreter-Effekte prüfen.", "Fragliche Merkmale testweise entfernen und Auswirkung messen.", "Juristische Einschätzung zum Antidiskriminierungsrecht einholen."]
+        "signals": [
+          "Merkmale wie Wohnort oder Sprache haben großen Einfluss auf das Ergebnis.",
+          "Niemand kann erklären, warum ein Merkmal wichtig ist."
+        ],
+        "measures": [
+          "Einflussreiche Merkmale auf mögliche Stellvertreter-Effekte prüfen.",
+          "Fragliche Merkmale testweise entfernen und Auswirkung messen.",
+          "Juristische Einschätzung zum Antidiskriminierungsrecht einholen."
+        ]
       },
       {
         "name": "Ausschluss durch Zugang",
         "question": "Wer kann die KI-Lösung nicht oder nur schlecht nutzen?",
         "text": "Digitale Angebote können Menschen ausschließen, etwa ohne Smartphone, mit Behinderung, geringer Lesekompetenz oder anderer Muttersprache.",
-        "signals": ["Der neue KI-Kanal ersetzt den bisherigen persönlichen Kontakt vollständig.", "Barrierefreiheit wurde nicht getestet."],
-        "measures": ["Einen gleichwertigen Weg ohne KI anbieten.", "Barrierefreiheit und einfache Sprache von Anfang an mitplanen.", "Mit vielfältigen Nutzergruppen testen."]
+        "signals": [
+          "Der neue KI-Kanal ersetzt den bisherigen persönlichen Kontakt vollständig.",
+          "Barrierefreiheit wurde nicht getestet."
+        ],
+        "measures": [
+          "Einen gleichwertigen Weg ohne KI anbieten.",
+          "Barrierefreiheit und einfache Sprache von Anfang an mitplanen.",
+          "Mit vielfältigen Nutzergruppen testen."
+        ]
       }
     ],
     "TRA": [
@@ -47,29 +123,57 @@
         "name": "Unerkannte KI",
         "question": "Wissen Menschen, dass sie mit einer KI sprechen oder dass ein Inhalt von einer KI stammt?",
         "text": "Wer nicht weiß, dass eine KI im Spiel ist, kann Aussagen nicht richtig einordnen. Für viele Fälle schreibt der EU AI Act eine Kennzeichnung vor.",
-        "signals": ["Der Chatbot hat einen menschlichen Namen und kein Hinweisschild.", "KI-erzeugte Bilder oder Texte werden ohne Hinweis veröffentlicht."],
-        "measures": ["KI-Einsatz klar und früh kennzeichnen.", "Erzeugte Medien technisch und sichtbar markieren.", "Jederzeit die Möglichkeit bieten, einen Menschen zu erreichen."]
+        "signals": [
+          "Der Chatbot hat einen menschlichen Namen und kein Hinweisschild.",
+          "KI-erzeugte Bilder oder Texte werden ohne Hinweis veröffentlicht."
+        ],
+        "measures": [
+          "KI-Einsatz klar und früh kennzeichnen.",
+          "Erzeugte Medien technisch und sichtbar markieren.",
+          "Jederzeit die Möglichkeit bieten, einen Menschen zu erreichen."
+        ]
       },
       {
         "name": "Nicht nachvollziehbare Entscheidungen",
         "question": "Können wir einer betroffenen Person erklären, warum die KI zu diesem Ergebnis gekommen ist?",
         "text": "Bei Entscheidungen über Menschen, etwa Kredite, Bewerbungen oder Leistungen, müssen Gründe verständlich gemacht werden können.",
-        "signals": ["Fachleute können Ergebnisse nicht begründen.", "Auf Nachfragen gibt es nur „Das hat das System so entschieden“."],
-        "measures": ["Erklärbare Modelle bevorzugen, wo es um Menschen geht.", "Die wichtigsten Gründe je Entscheidung mitliefern.", "Musterantworten für Nachfragen vorbereiten."]
+        "signals": [
+          "Fachleute können Ergebnisse nicht begründen.",
+          "Auf Nachfragen gibt es nur „Das hat das System so entschieden“."
+        ],
+        "measures": [
+          "Erklärbare Modelle bevorzugen, wo es um Menschen geht.",
+          "Die wichtigsten Gründe je Entscheidung mitliefern.",
+          "Musterantworten für Nachfragen vorbereiten."
+        ]
       },
       {
         "name": "Unklare Grenzen des Systems",
         "question": "Wissen Nutzende, wofür die KI gedacht ist und wofür nicht?",
         "text": "Wird eine KI außerhalb ihres Zwecks eingesetzt, steigen Fehler und Risiken. Grenzen müssen deshalb klar kommuniziert werden.",
-        "signals": ["Es gibt keine Beschreibung des Einsatzzwecks.", "Nutzende verwenden das Werkzeug für Dinge, die nie getestet wurden."],
-        "measures": ["Einen kurzen Steckbrief mit Zweck, Grenzen und Datenbasis erstellen.", "Grenzen direkt in der Oberfläche anzeigen.", "Nutzung beobachten und Fehlgebrauch ansprechen."]
+        "signals": [
+          "Es gibt keine Beschreibung des Einsatzzwecks.",
+          "Nutzende verwenden das Werkzeug für Dinge, die nie getestet wurden."
+        ],
+        "measures": [
+          "Einen kurzen Steckbrief mit Zweck, Grenzen und Datenbasis erstellen.",
+          "Grenzen direkt in der Oberfläche anzeigen.",
+          "Nutzung beobachten und Fehlgebrauch ansprechen."
+        ]
       },
       {
         "name": "Fehlende Widerspruchsmöglichkeit",
         "question": "Wie können Betroffene ein KI-Ergebnis anfechten und korrigieren lassen?",
         "text": "Wer von einer KI-Entscheidung betroffen ist, braucht einen einfachen Weg, Einspruch zu erheben und eine menschliche Prüfung zu verlangen.",
-        "signals": ["Es gibt keinen Ansprechpartner für Einsprüche.", "Korrekturen fließen nicht zurück ins System."],
-        "measures": ["Einen klaren Widerspruchsweg mit Fristen einrichten.", "Einsprüche durch Menschen prüfen lassen.", "Berechtigte Einsprüche zur Verbesserung der KI nutzen."]
+        "signals": [
+          "Es gibt keinen Ansprechpartner für Einsprüche.",
+          "Korrekturen fließen nicht zurück ins System."
+        ],
+        "measures": [
+          "Einen klaren Widerspruchsweg mit Fristen einrichten.",
+          "Einsprüche durch Menschen prüfen lassen.",
+          "Berechtigte Einsprüche zur Verbesserung der KI nutzen."
+        ]
       }
     ],
     "DAT": [
@@ -77,29 +181,57 @@
         "name": "Zu viele personenbezogene Daten",
         "question": "Brauchen wir wirklich alle Daten, die wir verwenden wollen?",
         "text": "Je mehr persönliche Daten verarbeitet werden, desto größer sind die Risiken bei Fehlern oder Lecks. Die DSGVO verlangt Datensparsamkeit und eine klare Rechtsgrundlage.",
-        "signals": ["„Wir nehmen erst mal alles, vielleicht hilft es“.", "Unklar, auf welcher Rechtsgrundlage die Daten genutzt werden."],
-        "measures": ["Nur die nötigen Daten verwenden und anonymisieren oder pseudonymisieren.", "Den Datenschutz früh einbinden, ggf. eine Folgenabschätzung durchführen.", "Lösch- und Aufbewahrungsfristen festlegen."]
+        "signals": [
+          "„Wir nehmen erst mal alles, vielleicht hilft es“.",
+          "Unklar, auf welcher Rechtsgrundlage die Daten genutzt werden."
+        ],
+        "measures": [
+          "Nur die nötigen Daten verwenden und anonymisieren oder pseudonymisieren.",
+          "Den Datenschutz früh einbinden, ggf. eine Folgenabschätzung durchführen.",
+          "Lösch- und Aufbewahrungsfristen festlegen."
+        ]
       },
       {
         "name": "Daten verlassen das Unternehmen",
         "question": "Wohin fließen Eingaben und Dokumente, wenn wir einen externen KI-Dienst nutzen?",
         "text": "Bei Cloud-KI können Daten auf fremden Servern landen oder zum Training genutzt werden, wenn Verträge und Einstellungen das nicht ausschließen.",
-        "signals": ["Mitarbeitende kopieren vertrauliche Inhalte in öffentliche KI-Tools.", "Keine vertragliche Regelung zur Datennutzung durch den Anbieter."],
-        "measures": ["Freigegebene Werkzeuge und klare Nutzungsregeln bereitstellen.", "Auftragsverarbeitung, Speicherort und Trainingsausschluss vertraglich regeln.", "Sensible Daten vor dem Versand automatisch filtern."]
+        "signals": [
+          "Mitarbeitende kopieren vertrauliche Inhalte in öffentliche KI-Tools.",
+          "Keine vertragliche Regelung zur Datennutzung durch den Anbieter."
+        ],
+        "measures": [
+          "Freigegebene Werkzeuge und klare Nutzungsregeln bereitstellen.",
+          "Auftragsverarbeitung, Speicherort und Trainingsausschluss vertraglich regeln.",
+          "Sensible Daten vor dem Versand automatisch filtern."
+        ]
       },
       {
         "name": "Manipulation der KI",
         "question": "Was passiert, wenn jemand die KI gezielt austricksen will?",
         "text": "KI-Systeme lassen sich durch präparierte Eingaben, versteckte Anweisungen in Dokumenten oder manipulierte Daten zu falschem Verhalten bringen.",
-        "signals": ["Die KI verarbeitet Inhalte aus unsicheren Quellen wie E-Mails oder Websites.", "Die KI darf Aktionen ohne Prüfung ausführen."],
-        "measures": ["Angriffe vor dem Start gezielt testen (Red Teaming).", "Rechte der KI auf das Nötigste beschränken.", "Kritische Aktionen nur nach Bestätigung durch einen Menschen."]
+        "signals": [
+          "Die KI verarbeitet Inhalte aus unsicheren Quellen wie E-Mails oder Websites.",
+          "Die KI darf Aktionen ohne Prüfung ausführen."
+        ],
+        "measures": [
+          "Angriffe vor dem Start gezielt testen (Red Teaming).",
+          "Rechte der KI auf das Nötigste beschränken.",
+          "Kritische Aktionen nur nach Bestätigung durch einen Menschen."
+        ]
       },
       {
         "name": "Überwachung von Menschen",
         "question": "Könnte die Lösung genutzt werden, um Mitarbeitende oder Kunden unangemessen zu überwachen?",
         "text": "Viele KI-Fähigkeiten wie Bild-, Sprach- oder Verhaltensanalyse lassen sich auch zur Kontrolle von Personen einsetzen. Das schadet Vertrauen und ist oft unzulässig.",
-        "signals": ["Daten werden personenbezogen statt zusammengefasst ausgewertet.", "Betriebsrat oder Betroffene wurden nicht einbezogen."],
-        "measures": ["Zweck schriftlich begrenzen und Auswertungen auf Personenebene ausschließen.", "Betriebsrat und Datenschutz früh beteiligen.", "Transparent informieren, was erfasst wird und was nicht."]
+        "signals": [
+          "Daten werden personenbezogen statt zusammengefasst ausgewertet.",
+          "Betriebsrat oder Betroffene wurden nicht einbezogen."
+        ],
+        "measures": [
+          "Zweck schriftlich begrenzen und Auswertungen auf Personenebene ausschließen.",
+          "Betriebsrat und Datenschutz früh beteiligen.",
+          "Transparent informieren, was erfasst wird und was nicht."
+        ]
       }
     ],
     "KON": [
@@ -107,29 +239,57 @@
         "name": "Blindes Vertrauen in die KI",
         "question": "Prüfen Menschen KI-Vorschläge noch wirklich, oder klicken sie nur auf „Übernehmen“?",
         "text": "Wenn eine KI meistens richtig liegt, verlassen sich Menschen schnell zu sehr auf sie und übersehen Fehler. Fachbegriff: Automation Bias.",
-        "signals": ["Die Bestätigungsquote liegt nahe 100 Prozent.", "Für die Prüfung bleibt kaum Zeit."],
-        "measures": ["Unsicherheit der KI sichtbar machen.", "Stichproben mit bewusst schwierigen Fällen einstreuen.", "Genug Zeit und Schulung für die Prüfung einplanen."]
+        "signals": [
+          "Die Bestätigungsquote liegt nahe 100 Prozent.",
+          "Für die Prüfung bleibt kaum Zeit."
+        ],
+        "measures": [
+          "Unsicherheit der KI sichtbar machen.",
+          "Stichproben mit bewusst schwierigen Fällen einstreuen.",
+          "Genug Zeit und Schulung für die Prüfung einplanen."
+        ]
       },
       {
         "name": "Unklare Verantwortung",
         "question": "Wer ist verantwortlich, wenn die KI einen Fehler macht?",
         "text": "Ohne klare Zuständigkeit schiebt man Fehler auf „das System“. Jemand muss für Ergebnisse, Überwachung und Verbesserungen einstehen.",
-        "signals": ["Niemand ist als Verantwortliche oder Verantwortlicher benannt.", "IT, Fachbereich und Anbieter verweisen aufeinander."],
-        "measures": ["Eine verantwortliche Person für das KI-System benennen.", "Zuständigkeiten für Betrieb, Fehler und Beschwerden festlegen.", "Entscheidungen und Änderungen dokumentieren."]
+        "signals": [
+          "Niemand ist als Verantwortliche oder Verantwortlicher benannt.",
+          "IT, Fachbereich und Anbieter verweisen aufeinander."
+        ],
+        "measures": [
+          "Eine verantwortliche Person für das KI-System benennen.",
+          "Zuständigkeiten für Betrieb, Fehler und Beschwerden festlegen.",
+          "Entscheidungen und Änderungen dokumentieren."
+        ]
       },
       {
         "name": "Zu viel Autonomie",
         "question": "Darf die KI Dinge tun, die man nur schwer rückgängig machen kann?",
         "text": "Je selbstständiger eine KI handelt, etwa Geld überweist, Verträge kündigt oder Nachrichten versendet, desto größer ist der mögliche Schaden bei Fehlern.",
-        "signals": ["Die KI handelt ohne Freigabe in externen Systemen.", "Es gibt keine Obergrenzen für Beträge oder Mengen."],
-        "measures": ["Handlungsspielraum stufenweise erweitern.", "Freigaben für folgenreiche oder unumkehrbare Schritte einbauen.", "Eine Not-Aus-Funktion und ein Protokoll aller Aktionen vorsehen."]
+        "signals": [
+          "Die KI handelt ohne Freigabe in externen Systemen.",
+          "Es gibt keine Obergrenzen für Beträge oder Mengen."
+        ],
+        "measures": [
+          "Handlungsspielraum stufenweise erweitern.",
+          "Freigaben für folgenreiche oder unumkehrbare Schritte einbauen.",
+          "Eine Not-Aus-Funktion und ein Protokoll aller Aktionen vorsehen."
+        ]
       },
       {
         "name": "Hochrisiko-Einsatz",
         "question": "Fällt unser Vorhaben in einen Bereich, den der EU AI Act als hochriskant einstuft?",
         "text": "Für KI in Bereichen wie Personalauswahl, Kreditvergabe, Bildung oder kritischer Infrastruktur gelten strenge Pflichten. Manche Anwendungen sind ganz verboten.",
-        "signals": ["Die KI entscheidet über Zugang zu Arbeit, Geld, Bildung oder Leistungen.", "Eine rechtliche Einordnung wurde noch nicht gemacht."],
-        "measures": ["Den Anwendungsfall früh rechtlich einordnen lassen.", "Pflichten wie Risikomanagement, Dokumentation und Aufsicht einplanen.", "Bei Zweifel eine weniger riskante Variante prüfen."]
+        "signals": [
+          "Die KI entscheidet über Zugang zu Arbeit, Geld, Bildung oder Leistungen.",
+          "Eine rechtliche Einordnung wurde noch nicht gemacht."
+        ],
+        "measures": [
+          "Den Anwendungsfall früh rechtlich einordnen lassen.",
+          "Pflichten wie Risikomanagement, Dokumentation und Aufsicht einplanen.",
+          "Bei Zweifel eine weniger riskante Variante prüfen."
+        ]
       }
     ],
     "ZUV": [
@@ -137,29 +297,57 @@
         "name": "Erfundene Inhalte",
         "question": "Was passiert, wenn die KI überzeugend klingende, aber falsche Antworten gibt?",
         "text": "Generative KI kann Fakten, Quellen oder Zahlen erfinden. Fachbegriff: Halluzination. Das ist besonders gefährlich, wenn niemand nachprüft.",
-        "signals": ["Antworten enthalten keine Quellen.", "Ergebnisse gehen ungeprüft an Kunden."],
-        "measures": ["Antworten an geprüfte eigene Quellen binden und diese anzeigen.", "Kritische Inhalte von Fachleuten freigeben lassen.", "Die KI darf sagen „Das weiß ich nicht“."]
+        "signals": [
+          "Antworten enthalten keine Quellen.",
+          "Ergebnisse gehen ungeprüft an Kunden."
+        ],
+        "measures": [
+          "Antworten an geprüfte eigene Quellen binden und diese anzeigen.",
+          "Kritische Inhalte von Fachleuten freigeben lassen.",
+          "Die KI darf sagen „Das weiß ich nicht“."
+        ]
       },
       {
         "name": "Nachlassende Qualität",
         "question": "Woran merken wir, dass die KI mit der Zeit schlechter wird?",
         "text": "Die Welt ändert sich, etwa Kundenverhalten, Produkte oder Gesetze. Ein Modell, das gestern gut war, kann heute daneben liegen. Fachbegriff: Data Drift.",
-        "signals": ["Die Qualität wurde nur einmal vor dem Start gemessen.", "Niemand schaut regelmäßig auf Kennzahlen."],
-        "measures": ["Qualitätskennzahlen laufend überwachen.", "Regelmäßige Überprüfung und Nachtraining einplanen.", "Feedback der Nutzenden systematisch sammeln."]
+        "signals": [
+          "Die Qualität wurde nur einmal vor dem Start gemessen.",
+          "Niemand schaut regelmäßig auf Kennzahlen."
+        ],
+        "measures": [
+          "Qualitätskennzahlen laufend überwachen.",
+          "Regelmäßige Überprüfung und Nachtraining einplanen.",
+          "Feedback der Nutzenden systematisch sammeln."
+        ]
       },
       {
         "name": "Unbekannte Grenzfälle",
         "question": "Wie verhält sich die KI bei seltenen, ungewöhnlichen oder extremen Fällen?",
         "text": "KI funktioniert meist gut bei typischen Fällen. Bei seltenen Situationen, die kaum in den Trainingsdaten vorkommen, kann sie völlig falsch liegen.",
-        "signals": ["Getestet wurde nur mit Standardfällen.", "Es gibt keinen Plan für Fälle, bei denen die KI unsicher ist."],
-        "measures": ["Gezielt mit Grenz- und Sonderfällen testen.", "Unsichere Fälle automatisch an Menschen weiterleiten.", "Ein Notfallverfahren für Ausfälle festlegen."]
+        "signals": [
+          "Getestet wurde nur mit Standardfällen.",
+          "Es gibt keinen Plan für Fälle, bei denen die KI unsicher ist."
+        ],
+        "measures": [
+          "Gezielt mit Grenz- und Sonderfällen testen.",
+          "Unsichere Fälle automatisch an Menschen weiterleiten.",
+          "Ein Notfallverfahren für Ausfälle festlegen."
+        ]
       },
       {
         "name": "Abhängigkeit vom Anbieter",
         "question": "Was tun wir, wenn der KI-Anbieter sein Modell ändert, teurer wird oder ausfällt?",
         "text": "Viele Lösungen beruhen auf Modellen externer Anbieter. Änderungen dort können Qualität, Kosten und Verfügbarkeit plötzlich beeinflussen.",
-        "signals": ["Die Lösung funktioniert nur mit einem einzigen Modell.", "Modell-Updates werden nicht vorher getestet."],
-        "measures": ["Eigene Testfälle aufbauen, um neue Modellversionen zu prüfen.", "Technik so gestalten, dass ein Anbieterwechsel möglich ist.", "Verfügbarkeit und Kosten vertraglich absichern."]
+        "signals": [
+          "Die Lösung funktioniert nur mit einem einzigen Modell.",
+          "Modell-Updates werden nicht vorher getestet."
+        ],
+        "measures": [
+          "Eigene Testfälle aufbauen, um neue Modellversionen zu prüfen.",
+          "Technik so gestalten, dass ein Anbieterwechsel möglich ist.",
+          "Verfügbarkeit und Kosten vertraglich absichern."
+        ]
       }
     ],
     "GES": [
@@ -167,29 +355,57 @@
         "name": "Auswirkungen auf Arbeitsplätze",
         "question": "Wie verändert die KI die Arbeit der Menschen, die heute diese Aufgabe erledigen?",
         "text": "KI kann Tätigkeiten erleichtern, aber auch Rollen verändern oder wegfallen lassen. Wer früh einbezogen wird, trägt Veränderungen eher mit.",
-        "signals": ["Betroffene erfahren erst kurz vor dem Start vom Projekt.", "Es gibt keinen Plan für Weiterbildung."],
-        "measures": ["Betroffene Teams von Anfang an beteiligen.", "Weiterbildung und neue Aufgaben mitplanen.", "Offen kommunizieren, was sich ändert und was nicht."]
+        "signals": [
+          "Betroffene erfahren erst kurz vor dem Start vom Projekt.",
+          "Es gibt keinen Plan für Weiterbildung."
+        ],
+        "measures": [
+          "Betroffene Teams von Anfang an beteiligen.",
+          "Weiterbildung und neue Aufgaben mitplanen.",
+          "Offen kommunizieren, was sich ändert und was nicht."
+        ]
       },
       {
         "name": "Verlust von Fähigkeiten",
         "question": "Verlernen Menschen wichtige Fähigkeiten, weil die KI sie übernimmt?",
         "text": "Wird eine Aufgabe dauerhaft an KI abgegeben, fehlt im Notfall oder bei Fehlern das Wissen, um sie selbst zu erledigen oder Ergebnisse zu prüfen.",
-        "signals": ["Neue Mitarbeitende lernen die Aufgabe nur noch mit KI.", "Niemand kann ein KI-Ergebnis mehr unabhängig nachrechnen."],
-        "measures": ["Kernkompetenzen gezielt erhalten und trainieren.", "Regelmäßig auch ohne KI üben, etwa bei Notfallübungen.", "Wissen dokumentieren, das die KI nutzt."]
+        "signals": [
+          "Neue Mitarbeitende lernen die Aufgabe nur noch mit KI.",
+          "Niemand kann ein KI-Ergebnis mehr unabhängig nachrechnen."
+        ],
+        "measures": [
+          "Kernkompetenzen gezielt erhalten und trainieren.",
+          "Regelmäßig auch ohne KI üben, etwa bei Notfallübungen.",
+          "Wissen dokumentieren, das die KI nutzt."
+        ]
       },
       {
         "name": "Manipulation und Fehlinformation",
         "question": "Könnte unsere Lösung Menschen täuschen, unter Druck setzen oder Falschinformationen verbreiten?",
         "text": "Personalisierte Ansprache und generierte Inhalte können Menschen beeinflussen, etwa durch künstliche Dringlichkeit, gefälschte Inhalte oder gezielte Ausnutzung von Schwächen.",
-        "signals": ["Ziel ist vor allem, Klicks oder Käufe um jeden Preis zu steigern.", "Inhalte könnten mit echten Aussagen von Personen verwechselt werden."],
-        "measures": ["Klare Grenzen für Überzeugungstechniken festlegen.", "Keine Nachahmung echter Personen ohne Zustimmung.", "Besonders schutzbedürftige Gruppen besonders schützen."]
+        "signals": [
+          "Ziel ist vor allem, Klicks oder Käufe um jeden Preis zu steigern.",
+          "Inhalte könnten mit echten Aussagen von Personen verwechselt werden."
+        ],
+        "measures": [
+          "Klare Grenzen für Überzeugungstechniken festlegen.",
+          "Keine Nachahmung echter Personen ohne Zustimmung.",
+          "Besonders schutzbedürftige Gruppen besonders schützen."
+        ]
       },
       {
         "name": "Ressourcen- und Energieverbrauch",
         "question": "Steht der Nutzen der KI in einem vernünftigen Verhältnis zu Energie- und Kostenaufwand?",
         "text": "Große KI-Modelle verbrauchen viel Rechenleistung und damit Energie. Nicht jede Aufgabe braucht das größte Modell.",
-        "signals": ["Für einfache Aufgaben wird das größte verfügbare Modell genutzt.", "Verbrauch und Kosten werden nicht gemessen."],
-        "measures": ["Das kleinste Modell wählen, das die Aufgabe gut erfüllt.", "Verbrauch und Kosten pro Anfrage messen.", "Prüfen, ob eine einfachere Lösung ohne KI genügt."]
+        "signals": [
+          "Für einfache Aufgaben wird das größte verfügbare Modell genutzt.",
+          "Verbrauch und Kosten werden nicht gemessen."
+        ],
+        "measures": [
+          "Das kleinste Modell wählen, das die Aufgabe gut erfüllt.",
+          "Verbrauch und Kosten pro Anfrage messen.",
+          "Prüfen, ob eine einfachere Lösung ohne KI genügt."
+        ]
       }
     ]
   }
