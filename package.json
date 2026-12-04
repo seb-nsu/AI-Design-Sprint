@@ -6,7 +6,8 @@
   "scripts": {
     "build": "node scripts/build.mjs",
     "check": "node scripts/build.mjs --check",
-    "pdf": "node scripts/build.mjs --pdf"
+    "pdf": "node scripts/build.mjs --pdf",
+    "druck": "node scripts/build.mjs --druck"
   },
   "devDependencies": {
     "playwright": "^1.47.0"

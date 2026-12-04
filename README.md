@@ -64,6 +64,17 @@ Ein A3-Bogen (quer), der eine KI-Idee von Anfang bis Ende abbildet: Prozess und 
 - Auf jede Seite mit Vorderseiten folgt die Seite mit den passenden, gespiegelt angeordneten Rückseiten.
 - Tipp: 200 g/m² Papier oder Karton, danach mit Schneidemaschine zuschneiden.
 
+## An eine Druckerei geben
+
+In [`dist/druck/`](dist/druck) liegen druckfertige Daten mit Beschreibung für die Druckerei ([`Druckauftrag.md`](dist/druck/Druckauftrag.md)):
+
+- Jede Karte als eigene Seite, Vorder- und Rückseite im Wechsel
+- Endformat 63 × 88 mm, Datenformat 69 × 94 mm (3 mm Beschnitt), TrimBox/BleedBox gesetzt
+- CMYK, Schriften in Pfaden, keine Bilder
+- Canvas als A3 quer mit 3 mm Beschnitt
+
+Neu erzeugen mit `node scripts/build.mjs --druck` (benötigt Playwright, Ghostscript und Python mit `pypdf`).
+
 ## Inhalte ändern
 
 Alle Texte liegen als JSON in [`data/`](data):
@@ -85,6 +96,7 @@ npm install          # einmalig, für PDF-Erzeugung (Playwright)
 npm run build        # HTML + Katalog
 npm run check        # prüft, ob Text auf allen Karten Platz hat
 npm run pdf          # zusätzlich PDFs
+npm run druck        # Druckerei-Daten in dist/druck/
 ```
 
 Die Inhalte sind eigenständig formuliert und lehnen sich nur in der Struktur (Themen, Kategorien, Vorder-/Rückseite) an das AI-Design-Sprint-Vorgehen an.

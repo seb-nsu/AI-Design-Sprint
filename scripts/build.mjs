@@ -3,12 +3,15 @@
 //
 //   node scripts/build.mjs          -> HTML + Markdown
 //   node scripts/build.mjs --pdf    -> zusätzlich PDFs (benötigt playwright)
+//   node scripts/build.mjs --druck  -> Druckerei-Daten in dist/druck/ (Einzelkarten
+//                                      mit 3 mm Beschnitt; CMYK + Pfade, falls Ghostscript da ist)
 //
 // Drucklayout: A4 hochkant, 9 Karten (63 x 88 mm) pro Seite. Auf jede Seite mit
 // Vorderseiten folgt eine Seite mit den passenden Rückseiten, spiegelverkehrt
 // angeordnet. Beidseitig drucken mit „Bindung an der langen Kante“.
 
-import { readFileSync, writeFileSync, mkdirSync } from "node:fs";
+import { readFileSync, writeFileSync, mkdirSync, rmSync, existsSync } from "node:fs";
+import { execFileSync } from "node:child_process";
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
 
@@ -460,8 +463,91 @@ writeFileSync(join(root, "docs/katalog.md"), md);
 
 console.log(`Fähigkeitskarten: ${capabilityCards.length}, Ethik-Karten: ${ethicsCards.length}`);
 
+// ---------- Druckerei-Daten ----------
+// Jede Karte als eigene Seite: Endformat 63 x 88 mm, Datenformat 69 x 94 mm
+// (3 mm Beschnitt rundum). Reihenfolge: Vorderseite 1, Rückseite 1, Vorderseite 2, ...
+const BLEED = 3;
+const druckCss = css + `
+@page { size: ${63 + 2 * BLEED + 1}mm ${88 + 2 * BLEED + 1}mm; margin: 0; }
+body { background: #fff; }
+.card { width: ${63 + 2 * BLEED}mm; height: ${88 + 2 * BLEED}mm; border: none; padding: 0 ${BLEED}mm ${BLEED}mm;
+  page-break-after: always; break-after: page; }
+.band { margin: 0 -${BLEED}mm; padding: ${2.2 + BLEED}mm ${3 + BLEED}mm 2.2mm; }
+.foot { padding-bottom: 3mm; }
+@media print { .card { border: none; } }`;
+const druckPage = (title, cards) => `<!doctype html>
+<html lang="de"><head><meta charset="utf-8"><title>${esc(title)}</title><style>${druckCss}</style></head>
+<body>${cards.join("\n")}</body></html>`;
+const druckCap = capabilityCards.flatMap((c) => [capFront(c), capBack(c)]);
+const druckEth = ethItems.filter(Boolean).flatMap((x) => [x.f, x.b]);
+const druckCanvas = canvasHtml
+  .replace("@page { size: A3 landscape; margin: 0; }", `@page { size: ${420 + 2 * BLEED + 1}mm ${297 + 2 * BLEED + 1}mm; margin: 0; }`)
+  .replace("<body>", `<body style="background:#fff;padding:${BLEED}mm">`);
+
 // ---------- PDF + Überlaufprüfung ----------
-if (process.argv.includes("--pdf") || process.argv.includes("--check")) {
+function setBoxes(file, w, h) {
+  const py = `
+import sys
+from pypdf import PdfReader, PdfWriter
+from pypdf.generic import RectangleObject
+f, w, h, b = sys.argv[1], *map(float, sys.argv[2:5])
+pt = lambda mm: mm * 72 / 25.4
+r = PdfReader(f); wr = PdfWriter()
+for p in r.pages:
+    top = float(p.mediabox.top); left = float(p.mediabox.left)
+    W, H = pt(w + 2 * b), pt(h + 2 * b)
+    p.mediabox = RectangleObject([left, top - H, left + W, top])
+    p.cropbox = p.mediabox
+    p.bleedbox = p.mediabox
+    p.trimbox = RectangleObject([left + pt(b), top - H + pt(b), left + W - pt(b), top - pt(b)])
+    wr.add_page(p)
+wr.compress_identical_objects()
+with open(f, "wb") as o: wr.write(o)
+`;
+  execFileSync("python3", ["-c", py, file, String(w), String(h), String(BLEED)]);
+}
+
+async function druck(browser) {
+  const dir = join(root, "dist/druck");
+  rmSync(join(dir, "tmp"), { recursive: true, force: true });
+  mkdirSync(join(dir, "tmp"), { recursive: true });
+  const jobs = [
+    ["ki-faehigkeitskarten_druck", druckPage(deck.title, druckCap), [63, 88]],
+    ["ethik-karten_druck", druckPage(ethics.title, druckEth), [63, 88]],
+    ["workshop-canvas_A3_druck", druckCanvas, [420, 297]],
+  ];
+  const hasGs = (() => {
+    try { execFileSync("gs", ["--version"]); return true; } catch { return false; }
+  })();
+  const pg = await browser.newPage();
+  for (const [name, html, [w, h]] of jobs) {
+    const htmlPath = join(dir, "tmp", name + ".html");
+    writeFileSync(htmlPath, html);
+    await pg.goto("file://" + htmlPath);
+    const bad = await pg.$$eval(".card", (els) => els.filter((e) => e.scrollHeight > e.clientHeight + 1).length);
+    if (bad) throw new Error(`${name}: ${bad} Karten mit Textüberlauf`);
+    const rgb = join(dir, "tmp", name + "_rgb.pdf");
+    await pg.pdf({ path: rgb, printBackground: true, preferCSSPageSize: true });
+    const out = join(dir, name + ".pdf");
+    if (hasGs) {
+      // CMYK, Schriften in Pfade, TrimBox/BleedBox für die Druckvorstufe
+      execFileSync("gs", ["-q", "-dNOPAUSE", "-dBATCH", "-dSAFER", "-sDEVICE=pdfwrite", "-dPDFSETTINGS=/prepress",
+        "-dNoOutputFonts", "-sColorConversionStrategy=CMYK", "-sProcessColorModel=DeviceCMYK",
+        "-dCompatibilityLevel=1.6", `-sOutputFile=${out}`, rgb]);
+    } else {
+      writeFileSync(out, readFileSync(rgb));
+      console.log("Hinweis: Ghostscript fehlt, Druck-PDF bleibt in RGB mit eingebetteten Schriften.");
+    }
+    // Chromium rundet Seitengrößen; deshalb wird etwas größer gerendert und hier exakt
+    // auf das Datenformat zugeschnitten (oben links ausgerichtet) und TrimBox/BleedBox gesetzt.
+    setBoxes(out, w, h);
+    console.log(`dist/druck/${name}.pdf erstellt`);
+  }
+  await pg.close();
+  rmSync(join(dir, "tmp"), { recursive: true, force: true });
+}
+
+if (process.argv.includes("--pdf") || process.argv.includes("--check") || process.argv.includes("--druck")) {
   const { createRequire } = await import("node:module");
   const require = createRequire(import.meta.url);
   const { chromium } = require("playwright");
@@ -480,6 +566,7 @@ if (process.argv.includes("--pdf") || process.argv.includes("--check")) {
       console.log(`dist/${name}.pdf erstellt`);
     }
   }
+  if (process.argv.includes("--druck")) await druck(browser);
   if (process.argv.includes("--pdf")) {
     await pg.goto("file://" + join(root, "dist/workshop-canvas.html"));
     await pg.pdf({ path: join(root, "dist/workshop-canvas.pdf"), printBackground: true, preferCSSPageSize: true });
