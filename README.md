@@ -74,6 +74,8 @@ In [`dist/druck/`](dist/druck) liegen druckfertige Daten mit Beschreibung für d
 - Canvas als A3 quer mit 3 mm Beschnitt
 - **Variante A6** (105 × 148 mm, ca. 1,7-fache Schrift) in `dist/druck/A6/`: Einzelkarten für die Druckerei und A3-Bögen mit 4 Karten und Schnittmarken für den Copyshop
 
+Für **MakePlayingCards** (Format 4" × 6", 101,6 × 152,4 mm) erzeugt `node scripts/build.mjs --mpc` je Kartenseite ein PNG mit 1272 × 1872 px (300 dpi, 1/8" Beschnitt) in `dist/druck/makeplayingcards-4x6/` (nicht im Repo, wird lokal erzeugt).
+
 Neu erzeugen mit `node scripts/build.mjs --druck` (benötigt Playwright, Ghostscript und Python mit `pypdf`).
 
 ## Inhalte ändern

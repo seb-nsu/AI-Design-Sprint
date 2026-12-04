@@ -535,6 +535,23 @@ ${a6CardCss}
 .mk.h { height: 0.2mm; width: 6mm; margin-top: -0.1mm; }
 </style></head><body>${pages.join("\n")}</body></html>`;
 }
+// ---------- MakePlayingCards 4" x 6" (101,6 x 152,4 mm) ----------
+// Je Kartenseite ein PNG mit 1272 x 1872 px (300 dpi, 1/8" Beschnitt = 36 px je Seite).
+// Gerendert in CSS-Pixeln mit Faktor 3: 400 x 600 px Endformat + 12 px Beschnitt = 1272 x 1872 Gerätepixel.
+const MPC = { trimPx: [400, 600], bleedPx: 12, scale: 3 };
+const PX_PER_MM = 96 / 25.4;
+const mpcZoom = MPC.trimPx[0] / (63 * PX_PER_MM);
+const mpcBase = { h: MPC.trimPx[1] / mpcZoom / PX_PER_MM, bleed: MPC.bleedPx / mpcZoom / PX_PER_MM };
+const mpcPage = (faces) => `<!doctype html>
+<html lang="de"><head><meta charset="utf-8"><style>${css}
+body { background: #fff; margin: 0; }
+.face { width: ${MPC.trimPx[0] + 2 * MPC.bleedPx}px; height: ${MPC.trimPx[1] + 2 * MPC.bleedPx}px; overflow: hidden; }
+.card { width: ${63 + 2 * mpcBase.bleed}mm; height: ${mpcBase.h + 2 * mpcBase.bleed}mm; border: none;
+  padding: 0 ${mpcBase.bleed}mm ${mpcBase.bleed}mm; zoom: ${mpcZoom}; }
+.band { margin: 0 -${mpcBase.bleed}mm; padding: ${2.2 + mpcBase.bleed}mm ${3 + mpcBase.bleed}mm 2.2mm; }
+.foot { padding-bottom: 3mm; }
+</style></head><body>${faces.map((f, i) => `<div class="face" id="f${i}">${f}</div>`).join("")}</body></html>`;
+
 const capItems = capabilityCards.map((c) => ({ f: capFront(c), b: capBack(c) }));
 const ethItemsA6 = ethItems.filter(Boolean);
 
@@ -613,7 +630,44 @@ async function druck(browser) {
   rmSync(join(dir, "tmp"), { recursive: true, force: true });
 }
 
-if (process.argv.includes("--pdf") || process.argv.includes("--check") || process.argv.includes("--druck")) {
+async function mpc(browser) {
+  const dir = join(root, "dist/druck/makeplayingcards-4x6");
+  rmSync(dir, { recursive: true, force: true });
+  const ctx = await browser.newContext({ deviceScaleFactor: MPC.scale });
+  const pg = await ctx.newPage();
+  const decks = [
+    ["1_ki-faehigkeitskarten", capabilityCards.map((c) => ({ code: c.code, f: capFront(c), b: capBack(c) }))],
+    ["2_ethik-karten", ethItems.filter(Boolean).map((x, i) => ({ code: (x.f.match(/class="code">([^<]+)/) || [])[1] || String(i + 1), f: x.f, b: x.b }))],
+  ];
+  let n = 0;
+  for (const [deckName, items] of decks) {
+    for (const side of ["vorderseiten", "rueckseiten"]) mkdirSync(join(dir, deckName, side), { recursive: true });
+    const faces = items.flatMap((x) => [x.f, x.b]);
+    const htmlPath = join(dir, deckName + ".html");
+    writeFileSync(htmlPath, mpcPage(faces));
+    await pg.goto("file://" + htmlPath);
+    const bad = await pg.$$eval(".card", (els) => els.filter((e) => e.scrollHeight > e.clientHeight + 1).length);
+    if (bad) throw new Error(`MPC ${deckName}: ${bad} Karten mit Textüberlauf`);
+    for (let i = 0; i < items.length; i++) {
+      const base = `${String(i + 1).padStart(3, "0")}_${items[i].code.replace(/[^A-Za-z0-9-]/g, "")}`;
+      await (await pg.$(`#f${2 * i}`)).screenshot({ path: join(dir, deckName, "vorderseiten", base + "_vorne.png") });
+      await (await pg.$(`#f${2 * i + 1}`)).screenshot({ path: join(dir, deckName, "rueckseiten", base + "_hinten.png") });
+      n += 2;
+    }
+    rmSync(htmlPath);
+  }
+  await ctx.close();
+  // 300 dpi in die PNG-Metadaten schreiben (nur Kennzeichnung, Pixel bleiben gleich)
+  execFileSync("python3", ["-c", `
+import sys, pathlib
+from PIL import Image
+for f in pathlib.Path(sys.argv[1]).rglob("*.png"):
+    Image.open(f).save(f, dpi=(300, 300), optimize=True)
+`, dir]);
+  console.log(`dist/druck/makeplayingcards-4x6: ${n} PNG-Dateien erstellt`);
+}
+
+if (process.argv.includes("--pdf") || process.argv.includes("--check") || process.argv.includes("--druck") || process.argv.includes("--mpc")) {
   const { createRequire } = await import("node:module");
   const require = createRequire(import.meta.url);
   const { chromium } = require("playwright");
@@ -633,6 +687,7 @@ if (process.argv.includes("--pdf") || process.argv.includes("--check") || proces
     }
   }
   if (process.argv.includes("--druck")) await druck(browser);
+  if (process.argv.includes("--mpc")) await mpc(browser);
   if (process.argv.includes("--pdf")) {
     await pg.goto("file://" + join(root, "dist/workshop-canvas.html"));
     await pg.pdf({ path: join(root, "dist/workshop-canvas.pdf"), printBackground: true, preferCSSPageSize: true });
