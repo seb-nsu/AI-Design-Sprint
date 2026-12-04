@@ -34,6 +34,21 @@ Die beiden Decks können als zwei getrennte Kartenspiele oder als ein Spiel mit 
 | Druck | 4/0-farbig (einseitig) |
 | Hinweis | Reine Vektordatei, lässt sich verlustfrei auf A2 oder A1 vergrößern. |
 
+## Variante A6 (größere Karten, Ordner `A6/`)
+
+Gleiche Inhalte, größere Schrift. Endformat **A6, 105 × 148 mm**.
+
+| Datei | Inhalt |
+|---|---|
+| `A6/ki-faehigkeitskarten_A6_druck.pdf` | 93 Karten, 186 Seiten (Vorder-/Rückseite im Wechsel), Datenformat 111 × 154 mm (3 mm Beschnitt) |
+| `A6/ethik-karten_A6_druck.pdf` | 31 Karten, 62 Seiten, gleiches Format |
+| `A6/ki-faehigkeitskarten_A6_A3-boegen_copyshop.pdf` | Für Copyshop: A3 hochkant, 4 Karten pro Bogen mit Beschnitt und Schnittmarken, 24 Bögen |
+| `A6/ethik-karten_A6_A3-boegen_copyshop.pdf` | Für Copyshop: 8 Bögen A3 |
+
+Copyshop-Bögen: A3, beidseitig, **Wenden an der langen Kante**, Skalierung 100 %, auf 300–350 g matt. An den Schnittmarken schneiden (zwischen zwei Karten liegen 6 mm Beschnitt, die wegfallen).
+
+Bei Online-Druckereien läuft A6 auf dickem Karton meist als „Postkarte“ (z. B. 300–350 g, matt, optional cellophaniert und mit runden Ecken). Wichtig: Jede Karte ist ein eigenes Motiv (93 bzw. 31 Sorten).
+
 ## Technische Angaben
 
 - Farbraum: CMYK. Die Umrechnung aus RGB erfolgte mit einer Standardkonvertierung ohne eingebettetes Profil (z. B. kein FOGRA39). Bitte mit dem eigenen Profil prüfen; kräftiges Blau und Violett können gedämpfter wirken als am Bildschirm. Ein Proof vor dem Auflagendruck ist erwünscht.

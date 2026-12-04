@@ -72,6 +72,7 @@ In [`dist/druck/`](dist/druck) liegen druckfertige Daten mit Beschreibung für d
 - Endformat 63 × 88 mm, Datenformat 69 × 94 mm (3 mm Beschnitt), TrimBox/BleedBox gesetzt
 - CMYK, Schriften in Pfaden, keine Bilder
 - Canvas als A3 quer mit 3 mm Beschnitt
+- **Variante A6** (105 × 148 mm, ca. 1,7-fache Schrift) in `dist/druck/A6/`: Einzelkarten für die Druckerei und A3-Bögen mit 4 Karten und Schnittmarken für den Copyshop
 
 Neu erzeugen mit `node scripts/build.mjs --druck` (benötigt Playwright, Ghostscript und Python mit `pypdf`).
 

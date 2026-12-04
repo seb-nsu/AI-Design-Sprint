@@ -478,6 +478,66 @@ body { background: #fff; }
 const druckPage = (title, cards) => `<!doctype html>
 <html lang="de"><head><meta charset="utf-8"><title>${esc(title)}</title><style>${druckCss}</style></head>
 <body>${cards.join("\n")}</body></html>`;
+// ---------- A6-Variante (105 x 148 mm) ----------
+// Gleiches Layout, um den Faktor 5/3 vergrößert: Grundkarte 63 x 88,8 mm -> 105 x 148 mm.
+// Schrift und Abstände wachsen mit (Fließtext ca. 15 pt vorne, 12–13 pt hinten).
+const A6 = { w: 105, h: 148, zoom: 105 / 63 };
+const a6Base = { w: 63, h: A6.h / A6.zoom, bleed: BLEED / A6.zoom };
+const a6CardCss = `
+.card { width: ${a6Base.w + 2 * a6Base.bleed}mm; height: ${a6Base.h + 2 * a6Base.bleed}mm; border: none;
+  padding: 0 ${a6Base.bleed}mm ${a6Base.bleed}mm; zoom: ${A6.zoom}; }
+.band { margin: 0 -${a6Base.bleed}mm; padding: ${2.2 + a6Base.bleed}mm ${3 + a6Base.bleed}mm 2.2mm; }
+.foot { padding-bottom: 3mm; }`;
+// Einzelseiten für die Druckerei
+const a6DruckPage = (title, cards) => `<!doctype html>
+<html lang="de"><head><meta charset="utf-8"><title>${esc(title)}</title><style>${css}
+@page { size: ${A6.w + 2 * BLEED + 1}mm ${A6.h + 2 * BLEED + 1}mm; margin: 0; }
+body { background: #fff; }
+${a6CardCss}
+.card { page-break-after: always; break-after: page; }
+</style></head><body>${cards.join("\n")}</body></html>`;
+// A3-Bögen (hochkant) mit 4 Karten, Beschnitt und Schnittmarken für den Copyshop.
+// Rückseiten pro Zeile gespiegelt: beidseitig drucken, Wenden an der langen Kante.
+function a6Bogen(title, items) {
+  const cw = A6.w + 2 * BLEED, ch = A6.h + 2 * BLEED;
+  const ox = (297 - 2 * cw) / 2, oy = (420 - 2 * ch) / 2;
+  const marks = () => {
+    const out = [];
+    const xs = [ox + BLEED, ox + BLEED + A6.w, ox + cw + BLEED, ox + cw + BLEED + A6.w];
+    const ys = [oy + BLEED, oy + BLEED + A6.h, oy + ch + BLEED, oy + ch + BLEED + A6.h];
+    for (const x of xs) {
+      out.push(`<i class="mk v" style="left:${x}mm;top:${oy - 8}mm"></i><i class="mk v" style="left:${x}mm;top:${oy + 2 * ch + 2}mm"></i>`);
+    }
+    for (const y of ys) {
+      out.push(`<i class="mk h" style="top:${y}mm;left:${ox - 8}mm"></i><i class="mk h" style="top:${y}mm;left:${ox + 2 * cw + 2}mm"></i>`);
+    }
+    return out.join("");
+  };
+  const pages = [];
+  for (let i = 0; i < items.length; i += 4) {
+    const chunk = items.slice(i, i + 4);
+    while (chunk.length < 4) chunk.push(null);
+    const cell = (html, col, row) =>
+      html ? `<div class="cell" style="left:${ox + col * cw}mm;top:${oy + row * ch}mm">${html}</div>` : "";
+    const fronts = chunk.map((x, k) => cell(x?.f, k % 2, Math.floor(k / 2))).join("");
+    const backs = chunk.map((x, k) => cell(x?.b, 1 - (k % 2), Math.floor(k / 2))).join("");
+    pages.push(`<section class="bogen">${fronts}${marks()}</section>`, `<section class="bogen">${backs}${marks()}</section>`);
+  }
+  return `<!doctype html>
+<html lang="de"><head><meta charset="utf-8"><title>${esc(title)} (A6)</title><style>${css}
+@page { size: 297mm 420mm; margin: 0; }
+body { background: #fff; }
+.bogen { position: relative; width: 297mm; height: 420mm; overflow: hidden; page-break-after: always; break-after: page; }
+.cell { position: absolute; width: ${cw}mm; height: ${ch}mm; overflow: hidden; }
+${a6CardCss}
+.mk { position: absolute; background: #000; }
+.mk.v { width: 0.2mm; height: 6mm; margin-left: -0.1mm; }
+.mk.h { height: 0.2mm; width: 6mm; margin-top: -0.1mm; }
+</style></head><body>${pages.join("\n")}</body></html>`;
+}
+const capItems = capabilityCards.map((c) => ({ f: capFront(c), b: capBack(c) }));
+const ethItemsA6 = ethItems.filter(Boolean);
+
 const druckCap = capabilityCards.flatMap((c) => [capFront(c), capBack(c)]);
 const druckEth = ethItems.filter(Boolean).flatMap((x) => [x.f, x.b]);
 const druckCanvas = canvasHtml
@@ -515,12 +575,18 @@ async function druck(browser) {
     ["ki-faehigkeitskarten_druck", druckPage(deck.title, druckCap), [63, 88]],
     ["ethik-karten_druck", druckPage(ethics.title, druckEth), [63, 88]],
     ["workshop-canvas_A3_druck", druckCanvas, [420, 297]],
+    ["A6/ki-faehigkeitskarten_A6_druck", a6DruckPage(deck.title, capItems.flatMap((x) => [x.f, x.b])), [A6.w, A6.h]],
+    ["A6/ethik-karten_A6_druck", a6DruckPage(ethics.title, ethItemsA6.flatMap((x) => [x.f, x.b])), [A6.w, A6.h]],
+    ["A6/ki-faehigkeitskarten_A6_A3-boegen_copyshop", a6Bogen(deck.title, capItems), null],
+    ["A6/ethik-karten_A6_A3-boegen_copyshop", a6Bogen(ethics.title, ethItemsA6), null],
   ];
+  mkdirSync(join(dir, "A6"), { recursive: true });
+  mkdirSync(join(dir, "tmp", "A6"), { recursive: true });
   const hasGs = (() => {
     try { execFileSync("gs", ["--version"]); return true; } catch { return false; }
   })();
   const pg = await browser.newPage();
-  for (const [name, html, [w, h]] of jobs) {
+  for (const [name, html, size] of jobs) {
     const htmlPath = join(dir, "tmp", name + ".html");
     writeFileSync(htmlPath, html);
     await pg.goto("file://" + htmlPath);
@@ -540,7 +606,7 @@ async function druck(browser) {
     }
     // Chromium rundet Seitengrößen; deshalb wird etwas größer gerendert und hier exakt
     // auf das Datenformat zugeschnitten (oben links ausgerichtet) und TrimBox/BleedBox gesetzt.
-    setBoxes(out, w, h);
+    if (size) setBoxes(out, size[0], size[1]);
     console.log(`dist/druck/${name}.pdf erstellt`);
   }
   await pg.close();
