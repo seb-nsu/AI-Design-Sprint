@@ -1,0 +1,39 @@
+{
+  "title": "KI-Fähigkeitskarten",
+  "subtitle": "93 Fähigkeiten für den AI Design Sprint",
+  "language": "de",
+  "themes": [
+    {
+      "id": "T1",
+      "name": "KI nimmt wahr",
+      "description": "KI erfasst, was in Bildern, Tönen, Texten und Dokumenten steckt, und macht es für Maschinen nutzbar.",
+      "categories": ["CV", "AUD", "NLP", "DOK"]
+    },
+    {
+      "id": "T2",
+      "name": "KI analysiert und entscheidet",
+      "description": "KI findet Informationen, erkennt Muster, schaut in die Zukunft und schlägt die beste nächste Handlung vor.",
+      "categories": ["INF", "VOR", "MUS", "EMP"]
+    },
+    {
+      "id": "T3",
+      "name": "KI erschafft und handelt",
+      "description": "KI erzeugt neue Inhalte wie Texte, Code und Medien und erledigt Aufgaben selbstständig.",
+      "categories": ["TXT", "COD", "MED", "AGT"]
+    }
+  ],
+  "categories": {
+    "CV":  { "name": "Bilder und Videos verstehen", "short": "Computer Vision", "color": "#1f6feb", "file": "cards/t1-wahrnehmen.json" },
+    "AUD": { "name": "Sprache und Klang verstehen", "short": "Audio & Speech", "color": "#0e8a9c", "file": "cards/t1-wahrnehmen.json" },
+    "NLP": { "name": "Texte verstehen", "short": "Natural Language Processing", "color": "#6f42c1", "file": "cards/t1-wahrnehmen.json" },
+    "DOK": { "name": "Dokumente und Daten erfassen", "short": "Document AI", "color": "#5a6b7d", "file": "cards/t1-wahrnehmen.json" },
+    "INF": { "name": "Informationen finden und ordnen", "short": "AI finds and organizes information", "color": "#2da44e", "file": "cards/t2-analysieren.json" },
+    "VOR": { "name": "Vorhersagen treffen", "short": "Prediction", "color": "#bf8700", "file": "cards/t2-analysieren.json" },
+    "MUS": { "name": "Muster und Auffälligkeiten erkennen", "short": "Pattern & Anomaly Detection", "color": "#cf222e", "file": "cards/t2-analysieren.json" },
+    "EMP": { "name": "Empfehlen und optimieren", "short": "Recommendation & Optimization", "color": "#d4600b", "file": "cards/t2-analysieren.json" },
+    "TXT": { "name": "Texte erzeugen", "short": "Text Generation", "color": "#8250df", "file": "cards/t3-erschaffen.json" },
+    "COD": { "name": "Code erzeugen", "short": "Code Generation", "color": "#24292f", "file": "cards/t3-erschaffen.json" },
+    "MED": { "name": "Bilder, Audio und Video erzeugen", "short": "Media Generation", "color": "#bf3989", "file": "cards/t3-erschaffen.json" },
+    "AGT": { "name": "Aufgaben selbstständig erledigen", "short": "AI Agents & Automation", "color": "#116329", "file": "cards/t3-erschaffen.json" }
+  }
+}

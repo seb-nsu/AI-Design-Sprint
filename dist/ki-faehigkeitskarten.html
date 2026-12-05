@@ -1,0 +1,2259 @@
+<!doctype html>
+<html lang="de"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>KI-Fähigkeitskarten</title>
+<style>
+@page { size: A4; margin: 0; }
+* { box-sizing: border-box; }
+html { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+body { margin: 0; font-family: "Inter", "Segoe UI", Helvetica, Arial, sans-serif; color: #1f2328; background: #e9ecef; }
+.sheet { width: 210mm; height: 297mm; padding: 16.5mm 10.5mm; display: grid;
+  grid-template-columns: repeat(3, 63mm); grid-template-rows: repeat(3, 88mm);
+  background: #fff; margin: 0 auto 8mm; page-break-after: always; break-after: page; }
+.card { width: 63mm; height: 88mm; display: flex; flex-direction: column; overflow: hidden;
+  border: 0.2mm dashed #c9ced4; background: #fff; }
+.card.empty { border-color: transparent; }
+.band { background: var(--c); color: #fff; font-size: 6.4pt; font-weight: 600; letter-spacing: .02em;
+  text-transform: uppercase; display: flex; justify-content: space-between; padding: 2.2mm 3mm; }
+.band .code { font-variant-numeric: tabular-nums; opacity: .9; }
+.body { flex: 1; padding: 3mm 3.4mm 1mm; display: flex; flex-direction: column; }
+.cat { font-size: 6.2pt; font-weight: 600; color: var(--c); text-transform: uppercase; letter-spacing: .03em; margin-bottom: 1.4mm; }
+h2 { font-size: 14pt; line-height: 1.15; margin: 0 0 2.6mm; }
+.front p { font-size: 9.4pt; line-height: 1.4; margin: 0 0 2mm; }
+.front .q { font-weight: 600; color: var(--c); font-size: 9pt; }
+.ethics.front p:not(.q) { font-size: 8.4pt; }
+h3 { font-size: 9.4pt; margin: 0 0 2mm; padding-bottom: 1.4mm; border-bottom: 0.3mm solid var(--c); }
+ol { list-style: none; margin: 0; padding: 0; counter-reset: uc; }
+ol li { counter-increment: uc; position: relative; padding-left: 5.4mm; margin-bottom: 2mm; font-size: 7.6pt; line-height: 1.3; }
+ol li::before { content: counter(uc); position: absolute; left: 0; top: .2mm; width: 3.8mm; height: 3.8mm; border-radius: 50%;
+  background: var(--c); color: #fff; font-size: 6pt; font-weight: 700; display: flex; align-items: center; justify-content: center; }
+ol li b { display: block; font-size: 7.9pt; }
+.lbl { font-size: 6.8pt; font-weight: 700; text-transform: uppercase; letter-spacing: .03em; color: var(--c); margin: .6mm 0 .8mm; }
+ul { margin: 0 0 1.6mm; padding-left: 3.6mm; }
+ul li { font-size: 7.6pt; line-height: 1.3; margin-bottom: .7mm; }
+ul.warn li::marker { content: "! "; color: var(--c); font-weight: 700; }
+ul.fix li::marker { content: "✓ "; color: var(--c); font-weight: 700; }
+.meta { display: grid; grid-template-columns: 1fr 1fr .9fr; gap: 1.4mm; padding: 1.6mm 3mm 1.6mm; border-top: 0.2mm solid #eaeef2; }
+.meta > div { display: flex; flex-direction: column; gap: .5mm; }
+.meta .k { font-size: 5.2pt; font-weight: 700; text-transform: uppercase; letter-spacing: .04em; color: #6e7781; }
+.meta .v { font-size: 5.6pt; color: #1f2328; line-height: 1.15; white-space: nowrap; }
+.dots { display: inline-flex; gap: .7mm; vertical-align: middle; flex: none; white-space: nowrap; }
+.dots i { flex: none; width: 2.2mm; height: 2.2mm; border-radius: 50%; border: 0.25mm solid var(--c); }
+.intro .legend .dots { gap: 1mm; margin-right: 1.2mm; }
+.intro .legend .dots i { width: 2.8mm; height: 2.8mm; border-width: 0.35mm; }
+.dots i.on { background: var(--c); }
+.typ { font-size: 5.8pt; font-weight: 700; border-radius: 1mm; padding: .5mm 1.2mm; align-self: flex-start; margin-top: .3mm; }
+.typ.generativ { background: #f3e8ff; color: #6b21a8; }
+.typ.analytisch { background: #e0f2fe; color: #075985; }
+.refs { margin-top: auto; padding: 1.4mm 1.8mm; background: #fff7ed; border-left: 0.7mm solid #c2410c; border-radius: .6mm; }
+.refs .lbl { color: #c2410c; margin: 0 0 .5mm; font-size: 5.8pt; }
+.refs div { font-size: 6.4pt; line-height: 1.3; }
+.ampel { display: flex; gap: 1.6mm; padding: 1.4mm 3mm; border-top: 0.2mm solid #eaeef2; }
+.ampel span, .ampel-list span, .abl .lamp span { font-size: 6pt; font-weight: 700; display: inline-flex; align-items: center; gap: .8mm; }
+.ampel span::before, .abl .lamp span::before { content: ""; width: 3mm; height: 3mm; border-radius: 50%; border: 0.4mm solid currentColor; }
+.g { color: #067647; } .y { color: #b54708; } .r { color: #b42318; }
+.ampel-list { list-style: none; padding: 0; }
+.ampel-list li { font-size: 7.4pt; margin-bottom: 2mm; }
+.ampel-list span { display: block; font-size: 7.4pt; }
+.note { font-size: 7pt; line-height: 1.35; color: #57606a; margin-top: auto; }
+.dimcard .q { margin-bottom: 2.4mm; }
+.dimcard ol li { margin-bottom: 1.5mm; } .dimcard ol li b { font-size: 7.2pt; } .dimcard ol li span { font-size: 6.6pt; }
+.intro .legend { display: grid; grid-template-columns: repeat(3, 1fr); gap: 4mm; font-size: 8.4pt; margin-top: 5mm; }
+.intro .legend h3 { font-size: 9pt; margin: 0 0 1.5mm; border: 0; padding: 0; }
+.intro .legend > div { line-height: 1.9; }
+.abl td { font-size: 8.6pt; }
+.abl .lamp { white-space: nowrap; }
+.abl .lamp span { margin-right: 2mm; font-size: 7.5pt; }
+.abl .lamp span::before { width: 4mm; height: 4mm; }
+.foot { display: flex; justify-content: space-between; font-size: 5.6pt; color: #6e7781; padding: 1.4mm 3mm 2mm; border-top: 0.2mm solid #eaeef2; }
+.intro { width: 210mm; min-height: 297mm; margin: 0 auto 8mm; background: #fff; padding: 18mm 18mm; page-break-after: always; break-after: page; }
+.intro h1 { font-size: 22pt; margin: 0 0 2mm; }
+.intro .sub { color: #57606a; margin: 0 0 7mm; font-size: 11pt; }
+.intro .theme { margin-bottom: 6mm; }
+.intro .theme h2 { font-size: 13pt; margin: 0 0 1mm; }
+.intro .theme > p { font-size: 9pt; margin: 0 0 2.5mm; color: #57606a; }
+.intro table { border-collapse: collapse; width: 100%; font-size: 8.6pt; }
+.intro td { padding: 1.2mm 2mm; border-bottom: 0.2mm solid #eaeef2; vertical-align: top; }
+.intro .sw { width: 3mm; padding: 0; }
+.intro .hint { font-size: 8.5pt; color: #57606a; border-left: 1mm solid #d0d7de; padding-left: 3mm; margin-top: 6mm; line-height: 1.45; }
+@media print { body { background: none; } .sheet, .intro { margin: 0; } .card { border-color: #dfe3e8; } }
+</style></head>
+<body>
+<section class="intro">
+<h1>KI-Fähigkeitskarten</h1>
+<p class="sub">93 Fähigkeiten für den AI Design Sprint: 3 Themen, 12 Kategorien, 93 Karten. Vorderseite: Was kann die KI? Rückseite: Drei Anwendungsfälle aus dem Unternehmensalltag.</p>
+<div class="theme"><h2>T1 · KI nimmt wahr</h2><p>KI erfasst, was in Bildern, Tönen, Texten und Dokumenten steckt, und macht es für Maschinen nutzbar.</p>
+<table><tr><td class="sw" style="background:#1f6feb"></td><td><b>CV</b></td><td>Bilder und Videos verstehen</td><td>Computer Vision</td><td>10 Karten</td></tr><tr><td class="sw" style="background:#0e8a9c"></td><td><b>AUD</b></td><td>Sprache und Klang verstehen</td><td>Audio &amp; Speech</td><td>6 Karten</td></tr><tr><td class="sw" style="background:#6f42c1"></td><td><b>NLP</b></td><td>Texte verstehen</td><td>Natural Language Processing</td><td>10 Karten</td></tr><tr><td class="sw" style="background:#5a6b7d"></td><td><b>DOK</b></td><td>Dokumente und Daten erfassen</td><td>Document AI</td><td>6 Karten</td></tr></table></div><div class="theme"><h2>T2 · KI analysiert und entscheidet</h2><p>KI findet Informationen, erkennt Muster, schaut in die Zukunft und schlägt die beste nächste Handlung vor.</p>
+<table><tr><td class="sw" style="background:#2da44e"></td><td><b>INF</b></td><td>Informationen finden und ordnen</td><td>AI finds and organizes information</td><td>8 Karten</td></tr><tr><td class="sw" style="background:#bf8700"></td><td><b>VOR</b></td><td>Vorhersagen treffen</td><td>Prediction</td><td>9 Karten</td></tr><tr><td class="sw" style="background:#cf222e"></td><td><b>MUS</b></td><td>Muster und Auffälligkeiten erkennen</td><td>Pattern &amp; Anomaly Detection</td><td>7 Karten</td></tr><tr><td class="sw" style="background:#d4600b"></td><td><b>EMP</b></td><td>Empfehlen und optimieren</td><td>Recommendation &amp; Optimization</td><td>8 Karten</td></tr></table></div><div class="theme"><h2>T3 · KI erschafft und handelt</h2><p>KI erzeugt neue Inhalte wie Texte, Code und Medien und erledigt Aufgaben selbstständig.</p>
+<table><tr><td class="sw" style="background:#8250df"></td><td><b>TXT</b></td><td>Texte erzeugen</td><td>Text Generation</td><td>9 Karten</td></tr><tr><td class="sw" style="background:#24292f"></td><td><b>COD</b></td><td>Code erzeugen</td><td>Code Generation</td><td>6 Karten</td></tr><tr><td class="sw" style="background:#bf3989"></td><td><b>MED</b></td><td>Bilder, Audio und Video erzeugen</td><td>Media Generation</td><td>7 Karten</td></tr><tr><td class="sw" style="background:#116329"></td><td><b>AGT</b></td><td>Aufgaben selbstständig erledigen</td><td>AI Agents &amp; Automation</td><td>7 Karten</td></tr></table></div>
+<div class="legend" style="--c:#1f2328">
+<div><h3>Aufwand</h3><span class="dots"><i class="on"></i><i class=""></i><i class=""></i></span> Sofort nutzbar (Standard-Tool)<br><span class="dots"><i class="on"></i><i class="on"></i><i class=""></i></span> Anpassung nötig (z. B. eigene Wissensbasis oder Schnittstelle anbinden)<br><span class="dots"><i class="on"></i><i class="on"></i><i class="on"></i></span> Individuelles KI-Projekt (Modell trainieren, tief integrieren)</div>
+<div><h3>Datenbedarf</h3><span class="dots"><i class="on"></i><i class=""></i><i class=""></i></span> Keine eigenen Daten nötig<br><span class="dots"><i class="on"></i><i class="on"></i><i class=""></i></span> Eigene Dokumente, Texte oder Beispiele<br><span class="dots"><i class="on"></i><i class="on"></i><i class="on"></i></span> Große historische Datenbestände oder Sensordaten</div>
+<div><h3>KI-Typ</h3><span class="typ generativ">Generativ</span> erzeugt Inhalte oder handelt<br><span class="typ analytisch">Analytisch</span> erkennt, bewertet, sagt vorher</div>
+</div>
+<p class="hint">Die Einstufung beschreibt einen typischen Einstieg. Je nach Unternehmen, vorhandenen Werkzeugen und Anspruch kann sie abweichen. Unter „Ethik-Check“ auf der Rückseite stehen die Ethik-Karten, die für diese Fähigkeit besonders wichtig sind.</p>
+<p class="hint">Drucken: A4, Skalierung 100 % (tatsächliche Größe), beidseitig mit Bindung an der langen Kante. Auf jeden Bogen mit Vorderseiten folgt der Bogen mit den passenden Rückseiten. Die leere Seite nach dieser Übersicht sorgt dafür, dass Vorder- und Rückseiten auf demselben Blatt landen. Kartengröße 63 × 88 mm (Spielkartenformat); an den gestrichelten Linien schneiden.</p>
+</section>
+<section class="intro blank" aria-hidden="true"></section>
+<section class="sheet">
+<div class="card front" style="--c:#1f6feb">
+  <div class="band"><span>KI nimmt wahr</span><span class="code">CV-01</span></div>
+  <div class="body">
+    <div class="cat">Bilder und Videos verstehen</div>
+    <h2>Objekte erkennen</h2>
+    <p>Die KI findet in einem Bild oder Video bestimmte Dinge, etwa Personen, Fahrzeuge oder Produkte, und markiert, wo sie sich befinden.</p>
+  </div>
+  <div class="meta">
+    <div><span class="k">Aufwand</span><span class="dots"><i class="on"></i><i class="on"></i><i class=""></i></span><span class="v">Anpassung nötig</span></div>
+    <div><span class="k">Daten</span><span class="dots"><i class="on"></i><i class="on"></i><i class=""></i></span><span class="v">Eigene Dokumente</span></div>
+    <div><span class="k">KI-Typ</span><span class="typ analytisch">Analytisch</span></div>
+  </div>
+  <div class="foot"><span>Computer Vision</span><span>1/93</span></div>
+</div>
+<div class="card front" style="--c:#1f6feb">
+  <div class="band"><span>KI nimmt wahr</span><span class="code">CV-02</span></div>
+  <div class="body">
+    <div class="cat">Bilder und Videos verstehen</div>
+    <h2>Bilder einordnen</h2>
+    <p>Die KI ordnet ein ganzes Bild einer Gruppe zu, zum Beispiel „Rechnung“, „Schadenfoto“ oder „Ausweis“. So lassen sich große Bildmengen automatisch sortieren.</p>
+  </div>
+  <div class="meta">
+    <div><span class="k">Aufwand</span><span class="dots"><i class="on"></i><i class="on"></i><i class=""></i></span><span class="v">Anpassung nötig</span></div>
+    <div><span class="k">Daten</span><span class="dots"><i class="on"></i><i class="on"></i><i class=""></i></span><span class="v">Eigene Dokumente</span></div>
+    <div><span class="k">KI-Typ</span><span class="typ analytisch">Analytisch</span></div>
+  </div>
+  <div class="foot"><span>Computer Vision</span><span>2/93</span></div>
+</div>
+<div class="card front" style="--c:#1f6feb">
+  <div class="band"><span>KI nimmt wahr</span><span class="code">CV-03</span></div>
+  <div class="body">
+    <div class="cat">Bilder und Videos verstehen</div>
+    <h2>Qualitätsmängel sehen</h2>
+    <p>Die KI vergleicht Bilder von Bauteilen oder Produkten mit dem Sollzustand und entdeckt Kratzer, Risse oder Fehlstellen, oft schneller und gleichmäßiger als das menschliche Auge.</p>
+  </div>
+  <div class="meta">
+    <div><span class="k">Aufwand</span><span class="dots"><i class="on"></i><i class="on"></i><i class="on"></i></span><span class="v">KI-Projekt</span></div>
+    <div><span class="k">Daten</span><span class="dots"><i class="on"></i><i class="on"></i><i class="on"></i></span><span class="v">Große Bestände</span></div>
+    <div><span class="k">KI-Typ</span><span class="typ analytisch">Analytisch</span></div>
+  </div>
+  <div class="foot"><span>Computer Vision</span><span>3/93</span></div>
+</div>
+<div class="card front" style="--c:#1f6feb">
+  <div class="band"><span>KI nimmt wahr</span><span class="code">CV-04</span></div>
+  <div class="body">
+    <div class="cat">Bilder und Videos verstehen</div>
+    <h2>Gesichter erkennen und vergleichen</h2>
+    <p>Die KI erkennt, dass auf einem Bild ein Gesicht ist, und kann zwei Gesichter miteinander vergleichen, um zu prüfen, ob es dieselbe Person ist. Diese Fähigkeit ist rechtlich und ethisch besonders sensibel.</p>
+  </div>
+  <div class="meta">
+    <div><span class="k">Aufwand</span><span class="dots"><i class="on"></i><i class="on"></i><i class=""></i></span><span class="v">Anpassung nötig</span></div>
+    <div><span class="k">Daten</span><span class="dots"><i class="on"></i><i class=""></i><i class=""></i></span><span class="v">Keine eigenen</span></div>
+    <div><span class="k">KI-Typ</span><span class="typ analytisch">Analytisch</span></div>
+  </div>
+  <div class="foot"><span>Computer Vision</span><span>4/93</span></div>
+</div>
+<div class="card front" style="--c:#1f6feb">
+  <div class="band"><span>KI nimmt wahr</span><span class="code">CV-05</span></div>
+  <div class="body">
+    <div class="cat">Bilder und Videos verstehen</div>
+    <h2>Text in Bildern lesen</h2>
+    <p>Die KI liest gedruckte oder handgeschriebene Schrift aus Fotos und Scans und macht daraus bearbeitbaren Text. Fachbegriff: OCR.</p>
+  </div>
+  <div class="meta">
+    <div><span class="k">Aufwand</span><span class="dots"><i class="on"></i><i class=""></i><i class=""></i></span><span class="v">Sofort nutzbar</span></div>
+    <div><span class="k">Daten</span><span class="dots"><i class="on"></i><i class=""></i><i class=""></i></span><span class="v">Keine eigenen</span></div>
+    <div><span class="k">KI-Typ</span><span class="typ analytisch">Analytisch</span></div>
+  </div>
+  <div class="foot"><span>Computer Vision</span><span>5/93</span></div>
+</div>
+<div class="card front" style="--c:#1f6feb">
+  <div class="band"><span>KI nimmt wahr</span><span class="code">CV-06</span></div>
+  <div class="body">
+    <div class="cat">Bilder und Videos verstehen</div>
+    <h2>Bewegungen und Körperhaltung erkennen</h2>
+    <p>Die KI erkennt in Videos, wie sich Menschen bewegen und welche Haltung sie einnehmen, etwa ob jemand sich bückt, stürzt oder eine Bewegung falsch ausführt.</p>
+  </div>
+  <div class="meta">
+    <div><span class="k">Aufwand</span><span class="dots"><i class="on"></i><i class="on"></i><i class="on"></i></span><span class="v">KI-Projekt</span></div>
+    <div><span class="k">Daten</span><span class="dots"><i class="on"></i><i class="on"></i><i class=""></i></span><span class="v">Eigene Dokumente</span></div>
+    <div><span class="k">KI-Typ</span><span class="typ analytisch">Analytisch</span></div>
+  </div>
+  <div class="foot"><span>Computer Vision</span><span>6/93</span></div>
+</div>
+<div class="card front" style="--c:#1f6feb">
+  <div class="band"><span>KI nimmt wahr</span><span class="code">CV-07</span></div>
+  <div class="body">
+    <div class="cat">Bilder und Videos verstehen</div>
+    <h2>Bilder in Bereiche zerlegen</h2>
+    <p>Die KI teilt ein Bild Pixel für Pixel in Bereiche auf, zum Beispiel Straße, Gebäude, Vegetation oder Tumorgewebe. So lassen sich Flächen genau messen.</p>
+  </div>
+  <div class="meta">
+    <div><span class="k">Aufwand</span><span class="dots"><i class="on"></i><i class="on"></i><i class="on"></i></span><span class="v">KI-Projekt</span></div>
+    <div><span class="k">Daten</span><span class="dots"><i class="on"></i><i class="on"></i><i class="on"></i></span><span class="v">Große Bestände</span></div>
+    <div><span class="k">KI-Typ</span><span class="typ analytisch">Analytisch</span></div>
+  </div>
+  <div class="foot"><span>Computer Vision</span><span>7/93</span></div>
+</div>
+<div class="card front" style="--c:#1f6feb">
+  <div class="band"><span>KI nimmt wahr</span><span class="code">CV-08</span></div>
+  <div class="body">
+    <div class="cat">Bilder und Videos verstehen</div>
+    <h2>Objekte verfolgen und zählen</h2>
+    <p>Die KI verfolgt Dinge oder Personen über mehrere Videobilder hinweg und kann so zählen, wie viele vorbeikommen und welchen Weg sie nehmen.</p>
+  </div>
+  <div class="meta">
+    <div><span class="k">Aufwand</span><span class="dots"><i class="on"></i><i class="on"></i><i class=""></i></span><span class="v">Anpassung nötig</span></div>
+    <div><span class="k">Daten</span><span class="dots"><i class="on"></i><i class=""></i><i class=""></i></span><span class="v">Keine eigenen</span></div>
+    <div><span class="k">KI-Typ</span><span class="typ analytisch">Analytisch</span></div>
+  </div>
+  <div class="foot"><span>Computer Vision</span><span>8/93</span></div>
+</div>
+<div class="card front" style="--c:#1f6feb">
+  <div class="band"><span>KI nimmt wahr</span><span class="code">CV-09</span></div>
+  <div class="body">
+    <div class="cat">Bilder und Videos verstehen</div>
+    <h2>Räume und Tiefe erfassen</h2>
+    <p>Die KI schätzt aus Kamerabildern ab, wie weit Dinge entfernt sind, und erzeugt daraus ein räumliches Modell. So entsteht ein digitales Abbild von Räumen oder Gegenständen.</p>
+  </div>
+  <div class="meta">
+    <div><span class="k">Aufwand</span><span class="dots"><i class="on"></i><i class="on"></i><i class=""></i></span><span class="v">Anpassung nötig</span></div>
+    <div><span class="k">Daten</span><span class="dots"><i class="on"></i><i class=""></i><i class=""></i></span><span class="v">Keine eigenen</span></div>
+    <div><span class="k">KI-Typ</span><span class="typ analytisch">Analytisch</span></div>
+  </div>
+  <div class="foot"><span>Computer Vision</span><span>9/93</span></div>
+</div></section>
+<section class="sheet backs">
+<div class="card back" style="--c:#1f6feb">
+  <div class="band"><span>Anwendungsfälle</span><span class="code">CV-03</span></div>
+  <div class="body">
+    <h3>Qualitätsmängel sehen</h3>
+    <ol><li><b>Endkontrolle in der Fertigung</b><span>Jedes Teil wird am Band fotografiert und fehlerhafte Stücke werden ausgeschleust.</span></li><li><b>Schweißnähte prüfen</b><span>Das System markiert verdächtige Nähte für eine genauere Prüfung.</span></li><li><b>Lebensmittel sortieren</b><span>Beschädigtes oder unreifes Obst wird vor dem Verpacken aussortiert.</span></li></ol>
+    <div class="refs"><div class="lbl">Ethik-Check</div><div><b>ZUV-3</b> Unbekannte Grenzfälle</div></div>
+  </div>
+  <div class="foot"><span>Bilder und Videos verstehen</span><span>KI-Fähigkeitskarten</span></div>
+</div>
+<div class="card back" style="--c:#1f6feb">
+  <div class="band"><span>Anwendungsfälle</span><span class="code">CV-02</span></div>
+  <div class="body">
+    <h3>Bilder einordnen</h3>
+    <ol><li><b>Posteingang sortieren</b><span>Fotos und Scans, die Kunden hochladen, landen automatisch im richtigen Vorgang.</span></li><li><b>Produktkatalog pflegen</b><span>Neue Artikelbilder werden der passenden Warengruppe zugeordnet.</span></li><li><b>Schadenmeldungen vorprüfen</b><span>Die Versicherung erkennt, ob ein Foto einen Wasser-, Glas- oder Blechschaden zeigt.</span></li></ol>
+    
+  </div>
+  <div class="foot"><span>Bilder und Videos verstehen</span><span>KI-Fähigkeitskarten</span></div>
+</div>
+<div class="card back" style="--c:#1f6feb">
+  <div class="band"><span>Anwendungsfälle</span><span class="code">CV-01</span></div>
+  <div class="body">
+    <h3>Objekte erkennen</h3>
+    <ol><li><b>Regalkontrolle im Handel</b><span>Kameras melden leere Regalplätze, bevor Kundinnen und Kunden vor einer Lücke stehen.</span></li><li><b>Sicherheit auf der Baustelle</b><span>Das System erkennt, ob Personen im Gefahrenbereich einen Helm tragen.</span></li><li><b>Inventur im Lager</b><span>Eine Drohne zählt Paletten in Hochregalen, statt dass jemand mit der Liste durchgeht.</span></li></ol>
+    
+  </div>
+  <div class="foot"><span>Bilder und Videos verstehen</span><span>KI-Fähigkeitskarten</span></div>
+</div>
+<div class="card back" style="--c:#1f6feb">
+  <div class="band"><span>Anwendungsfälle</span><span class="code">CV-06</span></div>
+  <div class="body">
+    <h3>Bewegungen und Körperhaltung erkennen</h3>
+    <ol><li><b>Ergonomie am Arbeitsplatz</b><span>Belastende Hebebewegungen im Lager werden sichtbar und können verbessert werden.</span></li><li><b>Sturzerkennung in der Pflege</b><span>Das Pflegepersonal wird alarmiert, wenn eine Person stürzt.</span></li><li><b>Fitness- und Reha-Apps</b><span>Die App gibt Hinweise, wenn eine Übung falsch ausgeführt wird.</span></li></ol>
+    <div class="refs"><div class="lbl">Ethik-Check</div><div><b>DAT-4</b> Überwachung von Menschen</div><div><b>KON-4</b> Hochrisiko-Einsatz</div></div>
+  </div>
+  <div class="foot"><span>Bilder und Videos verstehen</span><span>KI-Fähigkeitskarten</span></div>
+</div>
+<div class="card back" style="--c:#1f6feb">
+  <div class="band"><span>Anwendungsfälle</span><span class="code">CV-05</span></div>
+  <div class="body">
+    <h3>Text in Bildern lesen</h3>
+    <ol><li><b>Zählerstände erfassen</b><span>Kunden fotografieren ihren Stromzähler, der Wert wird automatisch übernommen.</span></li><li><b>Handschriftliche Formulare</b><span>Ausgefüllte Papieranträge werden digitalisiert, ohne abzutippen.</span></li><li><b>Kennzeichen lesen</b><span>Die Parkhausschranke öffnet sich für registrierte Fahrzeuge.</span></li></ol>
+    
+  </div>
+  <div class="foot"><span>Bilder und Videos verstehen</span><span>KI-Fähigkeitskarten</span></div>
+</div>
+<div class="card back" style="--c:#1f6feb">
+  <div class="band"><span>Anwendungsfälle</span><span class="code">CV-04</span></div>
+  <div class="body">
+    <h3>Gesichter erkennen und vergleichen</h3>
+    <ol><li><b>Online-Identitätsprüfung</b><span>Beim Kontoeröffnen wird das Selfie mit dem Ausweisfoto abgeglichen.</span></li><li><b>Zutritt zu Sicherheitsbereichen</b><span>Mitarbeitende mit Einwilligung öffnen Türen ohne Karte.</span></li><li><b>Fotos anonymisieren</b><span>Gesichter in Bildern für Berichte werden automatisch unkenntlich gemacht.</span></li></ol>
+    <div class="refs"><div class="lbl">Ethik-Check</div><div><b>DAT-4</b> Überwachung von Menschen</div><div><b>KON-4</b> Hochrisiko-Einsatz</div><div><b>FAI-2</b> Ungleiche Fehlerquoten</div></div>
+  </div>
+  <div class="foot"><span>Bilder und Videos verstehen</span><span>KI-Fähigkeitskarten</span></div>
+</div>
+<div class="card back" style="--c:#1f6feb">
+  <div class="band"><span>Anwendungsfälle</span><span class="code">CV-09</span></div>
+  <div class="body">
+    <h3>Räume und Tiefe erfassen</h3>
+    <ol><li><b>Aufmaß per Smartphone</b><span>Handwerksbetriebe vermessen Räume per Video statt mit dem Zollstock.</span></li><li><b>Roboter im Lager</b><span>Greifroboter erkennen, wie ein Paket liegt und wo sie es fassen können.</span></li><li><b>Möbel virtuell platzieren</b><span>Kunden sehen auf dem Handy, wie das Sofa im eigenen Wohnzimmer wirkt.</span></li></ol>
+    
+  </div>
+  <div class="foot"><span>Bilder und Videos verstehen</span><span>KI-Fähigkeitskarten</span></div>
+</div>
+<div class="card back" style="--c:#1f6feb">
+  <div class="band"><span>Anwendungsfälle</span><span class="code">CV-08</span></div>
+  <div class="body">
+    <h3>Objekte verfolgen und zählen</h3>
+    <ol><li><b>Besucherströme messen</b><span>Ein Geschäft sieht, welche Bereiche viel und welche wenig besucht werden.</span></li><li><b>Verkehrsplanung</b><span>Die Stadt zählt Fahrräder, Autos und Fußgänger an Kreuzungen.</span></li><li><b>Warteschlangen steuern</b><span>Bei langen Schlangen wird automatisch eine weitere Kasse angefordert.</span></li></ol>
+    <div class="refs"><div class="lbl">Ethik-Check</div><div><b>DAT-4</b> Überwachung von Menschen</div></div>
+  </div>
+  <div class="foot"><span>Bilder und Videos verstehen</span><span>KI-Fähigkeitskarten</span></div>
+</div>
+<div class="card back" style="--c:#1f6feb">
+  <div class="band"><span>Anwendungsfälle</span><span class="code">CV-07</span></div>
+  <div class="body">
+    <h3>Bilder in Bereiche zerlegen</h3>
+    <ol><li><b>Dachflächen für Solar bewerten</b><span>Aus Luftbildern wird die nutzbare Dachfläche berechnet.</span></li><li><b>Medizinische Bildgebung</b><span>Auffällige Bereiche in MRT-Bildern werden für die Ärztin vormarkiert.</span></li><li><b>Landwirtschaft</b><span>Felder werden in gesunde und gestresste Pflanzenbereiche eingeteilt.</span></li></ol>
+    
+  </div>
+  <div class="foot"><span>Bilder und Videos verstehen</span><span>KI-Fähigkeitskarten</span></div>
+</div></section>
+<section class="sheet">
+<div class="card front" style="--c:#1f6feb">
+  <div class="band"><span>KI nimmt wahr</span><span class="code">CV-10</span></div>
+  <div class="body">
+    <div class="cat">Bilder und Videos verstehen</div>
+    <h2>Bildinhalte beschreiben</h2>
+    <p>Die KI schaut sich ein Bild an und beschreibt in ganzen Sätzen, was darauf zu sehen ist. Man kann ihr auch Fragen zum Bild stellen.</p>
+  </div>
+  <div class="meta">
+    <div><span class="k">Aufwand</span><span class="dots"><i class="on"></i><i class=""></i><i class=""></i></span><span class="v">Sofort nutzbar</span></div>
+    <div><span class="k">Daten</span><span class="dots"><i class="on"></i><i class=""></i><i class=""></i></span><span class="v">Keine eigenen</span></div>
+    <div><span class="k">KI-Typ</span><span class="typ generativ">Generativ</span></div>
+  </div>
+  <div class="foot"><span>Computer Vision</span><span>10/93</span></div>
+</div>
+<div class="card front" style="--c:#0e8a9c">
+  <div class="band"><span>KI nimmt wahr</span><span class="code">AUD-01</span></div>
+  <div class="body">
+    <div class="cat">Sprache und Klang verstehen</div>
+    <h2>Gesprochenes verschriftlichen</h2>
+    <p>Die KI hört Sprache und schreibt sie als Text mit, auch bei mehreren Personen, Dialekten oder Hintergrundgeräuschen. Fachbegriff: Speech-to-Text.</p>
+  </div>
+  <div class="meta">
+    <div><span class="k">Aufwand</span><span class="dots"><i class="on"></i><i class=""></i><i class=""></i></span><span class="v">Sofort nutzbar</span></div>
+    <div><span class="k">Daten</span><span class="dots"><i class="on"></i><i class=""></i><i class=""></i></span><span class="v">Keine eigenen</span></div>
+    <div><span class="k">KI-Typ</span><span class="typ analytisch">Analytisch</span></div>
+  </div>
+  <div class="foot"><span>Audio &amp; Speech</span><span>11/93</span></div>
+</div>
+<div class="card front" style="--c:#0e8a9c">
+  <div class="band"><span>KI nimmt wahr</span><span class="code">AUD-02</span></div>
+  <div class="body">
+    <div class="cat">Sprache und Klang verstehen</div>
+    <h2>Sprecher unterscheiden</h2>
+    <p>Die KI erkennt in einer Aufnahme, wann welche Person spricht, und kann auf Wunsch eine bekannte Stimme wiedererkennen.</p>
+  </div>
+  <div class="meta">
+    <div><span class="k">Aufwand</span><span class="dots"><i class="on"></i><i class=""></i><i class=""></i></span><span class="v">Sofort nutzbar</span></div>
+    <div><span class="k">Daten</span><span class="dots"><i class="on"></i><i class=""></i><i class=""></i></span><span class="v">Keine eigenen</span></div>
+    <div><span class="k">KI-Typ</span><span class="typ analytisch">Analytisch</span></div>
+  </div>
+  <div class="foot"><span>Audio &amp; Speech</span><span>12/93</span></div>
+</div>
+<div class="card front" style="--c:#0e8a9c">
+  <div class="band"><span>KI nimmt wahr</span><span class="code">AUD-03</span></div>
+  <div class="body">
+    <div class="cat">Sprache und Klang verstehen</div>
+    <h2>Stimmung in der Stimme erkennen</h2>
+    <p>Die KI achtet darauf, wie etwas gesagt wird, also auf Tonfall, Tempo und Lautstärke, und schätzt daraus ab, ob jemand ruhig, gestresst oder verärgert ist.</p>
+  </div>
+  <div class="meta">
+    <div><span class="k">Aufwand</span><span class="dots"><i class="on"></i><i class="on"></i><i class=""></i></span><span class="v">Anpassung nötig</span></div>
+    <div><span class="k">Daten</span><span class="dots"><i class="on"></i><i class="on"></i><i class=""></i></span><span class="v">Eigene Dokumente</span></div>
+    <div><span class="k">KI-Typ</span><span class="typ analytisch">Analytisch</span></div>
+  </div>
+  <div class="foot"><span>Audio &amp; Speech</span><span>13/93</span></div>
+</div>
+<div class="card front" style="--c:#0e8a9c">
+  <div class="band"><span>KI nimmt wahr</span><span class="code">AUD-04</span></div>
+  <div class="body">
+    <div class="cat">Sprache und Klang verstehen</div>
+    <h2>Geräusche erkennen</h2>
+    <p>Die KI erkennt bestimmte Geräusche wie Glasbruch, Alarme oder das Klopfen einer Maschine und kann daraus Rückschlüsse ziehen.</p>
+  </div>
+  <div class="meta">
+    <div><span class="k">Aufwand</span><span class="dots"><i class="on"></i><i class="on"></i><i class="on"></i></span><span class="v">KI-Projekt</span></div>
+    <div><span class="k">Daten</span><span class="dots"><i class="on"></i><i class="on"></i><i class="on"></i></span><span class="v">Große Bestände</span></div>
+    <div><span class="k">KI-Typ</span><span class="typ analytisch">Analytisch</span></div>
+  </div>
+  <div class="foot"><span>Audio &amp; Speech</span><span>14/93</span></div>
+</div>
+<div class="card front" style="--c:#0e8a9c">
+  <div class="band"><span>KI nimmt wahr</span><span class="code">AUD-05</span></div>
+  <div class="body">
+    <div class="cat">Sprache und Klang verstehen</div>
+    <h2>Sprachbefehle verstehen</h2>
+    <p>Die KI versteht gesprochene Anweisungen und setzt sie in Aktionen um. Man kann Geräte und Software steuern, ohne die Hände zu benutzen.</p>
+  </div>
+  <div class="meta">
+    <div><span class="k">Aufwand</span><span class="dots"><i class="on"></i><i class="on"></i><i class=""></i></span><span class="v">Anpassung nötig</span></div>
+    <div><span class="k">Daten</span><span class="dots"><i class="on"></i><i class=""></i><i class=""></i></span><span class="v">Keine eigenen</span></div>
+    <div><span class="k">KI-Typ</span><span class="typ analytisch">Analytisch</span></div>
+  </div>
+  <div class="foot"><span>Audio &amp; Speech</span><span>15/93</span></div>
+</div>
+<div class="card front" style="--c:#0e8a9c">
+  <div class="band"><span>KI nimmt wahr</span><span class="code">AUD-06</span></div>
+  <div class="body">
+    <div class="cat">Sprache und Klang verstehen</div>
+    <h2>Live dolmetschen</h2>
+    <p>Die KI übersetzt Gesprochenes fast in Echtzeit in eine andere Sprache, als Text oder wieder als Sprache.</p>
+  </div>
+  <div class="meta">
+    <div><span class="k">Aufwand</span><span class="dots"><i class="on"></i><i class=""></i><i class=""></i></span><span class="v">Sofort nutzbar</span></div>
+    <div><span class="k">Daten</span><span class="dots"><i class="on"></i><i class=""></i><i class=""></i></span><span class="v">Keine eigenen</span></div>
+    <div><span class="k">KI-Typ</span><span class="typ generativ">Generativ</span></div>
+  </div>
+  <div class="foot"><span>Audio &amp; Speech</span><span>16/93</span></div>
+</div>
+<div class="card front" style="--c:#6f42c1">
+  <div class="band"><span>KI nimmt wahr</span><span class="code">NLP-01</span></div>
+  <div class="body">
+    <div class="cat">Texte verstehen</div>
+    <h2>Texte einordnen</h2>
+    <p>Die KI liest einen Text und ordnet ihn einem Thema oder einer Kategorie zu, etwa „Reklamation“, „Kündigung“ oder „Frage zur Rechnung“.</p>
+  </div>
+  <div class="meta">
+    <div><span class="k">Aufwand</span><span class="dots"><i class="on"></i><i class="on"></i><i class=""></i></span><span class="v">Anpassung nötig</span></div>
+    <div><span class="k">Daten</span><span class="dots"><i class="on"></i><i class="on"></i><i class=""></i></span><span class="v">Eigene Dokumente</span></div>
+    <div><span class="k">KI-Typ</span><span class="typ analytisch">Analytisch</span></div>
+  </div>
+  <div class="foot"><span>Natural Language Processing</span><span>17/93</span></div>
+</div>
+<div class="card front" style="--c:#6f42c1">
+  <div class="band"><span>KI nimmt wahr</span><span class="code">NLP-02</span></div>
+  <div class="body">
+    <div class="cat">Texte verstehen</div>
+    <h2>Stimmung und Meinung erkennen</h2>
+    <p>Die KI erkennt, ob ein Text positiv, negativ oder neutral gemeint ist, und auf welchen Aspekt sich die Meinung bezieht, etwa Preis, Lieferung oder Qualität.</p>
+  </div>
+  <div class="meta">
+    <div><span class="k">Aufwand</span><span class="dots"><i class="on"></i><i class=""></i><i class=""></i></span><span class="v">Sofort nutzbar</span></div>
+    <div><span class="k">Daten</span><span class="dots"><i class="on"></i><i class=""></i><i class=""></i></span><span class="v">Keine eigenen</span></div>
+    <div><span class="k">KI-Typ</span><span class="typ analytisch">Analytisch</span></div>
+  </div>
+  <div class="foot"><span>Natural Language Processing</span><span>18/93</span></div>
+</div></section>
+<section class="sheet backs">
+<div class="card back" style="--c:#0e8a9c">
+  <div class="band"><span>Anwendungsfälle</span><span class="code">AUD-02</span></div>
+  <div class="body">
+    <h3>Sprecher unterscheiden</h3>
+    <ol><li><b>Gesprächsprotokolle zuordnen</b><span>Im Protokoll steht, wer welche Aussage gemacht hat.</span></li><li><b>Stimme als Login</b><span>Kunden an der Hotline werden mit Einwilligung an der Stimme erkannt.</span></li><li><b>Interview-Auswertung</b><span>Forschungsinterviews werden sauber nach Interviewer und Befragten getrennt.</span></li></ol>
+    <div class="refs"><div class="lbl">Ethik-Check</div><div><b>DAT-1</b> Zu viele personenbezogene Daten</div><div><b>KON-4</b> Hochrisiko-Einsatz</div></div>
+  </div>
+  <div class="foot"><span>Sprache und Klang verstehen</span><span>KI-Fähigkeitskarten</span></div>
+</div>
+<div class="card back" style="--c:#0e8a9c">
+  <div class="band"><span>Anwendungsfälle</span><span class="code">AUD-01</span></div>
+  <div class="body">
+    <h3>Gesprochenes verschriftlichen</h3>
+    <ol><li><b>Meeting-Protokolle</b><span>Besprechungen werden mitgeschrieben und sind danach durchsuchbar.</span></li><li><b>Arztbriefe diktieren</b><span>Ärztinnen sprechen den Befund, der Text erscheint direkt im System.</span></li><li><b>Untertitel für Videos</b><span>Schulungsvideos bekommen automatisch Untertitel.</span></li></ol>
+    <div class="refs"><div class="lbl">Ethik-Check</div><div><b>DAT-1</b> Zu viele personenbezogene Daten</div></div>
+  </div>
+  <div class="foot"><span>Sprache und Klang verstehen</span><span>KI-Fähigkeitskarten</span></div>
+</div>
+<div class="card back" style="--c:#1f6feb">
+  <div class="band"><span>Anwendungsfälle</span><span class="code">CV-10</span></div>
+  <div class="body">
+    <h3>Bildinhalte beschreiben</h3>
+    <ol><li><b>Barrierefreie Websites</b><span>Für jedes Produktbild entsteht ein Alternativtext für Screenreader.</span></li><li><b>Bildarchive durchsuchbar machen</b><span>Tausende Fotos bekommen automatisch Beschreibungen und Schlagworte.</span></li><li><b>Fehlermeldungen mit Foto</b><span>Der Service versteht, was auf dem Foto eines defekten Geräts zu sehen ist.</span></li></ol>
+    <div class="refs"><div class="lbl">Ethik-Check</div><div><b>ZUV-1</b> Erfundene Inhalte</div></div>
+  </div>
+  <div class="foot"><span>Bilder und Videos verstehen</span><span>KI-Fähigkeitskarten</span></div>
+</div>
+<div class="card back" style="--c:#0e8a9c">
+  <div class="band"><span>Anwendungsfälle</span><span class="code">AUD-05</span></div>
+  <div class="body">
+    <h3>Sprachbefehle verstehen</h3>
+    <ol><li><b>Freihändig im Lager</b><span>Kommissionierer bestätigen Entnahmen per Stimme und haben die Hände frei.</span></li><li><b>Service-Hotline</b><span>Anrufer sagen ihr Anliegen, statt sich durch Tastenmenüs zu drücken.</span></li><li><b>Wartung im Feld</b><span>Techniker rufen Schaltpläne per Sprachbefehl auf ihr Tablet.</span></li></ol>
+    
+  </div>
+  <div class="foot"><span>Sprache und Klang verstehen</span><span>KI-Fähigkeitskarten</span></div>
+</div>
+<div class="card back" style="--c:#0e8a9c">
+  <div class="band"><span>Anwendungsfälle</span><span class="code">AUD-04</span></div>
+  <div class="body">
+    <h3>Geräusche erkennen</h3>
+    <ol><li><b>Maschinen abhören</b><span>Ungewöhnliche Lagergeräusche verraten einen Schaden, bevor die Maschine ausfällt.</span></li><li><b>Gebäudesicherheit</b><span>Glasbruch oder Hilferufe lösen einen Alarm aus.</span></li><li><b>Lärmmessung in Städten</b><span>Die Stadt erkennt, ob Lärm von Verkehr, Baustellen oder Veranstaltungen stammt.</span></li></ol>
+    
+  </div>
+  <div class="foot"><span>Sprache und Klang verstehen</span><span>KI-Fähigkeitskarten</span></div>
+</div>
+<div class="card back" style="--c:#0e8a9c">
+  <div class="band"><span>Anwendungsfälle</span><span class="code">AUD-03</span></div>
+  <div class="body">
+    <h3>Stimmung in der Stimme erkennen</h3>
+    <ol><li><b>Eskalationen im Callcenter</b><span>Bei hörbar verärgerten Anrufern wird eine erfahrene Kollegin hinzugezogen.</span></li><li><b>Qualität von Gesprächen</b><span>Teams sehen, welche Gesprächsphasen häufig zu Frust führen.</span></li><li><b>Training für Verkaufsgespräche</b><span>Die Übungs-App gibt Feedback zu Tempo und Ausdruck.</span></li></ol>
+    <div class="refs"><div class="lbl">Ethik-Check</div><div><b>KON-4</b> Hochrisiko-Einsatz</div><div><b>DAT-4</b> Überwachung von Menschen</div></div>
+  </div>
+  <div class="foot"><span>Sprache und Klang verstehen</span><span>KI-Fähigkeitskarten</span></div>
+</div>
+<div class="card back" style="--c:#6f42c1">
+  <div class="band"><span>Anwendungsfälle</span><span class="code">NLP-02</span></div>
+  <div class="body">
+    <h3>Stimmung und Meinung erkennen</h3>
+    <ol><li><b>Produktbewertungen auswerten</b><span>Das Produktteam sieht, was Kunden an einem Artikel besonders stört.</span></li><li><b>Mitarbeiterbefragungen</b><span>Freitextantworten werden nach Themen und Stimmung zusammengefasst.</span></li><li><b>Markenwahrnehmung beobachten</b><span>Die Kommunikation erkennt früh, wenn die Stimmung in sozialen Medien kippt.</span></li></ol>
+    
+  </div>
+  <div class="foot"><span>Texte verstehen</span><span>KI-Fähigkeitskarten</span></div>
+</div>
+<div class="card back" style="--c:#6f42c1">
+  <div class="band"><span>Anwendungsfälle</span><span class="code">NLP-01</span></div>
+  <div class="body">
+    <h3>Texte einordnen</h3>
+    <ol><li><b>E-Mails verteilen</b><span>Eingehende Kundenmails landen direkt im zuständigen Team.</span></li><li><b>Tickets priorisieren</b><span>Dringende Störungsmeldungen werden vor allgemeinen Fragen bearbeitet.</span></li><li><b>Spam und Betrug filtern</b><span>Verdächtige Nachrichten werden aussortiert, bevor sie jemand öffnet.</span></li></ol>
+    
+  </div>
+  <div class="foot"><span>Texte verstehen</span><span>KI-Fähigkeitskarten</span></div>
+</div>
+<div class="card back" style="--c:#0e8a9c">
+  <div class="band"><span>Anwendungsfälle</span><span class="code">AUD-06</span></div>
+  <div class="body">
+    <h3>Live dolmetschen</h3>
+    <ol><li><b>Internationale Meetings</b><span>Alle Teilnehmenden lesen Untertitel in ihrer eigenen Sprache mit.</span></li><li><b>Behördengespräche</b><span>Mitarbeitende verständigen sich mit Menschen ohne gemeinsame Sprache.</span></li><li><b>Kundenservice</b><span>Ein deutsches Team betreut Anrufe aus mehreren Ländern.</span></li></ol>
+    <div class="refs"><div class="lbl">Ethik-Check</div><div><b>ZUV-1</b> Erfundene Inhalte</div></div>
+  </div>
+  <div class="foot"><span>Sprache und Klang verstehen</span><span>KI-Fähigkeitskarten</span></div>
+</div></section>
+<section class="sheet">
+<div class="card front" style="--c:#6f42c1">
+  <div class="band"><span>KI nimmt wahr</span><span class="code">NLP-03</span></div>
+  <div class="body">
+    <div class="cat">Texte verstehen</div>
+    <h2>Namen, Orte und Fakten herausziehen</h2>
+    <p>Die KI findet in einem Text wichtige Angaben wie Personen, Firmen, Orte, Beträge oder Termine und legt sie strukturiert ab.</p>
+  </div>
+  <div class="meta">
+    <div><span class="k">Aufwand</span><span class="dots"><i class="on"></i><i class="on"></i><i class=""></i></span><span class="v">Anpassung nötig</span></div>
+    <div><span class="k">Daten</span><span class="dots"><i class="on"></i><i class="on"></i><i class=""></i></span><span class="v">Eigene Dokumente</span></div>
+    <div><span class="k">KI-Typ</span><span class="typ analytisch">Analytisch</span></div>
+  </div>
+  <div class="foot"><span>Natural Language Processing</span><span>19/93</span></div>
+</div>
+<div class="card front" style="--c:#6f42c1">
+  <div class="band"><span>KI nimmt wahr</span><span class="code">NLP-04</span></div>
+  <div class="body">
+    <div class="cat">Texte verstehen</div>
+    <h2>Texte zusammenfassen</h2>
+    <p>Die KI liest lange Texte und schreibt eine kurze Zusammenfassung mit den wichtigsten Punkten, auf Wunsch in einer bestimmten Länge oder für eine bestimmte Zielgruppe.</p>
+  </div>
+  <div class="meta">
+    <div><span class="k">Aufwand</span><span class="dots"><i class="on"></i><i class=""></i><i class=""></i></span><span class="v">Sofort nutzbar</span></div>
+    <div><span class="k">Daten</span><span class="dots"><i class="on"></i><i class=""></i><i class=""></i></span><span class="v">Keine eigenen</span></div>
+    <div><span class="k">KI-Typ</span><span class="typ generativ">Generativ</span></div>
+  </div>
+  <div class="foot"><span>Natural Language Processing</span><span>20/93</span></div>
+</div>
+<div class="card front" style="--c:#6f42c1">
+  <div class="band"><span>KI nimmt wahr</span><span class="code">NLP-05</span></div>
+  <div class="body">
+    <div class="cat">Texte verstehen</div>
+    <h2>Texte übersetzen</h2>
+    <p>Die KI überträgt Texte in eine andere Sprache und achtet dabei auf Zusammenhang und Tonfall, nicht nur auf einzelne Wörter.</p>
+  </div>
+  <div class="meta">
+    <div><span class="k">Aufwand</span><span class="dots"><i class="on"></i><i class=""></i><i class=""></i></span><span class="v">Sofort nutzbar</span></div>
+    <div><span class="k">Daten</span><span class="dots"><i class="on"></i><i class=""></i><i class=""></i></span><span class="v">Keine eigenen</span></div>
+    <div><span class="k">KI-Typ</span><span class="typ generativ">Generativ</span></div>
+  </div>
+  <div class="foot"><span>Natural Language Processing</span><span>21/93</span></div>
+</div>
+<div class="card front" style="--c:#6f42c1">
+  <div class="band"><span>KI nimmt wahr</span><span class="code">NLP-06</span></div>
+  <div class="body">
+    <div class="cat">Texte verstehen</div>
+    <h2>Absicht erkennen</h2>
+    <p>Die KI versteht, was jemand mit einer Nachricht erreichen will, auch wenn es umständlich oder ungenau formuliert ist, zum Beispiel „Ich will meine Adresse ändern“.</p>
+  </div>
+  <div class="meta">
+    <div><span class="k">Aufwand</span><span class="dots"><i class="on"></i><i class="on"></i><i class=""></i></span><span class="v">Anpassung nötig</span></div>
+    <div><span class="k">Daten</span><span class="dots"><i class="on"></i><i class="on"></i><i class=""></i></span><span class="v">Eigene Dokumente</span></div>
+    <div><span class="k">KI-Typ</span><span class="typ analytisch">Analytisch</span></div>
+  </div>
+  <div class="foot"><span>Natural Language Processing</span><span>22/93</span></div>
+</div>
+<div class="card front" style="--c:#6f42c1">
+  <div class="band"><span>KI nimmt wahr</span><span class="code">NLP-07</span></div>
+  <div class="body">
+    <div class="cat">Texte verstehen</div>
+    <h2>Fragen zu Texten beantworten</h2>
+    <p>Die KI liest ein Dokument und beantwortet konkrete Fragen dazu, im besten Fall mit Hinweis auf die Textstelle, aus der die Antwort stammt.</p>
+  </div>
+  <div class="meta">
+    <div><span class="k">Aufwand</span><span class="dots"><i class="on"></i><i class=""></i><i class=""></i></span><span class="v">Sofort nutzbar</span></div>
+    <div><span class="k">Daten</span><span class="dots"><i class="on"></i><i class="on"></i><i class=""></i></span><span class="v">Eigene Dokumente</span></div>
+    <div><span class="k">KI-Typ</span><span class="typ generativ">Generativ</span></div>
+  </div>
+  <div class="foot"><span>Natural Language Processing</span><span>23/93</span></div>
+</div>
+<div class="card front" style="--c:#6f42c1">
+  <div class="band"><span>KI nimmt wahr</span><span class="code">NLP-08</span></div>
+  <div class="body">
+    <div class="cat">Texte verstehen</div>
+    <h2>Texte vergleichen</h2>
+    <p>Die KI erkennt, ob zwei Texte inhaltlich dasselbe sagen oder wo sie sich unterscheiden, auch wenn sie unterschiedlich formuliert sind.</p>
+  </div>
+  <div class="meta">
+    <div><span class="k">Aufwand</span><span class="dots"><i class="on"></i><i class=""></i><i class=""></i></span><span class="v">Sofort nutzbar</span></div>
+    <div><span class="k">Daten</span><span class="dots"><i class="on"></i><i class="on"></i><i class=""></i></span><span class="v">Eigene Dokumente</span></div>
+    <div><span class="k">KI-Typ</span><span class="typ analytisch">Analytisch</span></div>
+  </div>
+  <div class="foot"><span>Natural Language Processing</span><span>24/93</span></div>
+</div>
+<div class="card front" style="--c:#6f42c1">
+  <div class="band"><span>KI nimmt wahr</span><span class="code">NLP-09</span></div>
+  <div class="body">
+    <div class="cat">Texte verstehen</div>
+    <h2>Sprache vereinfachen</h2>
+    <p>Die KI formuliert schwierige Texte so um, dass sie leichter zu verstehen sind, etwa in einfacher Sprache oder ohne Fachjargon.</p>
+  </div>
+  <div class="meta">
+    <div><span class="k">Aufwand</span><span class="dots"><i class="on"></i><i class=""></i><i class=""></i></span><span class="v">Sofort nutzbar</span></div>
+    <div><span class="k">Daten</span><span class="dots"><i class="on"></i><i class=""></i><i class=""></i></span><span class="v">Keine eigenen</span></div>
+    <div><span class="k">KI-Typ</span><span class="typ generativ">Generativ</span></div>
+  </div>
+  <div class="foot"><span>Natural Language Processing</span><span>25/93</span></div>
+</div>
+<div class="card front" style="--c:#6f42c1">
+  <div class="band"><span>KI nimmt wahr</span><span class="code">NLP-10</span></div>
+  <div class="body">
+    <div class="cat">Texte verstehen</div>
+    <h2>Sensible Inhalte erkennen</h2>
+    <p>Die KI findet in Texten Inhalte, die besonderen Schutz brauchen oder nicht veröffentlicht werden sollen, etwa personenbezogene Daten, Beleidigungen oder Geschäftsgeheimnisse.</p>
+  </div>
+  <div class="meta">
+    <div><span class="k">Aufwand</span><span class="dots"><i class="on"></i><i class="on"></i><i class=""></i></span><span class="v">Anpassung nötig</span></div>
+    <div><span class="k">Daten</span><span class="dots"><i class="on"></i><i class="on"></i><i class=""></i></span><span class="v">Eigene Dokumente</span></div>
+    <div><span class="k">KI-Typ</span><span class="typ analytisch">Analytisch</span></div>
+  </div>
+  <div class="foot"><span>Natural Language Processing</span><span>26/93</span></div>
+</div>
+<div class="card front" style="--c:#5a6b7d">
+  <div class="band"><span>KI nimmt wahr</span><span class="code">DOK-01</span></div>
+  <div class="body">
+    <div class="cat">Dokumente und Daten erfassen</div>
+    <h2>Formulare automatisch auslesen</h2>
+    <p>Die KI erkennt den Aufbau eines Formulars und überträgt die eingetragenen Werte in die richtigen Felder eines Systems, auch wenn jedes Formular etwas anders aussieht.</p>
+  </div>
+  <div class="meta">
+    <div><span class="k">Aufwand</span><span class="dots"><i class="on"></i><i class="on"></i><i class=""></i></span><span class="v">Anpassung nötig</span></div>
+    <div><span class="k">Daten</span><span class="dots"><i class="on"></i><i class="on"></i><i class=""></i></span><span class="v">Eigene Dokumente</span></div>
+    <div><span class="k">KI-Typ</span><span class="typ analytisch">Analytisch</span></div>
+  </div>
+  <div class="foot"><span>Document AI</span><span>27/93</span></div>
+</div></section>
+<section class="sheet backs">
+<div class="card back" style="--c:#6f42c1">
+  <div class="band"><span>Anwendungsfälle</span><span class="code">NLP-05</span></div>
+  <div class="body">
+    <h3>Texte übersetzen</h3>
+    <ol><li><b>Produkttexte für neue Märkte</b><span>Ein Onlineshop erscheint in kurzer Zeit in mehreren Sprachen.</span></li><li><b>Interne Kommunikation</b><span>Mitteilungen erreichen alle Standorte in deren Landessprache.</span></li><li><b>Technische Dokumentation</b><span>Handbücher werden vorübersetzt und von Fachleuten nur noch geprüft.</span></li></ol>
+    <div class="refs"><div class="lbl">Ethik-Check</div><div><b>ZUV-1</b> Erfundene Inhalte</div></div>
+  </div>
+  <div class="foot"><span>Texte verstehen</span><span>KI-Fähigkeitskarten</span></div>
+</div>
+<div class="card back" style="--c:#6f42c1">
+  <div class="band"><span>Anwendungsfälle</span><span class="code">NLP-04</span></div>
+  <div class="body">
+    <h3>Texte zusammenfassen</h3>
+    <ol><li><b>Berichte für die Geschäftsleitung</b><span>Aus 40 Seiten wird eine Seite mit den Kernaussagen.</span></li><li><b>Lange E-Mail-Verläufe</b><span>Wer neu in ein Projekt kommt, erhält den bisherigen Stand in fünf Sätzen.</span></li><li><b>Kundengespräche nachbereiten</b><span>Nach jedem Anruf liegt eine kurze Notiz im CRM.</span></li></ol>
+    <div class="refs"><div class="lbl">Ethik-Check</div><div><b>ZUV-1</b> Erfundene Inhalte</div></div>
+  </div>
+  <div class="foot"><span>Texte verstehen</span><span>KI-Fähigkeitskarten</span></div>
+</div>
+<div class="card back" style="--c:#6f42c1">
+  <div class="band"><span>Anwendungsfälle</span><span class="code">NLP-03</span></div>
+  <div class="body">
+    <h3>Namen, Orte und Fakten herausziehen</h3>
+    <ol><li><b>Verträge auswerten</b><span>Laufzeiten, Kündigungsfristen und Vertragspartner werden in eine Übersicht übernommen.</span></li><li><b>Nachrichten beobachten</b><span>Der Einkauf erfährt automatisch, wenn ein Lieferant in den Medien auftaucht.</span></li><li><b>Bewerbungen sichten</b><span>Qualifikationen und Stationen werden aus Lebensläufen in ein einheitliches Format gebracht.</span></li></ol>
+    <div class="refs"><div class="lbl">Ethik-Check</div><div><b>KON-4</b> Hochrisiko-Einsatz</div><div><b>FAI-3</b> Versteckte Stellvertreter-Merkmale</div></div>
+  </div>
+  <div class="foot"><span>Texte verstehen</span><span>KI-Fähigkeitskarten</span></div>
+</div>
+<div class="card back" style="--c:#6f42c1">
+  <div class="band"><span>Anwendungsfälle</span><span class="code">NLP-08</span></div>
+  <div class="body">
+    <h3>Texte vergleichen</h3>
+    <ol><li><b>Vertragsversionen abgleichen</b><span>Die Rechtsabteilung sieht, welche Klauseln die Gegenseite inhaltlich verändert hat.</span></li><li><b>Doppelte Tickets finden</b><span>Mehrere Meldungen zum selben Problem werden zusammengeführt.</span></li><li><b>Plagiate prüfen</b><span>Eingereichte Texte werden mit bekannten Quellen verglichen.</span></li></ol>
+    
+  </div>
+  <div class="foot"><span>Texte verstehen</span><span>KI-Fähigkeitskarten</span></div>
+</div>
+<div class="card back" style="--c:#6f42c1">
+  <div class="band"><span>Anwendungsfälle</span><span class="code">NLP-07</span></div>
+  <div class="body">
+    <h3>Fragen zu Texten beantworten</h3>
+    <ol><li><b>Richtlinien nachschlagen</b><span>Mitarbeitende fragen „Wie viele Urlaubstage habe ich?“ und erhalten die Antwort aus dem Handbuch.</span></li><li><b>Ausschreibungen prüfen</b><span>Der Vertrieb erfährt schnell, welche Anforderungen ein Angebot erfüllen muss.</span></li><li><b>Produktsupport</b><span>Kunden erhalten Antworten direkt aus der Bedienungsanleitung.</span></li></ol>
+    <div class="refs"><div class="lbl">Ethik-Check</div><div><b>ZUV-1</b> Erfundene Inhalte</div><div><b>DAT-2</b> Daten verlassen das Unternehmen</div></div>
+  </div>
+  <div class="foot"><span>Texte verstehen</span><span>KI-Fähigkeitskarten</span></div>
+</div>
+<div class="card back" style="--c:#6f42c1">
+  <div class="band"><span>Anwendungsfälle</span><span class="code">NLP-06</span></div>
+  <div class="body">
+    <h3>Absicht erkennen</h3>
+    <ol><li><b>Chatbots im Kundenservice</b><span>Der Bot erkennt das Anliegen und startet direkt den passenden Ablauf.</span></li><li><b>Suchanfragen im Shop</b><span>„Etwas Warmes für den Winterurlaub“ führt zu Jacken und Mützen.</span></li><li><b>Interne Helpdesks</b><span>Anfragen an die IT werden sofort dem richtigen Prozess zugeordnet.</span></li></ol>
+    
+  </div>
+  <div class="foot"><span>Texte verstehen</span><span>KI-Fähigkeitskarten</span></div>
+</div>
+<div class="card back" style="--c:#5a6b7d">
+  <div class="band"><span>Anwendungsfälle</span><span class="code">DOK-01</span></div>
+  <div class="body">
+    <h3>Formulare automatisch auslesen</h3>
+    <ol><li><b>Rechnungseingang</b><span>Rechnungsnummer, Betrag und Lieferant landen direkt in der Buchhaltung.</span></li><li><b>Lieferscheine</b><span>Wareneingänge werden ohne Abtippen gebucht.</span></li><li><b>Anträge bearbeiten</b><span>Kreditanträge werden vorab vollständig erfasst und geprüft.</span></li></ol>
+    
+  </div>
+  <div class="foot"><span>Dokumente und Daten erfassen</span><span>KI-Fähigkeitskarten</span></div>
+</div>
+<div class="card back" style="--c:#6f42c1">
+  <div class="band"><span>Anwendungsfälle</span><span class="code">NLP-10</span></div>
+  <div class="body">
+    <h3>Sensible Inhalte erkennen</h3>
+    <ol><li><b>Dokumente schwärzen</b><span>Namen und Adressen werden vor der Weitergabe automatisch unkenntlich gemacht.</span></li><li><b>Community moderieren</b><span>Hasskommentare im Kundenforum werden zur Prüfung zurückgehalten.</span></li><li><b>Datenabfluss verhindern</b><span>Das System warnt, bevor vertrauliche Inhalte nach außen gemailt werden.</span></li></ol>
+    <div class="refs"><div class="lbl">Ethik-Check</div><div><b>FAI-2</b> Ungleiche Fehlerquoten</div><div><b>TRA-4</b> Fehlende Widerspruchsmöglichkeit</div></div>
+  </div>
+  <div class="foot"><span>Texte verstehen</span><span>KI-Fähigkeitskarten</span></div>
+</div>
+<div class="card back" style="--c:#6f42c1">
+  <div class="band"><span>Anwendungsfälle</span><span class="code">NLP-09</span></div>
+  <div class="body">
+    <h3>Sprache vereinfachen</h3>
+    <ol><li><b>Behördenbriefe</b><span>Bescheide werden zusätzlich in leicht verständlicher Sprache verschickt.</span></li><li><b>Versicherungsbedingungen</b><span>Kunden erhalten eine verständliche Erklärung, was ihr Tarif abdeckt.</span></li><li><b>Fachwissen für alle</b><span>Technische Änderungen werden für Vertrieb und Service verständlich erklärt.</span></li></ol>
+    <div class="refs"><div class="lbl">Ethik-Check</div><div><b>ZUV-1</b> Erfundene Inhalte</div></div>
+  </div>
+  <div class="foot"><span>Texte verstehen</span><span>KI-Fähigkeitskarten</span></div>
+</div></section>
+<section class="sheet">
+<div class="card front" style="--c:#5a6b7d">
+  <div class="band"><span>KI nimmt wahr</span><span class="code">DOK-02</span></div>
+  <div class="body">
+    <div class="cat">Dokumente und Daten erfassen</div>
+    <h2>Tabellen aus Dokumenten holen</h2>
+    <p>Die KI erkennt Tabellen in PDFs, Scans oder Bildern und überführt sie in eine saubere Tabelle, mit der man weiterrechnen kann.</p>
+  </div>
+  <div class="meta">
+    <div><span class="k">Aufwand</span><span class="dots"><i class="on"></i><i class=""></i><i class=""></i></span><span class="v">Sofort nutzbar</span></div>
+    <div><span class="k">Daten</span><span class="dots"><i class="on"></i><i class="on"></i><i class=""></i></span><span class="v">Eigene Dokumente</span></div>
+    <div><span class="k">KI-Typ</span><span class="typ analytisch">Analytisch</span></div>
+  </div>
+  <div class="foot"><span>Document AI</span><span>28/93</span></div>
+</div>
+<div class="card front" style="--c:#5a6b7d">
+  <div class="band"><span>KI nimmt wahr</span><span class="code">DOK-03</span></div>
+  <div class="body">
+    <div class="cat">Dokumente und Daten erfassen</div>
+    <h2>Dokumente auf Vollständigkeit prüfen</h2>
+    <p>Die KI prüft, ob in einem Dokument oder einer Unterlagensammlung alles Nötige vorhanden ist, etwa Unterschriften, Pflichtangaben oder Anlagen.</p>
+  </div>
+  <div class="meta">
+    <div><span class="k">Aufwand</span><span class="dots"><i class="on"></i><i class="on"></i><i class=""></i></span><span class="v">Anpassung nötig</span></div>
+    <div><span class="k">Daten</span><span class="dots"><i class="on"></i><i class="on"></i><i class=""></i></span><span class="v">Eigene Dokumente</span></div>
+    <div><span class="k">KI-Typ</span><span class="typ analytisch">Analytisch</span></div>
+  </div>
+  <div class="foot"><span>Document AI</span><span>29/93</span></div>
+</div>
+<div class="card front" style="--c:#5a6b7d">
+  <div class="band"><span>KI nimmt wahr</span><span class="code">DOK-04</span></div>
+  <div class="body">
+    <div class="cat">Dokumente und Daten erfassen</div>
+    <h2>Daten bereinigen und vereinheitlichen</h2>
+    <p>Die KI erkennt Tippfehler, doppelte Einträge und uneinheitliche Schreibweisen in Datenbeständen und bringt sie in eine einheitliche Form.</p>
+  </div>
+  <div class="meta">
+    <div><span class="k">Aufwand</span><span class="dots"><i class="on"></i><i class="on"></i><i class=""></i></span><span class="v">Anpassung nötig</span></div>
+    <div><span class="k">Daten</span><span class="dots"><i class="on"></i><i class="on"></i><i class="on"></i></span><span class="v">Große Bestände</span></div>
+    <div><span class="k">KI-Typ</span><span class="typ analytisch">Analytisch</span></div>
+  </div>
+  <div class="foot"><span>Document AI</span><span>30/93</span></div>
+</div>
+<div class="card front" style="--c:#5a6b7d">
+  <div class="band"><span>KI nimmt wahr</span><span class="code">DOK-05</span></div>
+  <div class="body">
+    <div class="cat">Dokumente und Daten erfassen</div>
+    <h2>Handschrift und alte Dokumente digitalisieren</h2>
+    <p>Die KI liest auch schwer lesbare Handschriften, alte Schriftarten oder beschädigte Dokumente und macht deren Inhalt durchsuchbar.</p>
+  </div>
+  <div class="meta">
+    <div><span class="k">Aufwand</span><span class="dots"><i class="on"></i><i class="on"></i><i class=""></i></span><span class="v">Anpassung nötig</span></div>
+    <div><span class="k">Daten</span><span class="dots"><i class="on"></i><i class="on"></i><i class=""></i></span><span class="v">Eigene Dokumente</span></div>
+    <div><span class="k">KI-Typ</span><span class="typ analytisch">Analytisch</span></div>
+  </div>
+  <div class="foot"><span>Document AI</span><span>31/93</span></div>
+</div>
+<div class="card front" style="--c:#5a6b7d">
+  <div class="band"><span>KI nimmt wahr</span><span class="code">DOK-06</span></div>
+  <div class="body">
+    <div class="cat">Dokumente und Daten erfassen</div>
+    <h2>Diagramme und Pläne verstehen</h2>
+    <p>Die KI liest technische Zeichnungen, Grundrisse oder Diagramme und erkennt deren Bestandteile, etwa Bauteile, Maße oder Verbindungen.</p>
+  </div>
+  <div class="meta">
+    <div><span class="k">Aufwand</span><span class="dots"><i class="on"></i><i class="on"></i><i class="on"></i></span><span class="v">KI-Projekt</span></div>
+    <div><span class="k">Daten</span><span class="dots"><i class="on"></i><i class="on"></i><i class=""></i></span><span class="v">Eigene Dokumente</span></div>
+    <div><span class="k">KI-Typ</span><span class="typ analytisch">Analytisch</span></div>
+  </div>
+  <div class="foot"><span>Document AI</span><span>32/93</span></div>
+</div>
+<div class="card front" style="--c:#2da44e">
+  <div class="band"><span>KI analysiert und entscheidet</span><span class="code">INF-01</span></div>
+  <div class="body">
+    <div class="cat">Informationen finden und ordnen</div>
+    <h2>Nach Bedeutung suchen</h2>
+    <p>Die KI findet Inhalte, die zur Frage passen, auch wenn darin ganz andere Wörter stehen. Gesucht wird nach dem Sinn, nicht nur nach exakten Begriffen.</p>
+  </div>
+  <div class="meta">
+    <div><span class="k">Aufwand</span><span class="dots"><i class="on"></i><i class="on"></i><i class=""></i></span><span class="v">Anpassung nötig</span></div>
+    <div><span class="k">Daten</span><span class="dots"><i class="on"></i><i class="on"></i><i class=""></i></span><span class="v">Eigene Dokumente</span></div>
+    <div><span class="k">KI-Typ</span><span class="typ analytisch">Analytisch</span></div>
+  </div>
+  <div class="foot"><span>AI finds and organizes information</span><span>33/93</span></div>
+</div>
+<div class="card front" style="--c:#2da44e">
+  <div class="band"><span>KI analysiert und entscheidet</span><span class="code">INF-02</span></div>
+  <div class="body">
+    <div class="cat">Informationen finden und ordnen</div>
+    <h2>Antworten aus eigenem Wissen geben</h2>
+    <p>Die KI durchsucht die Dokumente eines Unternehmens und formuliert daraus eine Antwort mit Quellenangabe. Fachbegriff: Retrieval-Augmented Generation (RAG).</p>
+  </div>
+  <div class="meta">
+    <div><span class="k">Aufwand</span><span class="dots"><i class="on"></i><i class="on"></i><i class=""></i></span><span class="v">Anpassung nötig</span></div>
+    <div><span class="k">Daten</span><span class="dots"><i class="on"></i><i class="on"></i><i class=""></i></span><span class="v">Eigene Dokumente</span></div>
+    <div><span class="k">KI-Typ</span><span class="typ generativ">Generativ</span></div>
+  </div>
+  <div class="foot"><span>AI finds and organizes information</span><span>34/93</span></div>
+</div>
+<div class="card front" style="--c:#2da44e">
+  <div class="band"><span>KI analysiert und entscheidet</span><span class="code">INF-03</span></div>
+  <div class="body">
+    <div class="cat">Informationen finden und ordnen</div>
+    <h2>Inhalte automatisch verschlagworten</h2>
+    <p>Die KI vergibt passende Schlagworte und Kategorien für Dokumente, Bilder oder Produkte, damit man sie später schneller wiederfindet.</p>
+  </div>
+  <div class="meta">
+    <div><span class="k">Aufwand</span><span class="dots"><i class="on"></i><i class="on"></i><i class=""></i></span><span class="v">Anpassung nötig</span></div>
+    <div><span class="k">Daten</span><span class="dots"><i class="on"></i><i class="on"></i><i class=""></i></span><span class="v">Eigene Dokumente</span></div>
+    <div><span class="k">KI-Typ</span><span class="typ analytisch">Analytisch</span></div>
+  </div>
+  <div class="foot"><span>AI finds and organizes information</span><span>35/93</span></div>
+</div>
+<div class="card front" style="--c:#2da44e">
+  <div class="band"><span>KI analysiert und entscheidet</span><span class="code">INF-04</span></div>
+  <div class="body">
+    <div class="cat">Informationen finden und ordnen</div>
+    <h2>Ähnliches gruppieren</h2>
+    <p>Die KI sortiert eine große Menge von Dingen in Gruppen, die sich ähneln, ohne dass vorher jemand die Gruppen festgelegt hat. Fachbegriff: Clustering.</p>
+  </div>
+  <div class="meta">
+    <div><span class="k">Aufwand</span><span class="dots"><i class="on"></i><i class="on"></i><i class=""></i></span><span class="v">Anpassung nötig</span></div>
+    <div><span class="k">Daten</span><span class="dots"><i class="on"></i><i class="on"></i><i class="on"></i></span><span class="v">Große Bestände</span></div>
+    <div><span class="k">KI-Typ</span><span class="typ analytisch">Analytisch</span></div>
+  </div>
+  <div class="foot"><span>AI finds and organizes information</span><span>36/93</span></div>
+</div></section>
+<section class="sheet backs">
+<div class="card back" style="--c:#5a6b7d">
+  <div class="band"><span>Anwendungsfälle</span><span class="code">DOK-04</span></div>
+  <div class="body">
+    <h3>Daten bereinigen und vereinheitlichen</h3>
+    <ol><li><b>Kundenstammdaten</b><span>„Müller GmbH“ und „Mueller G.m.b.H.“ werden als dieselbe Firma erkannt.</span></li><li><b>Artikeldaten zusammenführen</b><span>Nach einer Firmenübernahme werden zwei Produktkataloge vereinheitlicht.</span></li><li><b>Adressen korrigieren</b><span>Fehlerhafte Lieferadressen werden vor dem Versand verbessert.</span></li></ol>
+    
+  </div>
+  <div class="foot"><span>Dokumente und Daten erfassen</span><span>KI-Fähigkeitskarten</span></div>
+</div>
+<div class="card back" style="--c:#5a6b7d">
+  <div class="band"><span>Anwendungsfälle</span><span class="code">DOK-03</span></div>
+  <div class="body">
+    <h3>Dokumente auf Vollständigkeit prüfen</h3>
+    <ol><li><b>Kreditunterlagen</b><span>Fehlende Gehaltsnachweise werden sofort beim Kunden nachgefordert.</span></li><li><b>Bauanträge</b><span>Das Amt sieht vorab, ob alle Pläne und Nachweise vorliegen.</span></li><li><b>Onboarding neuer Mitarbeitender</b><span>Die Personalabteilung erkennt, welche Unterlagen noch fehlen.</span></li></ol>
+    <div class="refs"><div class="lbl">Ethik-Check</div><div><b>KON-1</b> Blindes Vertrauen in die KI</div></div>
+  </div>
+  <div class="foot"><span>Dokumente und Daten erfassen</span><span>KI-Fähigkeitskarten</span></div>
+</div>
+<div class="card back" style="--c:#5a6b7d">
+  <div class="band"><span>Anwendungsfälle</span><span class="code">DOK-02</span></div>
+  <div class="body">
+    <h3>Tabellen aus Dokumenten holen</h3>
+    <ol><li><b>Geschäftsberichte analysieren</b><span>Kennzahlen vieler Unternehmen werden vergleichbar gemacht.</span></li><li><b>Preislisten von Lieferanten</b><span>PDF-Preislisten fließen direkt in den Einkaufsvergleich.</span></li><li><b>Laborberichte</b><span>Messwerte aus Prüfberichten werden automatisch ausgewertet.</span></li></ol>
+    
+  </div>
+  <div class="foot"><span>Dokumente und Daten erfassen</span><span>KI-Fähigkeitskarten</span></div>
+</div>
+<div class="card back" style="--c:#2da44e">
+  <div class="band"><span>Anwendungsfälle</span><span class="code">INF-01</span></div>
+  <div class="body">
+    <h3>Nach Bedeutung suchen</h3>
+    <ol><li><b>Wissensdatenbank im Service</b><span>„Kunde kommt nicht ins Konto“ findet auch Artikel zu „Passwort zurücksetzen“.</span></li><li><b>Interne Dokumentensuche</b><span>Mitarbeitende finden Präsentationen, ohne den Dateinamen zu kennen.</span></li><li><b>Patentrecherche</b><span>Ähnliche Erfindungen werden gefunden, obwohl sie anders beschrieben sind.</span></li></ol>
+    
+  </div>
+  <div class="foot"><span>Informationen finden und ordnen</span><span>KI-Fähigkeitskarten</span></div>
+</div>
+<div class="card back" style="--c:#5a6b7d">
+  <div class="band"><span>Anwendungsfälle</span><span class="code">DOK-06</span></div>
+  <div class="body">
+    <h3>Diagramme und Pläne verstehen</h3>
+    <ol><li><b>Kalkulation im Bau</b><span>Aus dem Grundriss werden Wandflächen und Materialmengen abgeschätzt.</span></li><li><b>Ersatzteile finden</b><span>Aus einer Explosionszeichnung wird das passende Teil im Katalog gefunden.</span></li><li><b>Altpläne digitalisieren</b><span>Papierpläne von Anlagen werden in digitale Modelle überführt.</span></li></ol>
+    
+  </div>
+  <div class="foot"><span>Dokumente und Daten erfassen</span><span>KI-Fähigkeitskarten</span></div>
+</div>
+<div class="card back" style="--c:#5a6b7d">
+  <div class="band"><span>Anwendungsfälle</span><span class="code">DOK-05</span></div>
+  <div class="body">
+    <h3>Handschrift und alte Dokumente digitalisieren</h3>
+    <ol><li><b>Archive erschließen</b><span>Jahrzehntealte Akten werden digital durchsuchbar.</span></li><li><b>Notizen von Außendienst und Technik</b><span>Handschriftliche Prüfprotokolle werden ins System übertragen.</span></li><li><b>Grundbuch und Verwaltung</b><span>Historische Einträge werden für heutige Verfahren nutzbar.</span></li></ol>
+    
+  </div>
+  <div class="foot"><span>Dokumente und Daten erfassen</span><span>KI-Fähigkeitskarten</span></div>
+</div>
+<div class="card back" style="--c:#2da44e">
+  <div class="band"><span>Anwendungsfälle</span><span class="code">INF-04</span></div>
+  <div class="body">
+    <h3>Ähnliches gruppieren</h3>
+    <ol><li><b>Kundensegmente finden</b><span>Das Marketing entdeckt Kundengruppen mit ähnlichem Kaufverhalten.</span></li><li><b>Feedback bündeln</b><span>Tausende Kommentare werden zu wenigen Kernthemen zusammengefasst.</span></li><li><b>Sortiment bereinigen</b><span>Sehr ähnliche Artikel werden sichtbar und können reduziert werden.</span></li></ol>
+    
+  </div>
+  <div class="foot"><span>Informationen finden und ordnen</span><span>KI-Fähigkeitskarten</span></div>
+</div>
+<div class="card back" style="--c:#2da44e">
+  <div class="band"><span>Anwendungsfälle</span><span class="code">INF-03</span></div>
+  <div class="body">
+    <h3>Inhalte automatisch verschlagworten</h3>
+    <ol><li><b>Digitales Archiv</b><span>Eingescannte Dokumente erhalten Kunde, Thema und Jahr als Merkmale.</span></li><li><b>Mediathek</b><span>Fotos und Videos im Marketing werden nach Motiv und Stimmung sortiert.</span></li><li><b>Produktdaten anreichern</b><span>Shopartikel bekommen Filtermerkmale wie Material und Stil.</span></li></ol>
+    
+  </div>
+  <div class="foot"><span>Informationen finden und ordnen</span><span>KI-Fähigkeitskarten</span></div>
+</div>
+<div class="card back" style="--c:#2da44e">
+  <div class="band"><span>Anwendungsfälle</span><span class="code">INF-02</span></div>
+  <div class="body">
+    <h3>Antworten aus eigenem Wissen geben</h3>
+    <ol><li><b>HR-Assistent</b><span>Fragen zu Reisekosten oder Elternzeit werden auf Basis der echten Richtlinien beantwortet.</span></li><li><b>Vertriebsunterstützung</b><span>Der Außendienst erhält technische Details zu Produkten in Sekunden.</span></li><li><b>Einarbeitung</b><span>Neue Mitarbeitende fragen den Assistenten statt die Kollegen.</span></li></ol>
+    <div class="refs"><div class="lbl">Ethik-Check</div><div><b>ZUV-1</b> Erfundene Inhalte</div><div><b>DAT-2</b> Daten verlassen das Unternehmen</div><div><b>TRA-1</b> Unerkannte KI</div></div>
+  </div>
+  <div class="foot"><span>Informationen finden und ordnen</span><span>KI-Fähigkeitskarten</span></div>
+</div></section>
+<section class="sheet">
+<div class="card front" style="--c:#2da44e">
+  <div class="band"><span>KI analysiert und entscheidet</span><span class="code">INF-05</span></div>
+  <div class="body">
+    <div class="cat">Informationen finden und ordnen</div>
+    <h2>Wissen vernetzen</h2>
+    <p>Die KI erkennt, wie Personen, Firmen, Produkte und Themen zusammenhängen, und stellt diese Verbindungen als Netz dar. Fachbegriff: Knowledge Graph.</p>
+  </div>
+  <div class="meta">
+    <div><span class="k">Aufwand</span><span class="dots"><i class="on"></i><i class="on"></i><i class="on"></i></span><span class="v">KI-Projekt</span></div>
+    <div><span class="k">Daten</span><span class="dots"><i class="on"></i><i class="on"></i><i class="on"></i></span><span class="v">Große Bestände</span></div>
+    <div><span class="k">KI-Typ</span><span class="typ analytisch">Analytisch</span></div>
+  </div>
+  <div class="foot"><span>AI finds and organizes information</span><span>37/93</span></div>
+</div>
+<div class="card front" style="--c:#2da44e">
+  <div class="band"><span>KI analysiert und entscheidet</span><span class="code">INF-06</span></div>
+  <div class="body">
+    <div class="cat">Informationen finden und ordnen</div>
+    <h2>Informationsquellen beobachten</h2>
+    <p>Die KI liest laufend Nachrichten, Websites oder Datenbanken mit und meldet sich, wenn etwas Relevantes auftaucht.</p>
+  </div>
+  <div class="meta">
+    <div><span class="k">Aufwand</span><span class="dots"><i class="on"></i><i class=""></i><i class=""></i></span><span class="v">Sofort nutzbar</span></div>
+    <div><span class="k">Daten</span><span class="dots"><i class="on"></i><i class=""></i><i class=""></i></span><span class="v">Keine eigenen</span></div>
+    <div><span class="k">KI-Typ</span><span class="typ analytisch">Analytisch</span></div>
+  </div>
+  <div class="foot"><span>AI finds and organizes information</span><span>38/93</span></div>
+</div>
+<div class="card front" style="--c:#2da44e">
+  <div class="band"><span>KI analysiert und entscheidet</span><span class="code">INF-07</span></div>
+  <div class="body">
+    <div class="cat">Informationen finden und ordnen</div>
+    <h2>Daten in normaler Sprache abfragen</h2>
+    <p>Man stellt der KI eine Frage in Alltagssprache, und sie holt die passenden Zahlen aus Datenbanken und Tabellen, ohne dass man Formeln oder Abfragesprachen kennen muss.</p>
+  </div>
+  <div class="meta">
+    <div><span class="k">Aufwand</span><span class="dots"><i class="on"></i><i class="on"></i><i class=""></i></span><span class="v">Anpassung nötig</span></div>
+    <div><span class="k">Daten</span><span class="dots"><i class="on"></i><i class="on"></i><i class="on"></i></span><span class="v">Große Bestände</span></div>
+    <div><span class="k">KI-Typ</span><span class="typ generativ">Generativ</span></div>
+  </div>
+  <div class="foot"><span>AI finds and organizes information</span><span>39/93</span></div>
+</div>
+<div class="card front" style="--c:#2da44e">
+  <div class="band"><span>KI analysiert und entscheidet</span><span class="code">INF-08</span></div>
+  <div class="body">
+    <div class="cat">Informationen finden und ordnen</div>
+    <h2>Erkenntnisse aus Daten formulieren</h2>
+    <p>Die KI untersucht Zahlen und Diagramme und beschreibt in Worten, was auffällt, etwa Trends, Ausreißer oder mögliche Gründe.</p>
+  </div>
+  <div class="meta">
+    <div><span class="k">Aufwand</span><span class="dots"><i class="on"></i><i class=""></i><i class=""></i></span><span class="v">Sofort nutzbar</span></div>
+    <div><span class="k">Daten</span><span class="dots"><i class="on"></i><i class="on"></i><i class=""></i></span><span class="v">Eigene Dokumente</span></div>
+    <div><span class="k">KI-Typ</span><span class="typ generativ">Generativ</span></div>
+  </div>
+  <div class="foot"><span>AI finds and organizes information</span><span>40/93</span></div>
+</div>
+<div class="card front" style="--c:#bf8700">
+  <div class="band"><span>KI analysiert und entscheidet</span><span class="code">VOR-01</span></div>
+  <div class="body">
+    <div class="cat">Vorhersagen treffen</div>
+    <h2>Nachfrage vorhersagen</h2>
+    <p>Die KI schätzt aus Vergangenheitsdaten und Einflüssen wie Wetter, Feiertagen oder Aktionen, wie viel von einem Produkt oder einer Leistung künftig gebraucht wird.</p>
+  </div>
+  <div class="meta">
+    <div><span class="k">Aufwand</span><span class="dots"><i class="on"></i><i class="on"></i><i class="on"></i></span><span class="v">KI-Projekt</span></div>
+    <div><span class="k">Daten</span><span class="dots"><i class="on"></i><i class="on"></i><i class="on"></i></span><span class="v">Große Bestände</span></div>
+    <div><span class="k">KI-Typ</span><span class="typ analytisch">Analytisch</span></div>
+  </div>
+  <div class="foot"><span>Prediction</span><span>41/93</span></div>
+</div>
+<div class="card front" style="--c:#bf8700">
+  <div class="band"><span>KI analysiert und entscheidet</span><span class="code">VOR-02</span></div>
+  <div class="body">
+    <div class="cat">Vorhersagen treffen</div>
+    <h2>Kündigungen vorhersagen</h2>
+    <p>Die KI erkennt an Verhaltensmustern, welche Kundinnen und Kunden wahrscheinlich bald abspringen, damit man rechtzeitig handeln kann. Fachbegriff: Churn Prediction.</p>
+  </div>
+  <div class="meta">
+    <div><span class="k">Aufwand</span><span class="dots"><i class="on"></i><i class="on"></i><i class="on"></i></span><span class="v">KI-Projekt</span></div>
+    <div><span class="k">Daten</span><span class="dots"><i class="on"></i><i class="on"></i><i class="on"></i></span><span class="v">Große Bestände</span></div>
+    <div><span class="k">KI-Typ</span><span class="typ analytisch">Analytisch</span></div>
+  </div>
+  <div class="foot"><span>Prediction</span><span>42/93</span></div>
+</div>
+<div class="card front" style="--c:#bf8700">
+  <div class="band"><span>KI analysiert und entscheidet</span><span class="code">VOR-03</span></div>
+  <div class="body">
+    <div class="cat">Vorhersagen treffen</div>
+    <h2>Ausfälle vorhersagen</h2>
+    <p>Die KI wertet Sensordaten von Maschinen aus und schätzt ab, wann ein Teil voraussichtlich kaputtgeht. So kann man warten, bevor etwas ausfällt. Fachbegriff: Predictive Maintenance.</p>
+  </div>
+  <div class="meta">
+    <div><span class="k">Aufwand</span><span class="dots"><i class="on"></i><i class="on"></i><i class="on"></i></span><span class="v">KI-Projekt</span></div>
+    <div><span class="k">Daten</span><span class="dots"><i class="on"></i><i class="on"></i><i class="on"></i></span><span class="v">Große Bestände</span></div>
+    <div><span class="k">KI-Typ</span><span class="typ analytisch">Analytisch</span></div>
+  </div>
+  <div class="foot"><span>Prediction</span><span>43/93</span></div>
+</div>
+<div class="card front" style="--c:#bf8700">
+  <div class="band"><span>KI analysiert und entscheidet</span><span class="code">VOR-04</span></div>
+  <div class="body">
+    <div class="cat">Vorhersagen treffen</div>
+    <h2>Wahrscheinlichkeit eines Abschlusses schätzen</h2>
+    <p>Die KI schätzt ein, wie wahrscheinlich es ist, dass ein Interessent kauft oder ein Angebot angenommen wird, und hilft so, Zeit richtig zu verteilen. Fachbegriff: Lead Scoring.</p>
+  </div>
+  <div class="meta">
+    <div><span class="k">Aufwand</span><span class="dots"><i class="on"></i><i class="on"></i><i class=""></i></span><span class="v">Anpassung nötig</span></div>
+    <div><span class="k">Daten</span><span class="dots"><i class="on"></i><i class="on"></i><i class="on"></i></span><span class="v">Große Bestände</span></div>
+    <div><span class="k">KI-Typ</span><span class="typ analytisch">Analytisch</span></div>
+  </div>
+  <div class="foot"><span>Prediction</span><span>44/93</span></div>
+</div>
+<div class="card front" style="--c:#bf8700">
+  <div class="band"><span>KI analysiert und entscheidet</span><span class="code">VOR-05</span></div>
+  <div class="body">
+    <div class="cat">Vorhersagen treffen</div>
+    <h2>Risiken bewerten</h2>
+    <p>Die KI schätzt ab, wie hoch ein Risiko ist, etwa dass ein Kredit nicht zurückgezahlt wird oder ein Schaden eintritt. Sie gibt eine Einschätzung, die Entscheidung trifft der Mensch.</p>
+  </div>
+  <div class="meta">
+    <div><span class="k">Aufwand</span><span class="dots"><i class="on"></i><i class="on"></i><i class="on"></i></span><span class="v">KI-Projekt</span></div>
+    <div><span class="k">Daten</span><span class="dots"><i class="on"></i><i class="on"></i><i class="on"></i></span><span class="v">Große Bestände</span></div>
+    <div><span class="k">KI-Typ</span><span class="typ analytisch">Analytisch</span></div>
+  </div>
+  <div class="foot"><span>Prediction</span><span>45/93</span></div>
+</div></section>
+<section class="sheet backs">
+<div class="card back" style="--c:#2da44e">
+  <div class="band"><span>Anwendungsfälle</span><span class="code">INF-07</span></div>
+  <div class="body">
+    <h3>Daten in normaler Sprache abfragen</h3>
+    <ol><li><b>Vertriebszahlen</b><span>„Welche Region ist im letzten Quartal am stärksten gewachsen?“ wird sofort beantwortet.</span></li><li><b>Controlling</b><span>Führungskräfte prüfen Budgets selbst, ohne auf einen Bericht zu warten.</span></li><li><b>Lagerbestände</b><span>Das Team fragt nach Artikeln, die bald ausgehen.</span></li></ol>
+    <div class="refs"><div class="lbl">Ethik-Check</div><div><b>ZUV-1</b> Erfundene Inhalte</div><div><b>KON-1</b> Blindes Vertrauen in die KI</div></div>
+  </div>
+  <div class="foot"><span>Informationen finden und ordnen</span><span>KI-Fähigkeitskarten</span></div>
+</div>
+<div class="card back" style="--c:#2da44e">
+  <div class="band"><span>Anwendungsfälle</span><span class="code">INF-06</span></div>
+  <div class="body">
+    <h3>Informationsquellen beobachten</h3>
+    <ol><li><b>Wettbewerb beobachten</b><span>Neue Produkte und Preisänderungen der Konkurrenz werden wöchentlich zusammengefasst.</span></li><li><b>Gesetzesänderungen</b><span>Die Rechtsabteilung wird informiert, wenn sich eine relevante Vorschrift ändert.</span></li><li><b>Risiken bei Lieferanten</b><span>Meldungen über Streiks oder Insolvenzen lösen einen Hinweis aus.</span></li></ol>
+    <div class="refs"><div class="lbl">Ethik-Check</div><div><b>ZUV-1</b> Erfundene Inhalte</div></div>
+  </div>
+  <div class="foot"><span>Informationen finden und ordnen</span><span>KI-Fähigkeitskarten</span></div>
+</div>
+<div class="card back" style="--c:#2da44e">
+  <div class="band"><span>Anwendungsfälle</span><span class="code">INF-05</span></div>
+  <div class="body">
+    <h3>Wissen vernetzen</h3>
+    <ol><li><b>Lieferketten durchschauen</b><span>Der Einkauf sieht, welche Lieferanten indirekt von derselben Fabrik abhängen.</span></li><li><b>Experten im Haus finden</b><span>Man erfährt, wer bereits an einem ähnlichen Thema gearbeitet hat.</span></li><li><b>Compliance-Prüfung</b><span>Verflechtungen zwischen Geschäftspartnern werden sichtbar.</span></li></ol>
+    <div class="refs"><div class="lbl">Ethik-Check</div><div><b>DAT-1</b> Zu viele personenbezogene Daten</div></div>
+  </div>
+  <div class="foot"><span>Informationen finden und ordnen</span><span>KI-Fähigkeitskarten</span></div>
+</div>
+<div class="card back" style="--c:#bf8700">
+  <div class="band"><span>Anwendungsfälle</span><span class="code">VOR-02</span></div>
+  <div class="body">
+    <h3>Kündigungen vorhersagen</h3>
+    <ol><li><b>Abo-Dienste</b><span>Gefährdete Abonnenten erhalten ein passendes Angebot, bevor sie kündigen.</span></li><li><b>Banken</b><span>Kundenbetreuer melden sich, wenn ein Kunde Geld zu einem anderen Institut verschiebt.</span></li><li><b>Software als Dienst</b><span>Kunden mit sinkender Nutzung bekommen gezielte Unterstützung.</span></li></ol>
+    <div class="refs"><div class="lbl">Ethik-Check</div><div><b>DAT-1</b> Zu viele personenbezogene Daten</div></div>
+  </div>
+  <div class="foot"><span>Vorhersagen treffen</span><span>KI-Fähigkeitskarten</span></div>
+</div>
+<div class="card back" style="--c:#bf8700">
+  <div class="band"><span>Anwendungsfälle</span><span class="code">VOR-01</span></div>
+  <div class="body">
+    <h3>Nachfrage vorhersagen</h3>
+    <ol><li><b>Bäckerei-Filialen</b><span>Jede Filiale backt so viel, wie voraussichtlich verkauft wird, und wirft weniger weg.</span></li><li><b>Personalplanung</b><span>Callcenter planen Schichten passend zum erwarteten Anrufaufkommen.</span></li><li><b>Energieversorgung</b><span>Stadtwerke schätzen den Strombedarf für den nächsten Tag.</span></li></ol>
+    <div class="refs"><div class="lbl">Ethik-Check</div><div><b>ZUV-2</b> Nachlassende Qualität</div></div>
+  </div>
+  <div class="foot"><span>Vorhersagen treffen</span><span>KI-Fähigkeitskarten</span></div>
+</div>
+<div class="card back" style="--c:#2da44e">
+  <div class="band"><span>Anwendungsfälle</span><span class="code">INF-08</span></div>
+  <div class="body">
+    <h3>Erkenntnisse aus Daten formulieren</h3>
+    <ol><li><b>Monatsbericht</b><span>Zu jedem Diagramm gibt es eine kurze Erklärung, was sich verändert hat.</span></li><li><b>Kampagnenauswertung</b><span>Das Marketing erfährt, welche Zielgruppen überdurchschnittlich reagiert haben.</span></li><li><b>Betriebsdaten</b><span>Die Produktionsleitung erhält Hinweise auf Ursachen für Ausschussspitzen.</span></li></ol>
+    <div class="refs"><div class="lbl">Ethik-Check</div><div><b>ZUV-1</b> Erfundene Inhalte</div><div><b>KON-1</b> Blindes Vertrauen in die KI</div></div>
+  </div>
+  <div class="foot"><span>Informationen finden und ordnen</span><span>KI-Fähigkeitskarten</span></div>
+</div>
+<div class="card back" style="--c:#bf8700">
+  <div class="band"><span>Anwendungsfälle</span><span class="code">VOR-05</span></div>
+  <div class="body">
+    <h3>Risiken bewerten</h3>
+    <ol><li><b>Kreditprüfung</b><span>Anträge mit geringem Risiko werden schneller bearbeitet, unklare Fälle gehen an Fachleute.</span></li><li><b>Versicherungstarife</b><span>Prämien werden passender zum tatsächlichen Risiko kalkuliert.</span></li><li><b>Lieferantenbewertung</b><span>Der Einkauf sieht, bei welchen Partnern Lieferprobleme drohen.</span></li></ol>
+    <div class="refs"><div class="lbl">Ethik-Check</div><div><b>FAI-2</b> Ungleiche Fehlerquoten</div><div><b>TRA-2</b> Nicht nachvollziehbare Entscheidungen</div><div><b>KON-4</b> Hochrisiko-Einsatz</div></div>
+  </div>
+  <div class="foot"><span>Vorhersagen treffen</span><span>KI-Fähigkeitskarten</span></div>
+</div>
+<div class="card back" style="--c:#bf8700">
+  <div class="band"><span>Anwendungsfälle</span><span class="code">VOR-04</span></div>
+  <div class="body">
+    <h3>Wahrscheinlichkeit eines Abschlusses schätzen</h3>
+    <ol><li><b>Vertriebs-Pipeline</b><span>Das Team konzentriert sich auf die Anfragen mit den besten Chancen.</span></li><li><b>Umsatzprognose</b><span>Die Geschäftsleitung erhält eine realistischere Quartalsvorschau.</span></li><li><b>Angebotskalkulation</b><span>Man sieht, ab welchem Preis die Annahmechance deutlich sinkt.</span></li></ol>
+    <div class="refs"><div class="lbl">Ethik-Check</div><div><b>FAI-3</b> Versteckte Stellvertreter-Merkmale</div></div>
+  </div>
+  <div class="foot"><span>Vorhersagen treffen</span><span>KI-Fähigkeitskarten</span></div>
+</div>
+<div class="card back" style="--c:#bf8700">
+  <div class="band"><span>Anwendungsfälle</span><span class="code">VOR-03</span></div>
+  <div class="body">
+    <h3>Ausfälle vorhersagen</h3>
+    <ol><li><b>Produktionsanlagen</b><span>Lager und Motoren werden getauscht, bevor die Linie stillsteht.</span></li><li><b>Fahrzeugflotten</b><span>Lkw kommen zur Wartung, bevor sie auf der Strecke liegen bleiben.</span></li><li><b>Aufzüge und Gebäudetechnik</b><span>Der Service fährt los, bevor Bewohner eine Störung melden.</span></li></ol>
+    <div class="refs"><div class="lbl">Ethik-Check</div><div><b>ZUV-2</b> Nachlassende Qualität</div></div>
+  </div>
+  <div class="foot"><span>Vorhersagen treffen</span><span>KI-Fähigkeitskarten</span></div>
+</div></section>
+<section class="sheet">
+<div class="card front" style="--c:#bf8700">
+  <div class="band"><span>KI analysiert und entscheidet</span><span class="code">VOR-06</span></div>
+  <div class="body">
+    <div class="cat">Vorhersagen treffen</div>
+    <h2>Preise und Werte schätzen</h2>
+    <p>Die KI schätzt, was etwas wert ist oder kosten sollte, anhand vieler Merkmale und vergleichbarer Fälle.</p>
+  </div>
+  <div class="meta">
+    <div><span class="k">Aufwand</span><span class="dots"><i class="on"></i><i class="on"></i><i class="on"></i></span><span class="v">KI-Projekt</span></div>
+    <div><span class="k">Daten</span><span class="dots"><i class="on"></i><i class="on"></i><i class="on"></i></span><span class="v">Große Bestände</span></div>
+    <div><span class="k">KI-Typ</span><span class="typ analytisch">Analytisch</span></div>
+  </div>
+  <div class="foot"><span>Prediction</span><span>46/93</span></div>
+</div>
+<div class="card front" style="--c:#bf8700">
+  <div class="band"><span>KI analysiert und entscheidet</span><span class="code">VOR-07</span></div>
+  <div class="body">
+    <div class="cat">Vorhersagen treffen</div>
+    <h2>Zeiten und Dauern vorhersagen</h2>
+    <p>Die KI schätzt, wie lange etwas dauern wird, etwa eine Lieferung, eine Reparatur oder die Bearbeitung eines Antrags.</p>
+  </div>
+  <div class="meta">
+    <div><span class="k">Aufwand</span><span class="dots"><i class="on"></i><i class="on"></i><i class="on"></i></span><span class="v">KI-Projekt</span></div>
+    <div><span class="k">Daten</span><span class="dots"><i class="on"></i><i class="on"></i><i class="on"></i></span><span class="v">Große Bestände</span></div>
+    <div><span class="k">KI-Typ</span><span class="typ analytisch">Analytisch</span></div>
+  </div>
+  <div class="foot"><span>Prediction</span><span>47/93</span></div>
+</div>
+<div class="card front" style="--c:#bf8700">
+  <div class="band"><span>KI analysiert und entscheidet</span><span class="code">VOR-08</span></div>
+  <div class="body">
+    <div class="cat">Vorhersagen treffen</div>
+    <h2>Trends früh erkennen</h2>
+    <p>Die KI entdeckt in Suchanfragen, sozialen Medien oder Verkaufsdaten erste Anzeichen dafür, dass ein Thema oder Produkt bald stark gefragt sein wird.</p>
+  </div>
+  <div class="meta">
+    <div><span class="k">Aufwand</span><span class="dots"><i class="on"></i><i class="on"></i><i class=""></i></span><span class="v">Anpassung nötig</span></div>
+    <div><span class="k">Daten</span><span class="dots"><i class="on"></i><i class=""></i><i class=""></i></span><span class="v">Keine eigenen</span></div>
+    <div><span class="k">KI-Typ</span><span class="typ analytisch">Analytisch</span></div>
+  </div>
+  <div class="foot"><span>Prediction</span><span>48/93</span></div>
+</div>
+<div class="card front" style="--c:#bf8700">
+  <div class="band"><span>KI analysiert und entscheidet</span><span class="code">VOR-09</span></div>
+  <div class="body">
+    <div class="cat">Vorhersagen treffen</div>
+    <h2>Szenarien durchspielen</h2>
+    <p>Die KI berechnet, was passieren würde, wenn sich etwas ändert, etwa ein Preis, eine Werbeausgabe oder eine Lieferzeit. So lassen sich Entscheidungen vorher testen. Fachbegriff: What-if-Simulation.</p>
+  </div>
+  <div class="meta">
+    <div><span class="k">Aufwand</span><span class="dots"><i class="on"></i><i class="on"></i><i class="on"></i></span><span class="v">KI-Projekt</span></div>
+    <div><span class="k">Daten</span><span class="dots"><i class="on"></i><i class="on"></i><i class="on"></i></span><span class="v">Große Bestände</span></div>
+    <div><span class="k">KI-Typ</span><span class="typ analytisch">Analytisch</span></div>
+  </div>
+  <div class="foot"><span>Prediction</span><span>49/93</span></div>
+</div>
+<div class="card front" style="--c:#cf222e">
+  <div class="band"><span>KI analysiert und entscheidet</span><span class="code">MUS-01</span></div>
+  <div class="body">
+    <div class="cat">Muster und Auffälligkeiten erkennen</div>
+    <h2>Betrug erkennen</h2>
+    <p>Die KI erkennt Vorgänge, die typischen Betrugsmustern ähneln, zum Beispiel ungewöhnliche Zahlungen oder auffällige Schadenmeldungen, und meldet sie zur Prüfung.</p>
+  </div>
+  <div class="meta">
+    <div><span class="k">Aufwand</span><span class="dots"><i class="on"></i><i class="on"></i><i class="on"></i></span><span class="v">KI-Projekt</span></div>
+    <div><span class="k">Daten</span><span class="dots"><i class="on"></i><i class="on"></i><i class="on"></i></span><span class="v">Große Bestände</span></div>
+    <div><span class="k">KI-Typ</span><span class="typ analytisch">Analytisch</span></div>
+  </div>
+  <div class="foot"><span>Pattern &amp; Anomaly Detection</span><span>50/93</span></div>
+</div>
+<div class="card front" style="--c:#cf222e">
+  <div class="band"><span>KI analysiert und entscheidet</span><span class="code">MUS-02</span></div>
+  <div class="body">
+    <div class="cat">Muster und Auffälligkeiten erkennen</div>
+    <h2>Ungewöhnliches in Datenströmen finden</h2>
+    <p>Die KI lernt, wie „normal“ aussieht, und schlägt Alarm, wenn Messwerte, Zahlen oder Abläufe davon abweichen. Fachbegriff: Anomalieerkennung.</p>
+  </div>
+  <div class="meta">
+    <div><span class="k">Aufwand</span><span class="dots"><i class="on"></i><i class="on"></i><i class=""></i></span><span class="v">Anpassung nötig</span></div>
+    <div><span class="k">Daten</span><span class="dots"><i class="on"></i><i class="on"></i><i class="on"></i></span><span class="v">Große Bestände</span></div>
+    <div><span class="k">KI-Typ</span><span class="typ analytisch">Analytisch</span></div>
+  </div>
+  <div class="foot"><span>Pattern &amp; Anomaly Detection</span><span>51/93</span></div>
+</div>
+<div class="card front" style="--c:#cf222e">
+  <div class="band"><span>KI analysiert und entscheidet</span><span class="code">MUS-03</span></div>
+  <div class="body">
+    <div class="cat">Muster und Auffälligkeiten erkennen</div>
+    <h2>Cyberangriffe erkennen</h2>
+    <p>Die KI beobachtet Aktivitäten in Netzwerken und Systemen und erkennt Muster, die auf einen Angriff oder einen Einbruch hindeuten.</p>
+  </div>
+  <div class="meta">
+    <div><span class="k">Aufwand</span><span class="dots"><i class="on"></i><i class="on"></i><i class=""></i></span><span class="v">Anpassung nötig</span></div>
+    <div><span class="k">Daten</span><span class="dots"><i class="on"></i><i class="on"></i><i class="on"></i></span><span class="v">Große Bestände</span></div>
+    <div><span class="k">KI-Typ</span><span class="typ analytisch">Analytisch</span></div>
+  </div>
+  <div class="foot"><span>Pattern &amp; Anomaly Detection</span><span>52/93</span></div>
+</div>
+<div class="card front" style="--c:#cf222e">
+  <div class="band"><span>KI analysiert und entscheidet</span><span class="code">MUS-04</span></div>
+  <div class="body">
+    <div class="cat">Muster und Auffälligkeiten erkennen</div>
+    <h2>Ursachen finden</h2>
+    <p>Die KI untersucht viele Einflussgrößen gleichzeitig und zeigt, welche am stärksten mit einem Problem zusammenhängen. So findet man Ursachen schneller.</p>
+  </div>
+  <div class="meta">
+    <div><span class="k">Aufwand</span><span class="dots"><i class="on"></i><i class="on"></i><i class=""></i></span><span class="v">Anpassung nötig</span></div>
+    <div><span class="k">Daten</span><span class="dots"><i class="on"></i><i class="on"></i><i class="on"></i></span><span class="v">Große Bestände</span></div>
+    <div><span class="k">KI-Typ</span><span class="typ analytisch">Analytisch</span></div>
+  </div>
+  <div class="foot"><span>Pattern &amp; Anomaly Detection</span><span>53/93</span></div>
+</div>
+<div class="card front" style="--c:#cf222e">
+  <div class="band"><span>KI analysiert und entscheidet</span><span class="code">MUS-05</span></div>
+  <div class="body">
+    <div class="cat">Muster und Auffälligkeiten erkennen</div>
+    <h2>Verhalten und Abläufe verstehen</h2>
+    <p>Die KI liest aus Systemdaten ab, wie Prozesse tatsächlich ablaufen, wo Umwege entstehen und wo es hakt. Fachbegriff: Process Mining.</p>
+  </div>
+  <div class="meta">
+    <div><span class="k">Aufwand</span><span class="dots"><i class="on"></i><i class="on"></i><i class=""></i></span><span class="v">Anpassung nötig</span></div>
+    <div><span class="k">Daten</span><span class="dots"><i class="on"></i><i class="on"></i><i class="on"></i></span><span class="v">Große Bestände</span></div>
+    <div><span class="k">KI-Typ</span><span class="typ analytisch">Analytisch</span></div>
+  </div>
+  <div class="foot"><span>Pattern &amp; Anomaly Detection</span><span>54/93</span></div>
+</div></section>
+<section class="sheet backs">
+<div class="card back" style="--c:#bf8700">
+  <div class="band"><span>Anwendungsfälle</span><span class="code">VOR-08</span></div>
+  <div class="body">
+    <h3>Trends früh erkennen</h3>
+    <ol><li><b>Modehandel</b><span>Einkäufer bestellen Trendartikel, bevor die Nachfrage ihren Höhepunkt erreicht.</span></li><li><b>Produktentwicklung</b><span>Neue Kundenbedürfnisse fließen früh in die Planung ein.</span></li><li><b>Content-Planung</b><span>Die Redaktion greift Themen auf, die gerade an Fahrt gewinnen.</span></li></ol>
+    
+  </div>
+  <div class="foot"><span>Vorhersagen treffen</span><span>KI-Fähigkeitskarten</span></div>
+</div>
+<div class="card back" style="--c:#bf8700">
+  <div class="band"><span>Anwendungsfälle</span><span class="code">VOR-07</span></div>
+  <div class="body">
+    <h3>Zeiten und Dauern vorhersagen</h3>
+    <ol><li><b>Liefertermine</b><span>Kunden erhalten ein verlässliches Zeitfenster für ihre Zustellung.</span></li><li><b>Notaufnahme</b><span>Patienten sehen eine realistische Wartezeit.</span></li><li><b>Projektsteuerung</b><span>Verzögerungen werden erkannt, bevor ein Meilenstein platzt.</span></li></ol>
+    <div class="refs"><div class="lbl">Ethik-Check</div><div><b>ZUV-2</b> Nachlassende Qualität</div></div>
+  </div>
+  <div class="foot"><span>Vorhersagen treffen</span><span>KI-Fähigkeitskarten</span></div>
+</div>
+<div class="card back" style="--c:#bf8700">
+  <div class="band"><span>Anwendungsfälle</span><span class="code">VOR-06</span></div>
+  <div class="body">
+    <h3>Preise und Werte schätzen</h3>
+    <ol><li><b>Immobilienbewertung</b><span>Makler erhalten eine erste Werteinschätzung für ein Objekt.</span></li><li><b>Gebrauchtwagenankauf</b><span>Händler machen in Minuten ein fundiertes Ankaufsangebot.</span></li><li><b>Projektkalkulation</b><span>Der Aufwand neuer Projekte wird anhand früherer Projekte geschätzt.</span></li></ol>
+    <div class="refs"><div class="lbl">Ethik-Check</div><div><b>FAI-3</b> Versteckte Stellvertreter-Merkmale</div><div><b>TRA-2</b> Nicht nachvollziehbare Entscheidungen</div></div>
+  </div>
+  <div class="foot"><span>Vorhersagen treffen</span><span>KI-Fähigkeitskarten</span></div>
+</div>
+<div class="card back" style="--c:#cf222e">
+  <div class="band"><span>Anwendungsfälle</span><span class="code">MUS-02</span></div>
+  <div class="body">
+    <h3>Ungewöhnliches in Datenströmen finden</h3>
+    <ol><li><b>IT-Betrieb</b><span>Ungewöhnliche Serverlast wird gemeldet, bevor die Website ausfällt.</span></li><li><b>Energieverbrauch</b><span>Ein Gebäude mit plötzlich hohem Verbrauch deutet auf einen Defekt hin.</span></li><li><b>Buchhaltung</b><span>Ungewöhnliche Buchungen werden vor dem Monatsabschluss geprüft.</span></li></ol>
+    <div class="refs"><div class="lbl">Ethik-Check</div><div><b>ZUV-2</b> Nachlassende Qualität</div></div>
+  </div>
+  <div class="foot"><span>Muster und Auffälligkeiten erkennen</span><span>KI-Fähigkeitskarten</span></div>
+</div>
+<div class="card back" style="--c:#cf222e">
+  <div class="band"><span>Anwendungsfälle</span><span class="code">MUS-01</span></div>
+  <div class="body">
+    <h3>Betrug erkennen</h3>
+    <ol><li><b>Kartenzahlungen</b><span>Verdächtige Transaktionen werden in Sekunden gestoppt und nachgefragt.</span></li><li><b>Versicherungsschäden</b><span>Auffällige Schadenfälle gehen an spezialisierte Sachbearbeiter.</span></li><li><b>Onlinehandel</b><span>Bestellungen mit gestohlenen Daten werden vor dem Versand erkannt.</span></li></ol>
+    <div class="refs"><div class="lbl">Ethik-Check</div><div><b>FAI-2</b> Ungleiche Fehlerquoten</div><div><b>TRA-4</b> Fehlende Widerspruchsmöglichkeit</div><div><b>KON-1</b> Blindes Vertrauen in die KI</div></div>
+  </div>
+  <div class="foot"><span>Muster und Auffälligkeiten erkennen</span><span>KI-Fähigkeitskarten</span></div>
+</div>
+<div class="card back" style="--c:#bf8700">
+  <div class="band"><span>Anwendungsfälle</span><span class="code">VOR-09</span></div>
+  <div class="body">
+    <h3>Szenarien durchspielen</h3>
+    <ol><li><b>Preisänderungen</b><span>Man sieht vorab, wie sich eine Preiserhöhung auf Absatz und Gewinn auswirkt.</span></li><li><b>Standortplanung</b><span>Verschiedene Lagerstandorte werden nach Kosten und Lieferzeit verglichen.</span></li><li><b>Budgetverteilung</b><span>Das Marketing testet, welcher Kanal mit mehr Budget den meisten Ertrag bringt.</span></li></ol>
+    <div class="refs"><div class="lbl">Ethik-Check</div><div><b>ZUV-3</b> Unbekannte Grenzfälle</div></div>
+  </div>
+  <div class="foot"><span>Vorhersagen treffen</span><span>KI-Fähigkeitskarten</span></div>
+</div>
+<div class="card back" style="--c:#cf222e">
+  <div class="band"><span>Anwendungsfälle</span><span class="code">MUS-05</span></div>
+  <div class="body">
+    <h3>Verhalten und Abläufe verstehen</h3>
+    <ol><li><b>Bestellprozess</b><span>Man sieht, warum manche Bestellungen fünfmal länger brauchen als andere.</span></li><li><b>Rechnungsfreigaben</b><span>Schleifen und unnötige Freigaben werden sichtbar.</span></li><li><b>Kundenreise</b><span>Das Team erkennt, an welcher Stelle Kunden den Kauf abbrechen.</span></li></ol>
+    <div class="refs"><div class="lbl">Ethik-Check</div><div><b>DAT-4</b> Überwachung von Menschen</div></div>
+  </div>
+  <div class="foot"><span>Muster und Auffälligkeiten erkennen</span><span>KI-Fähigkeitskarten</span></div>
+</div>
+<div class="card back" style="--c:#cf222e">
+  <div class="band"><span>Anwendungsfälle</span><span class="code">MUS-04</span></div>
+  <div class="body">
+    <h3>Ursachen finden</h3>
+    <ol><li><b>Ausschuss in der Produktion</b><span>Man erkennt, dass Fehler vor allem bei einer bestimmten Rohstoffcharge auftreten.</span></li><li><b>Reklamationen</b><span>Häufungen bei einem Lieferanten oder Produktionstag werden sichtbar.</span></li><li><b>Kundenabwanderung</b><span>Das Team sieht, welche Erlebnisse besonders oft vor einer Kündigung stehen.</span></li></ol>
+    
+  </div>
+  <div class="foot"><span>Muster und Auffälligkeiten erkennen</span><span>KI-Fähigkeitskarten</span></div>
+</div>
+<div class="card back" style="--c:#cf222e">
+  <div class="band"><span>Anwendungsfälle</span><span class="code">MUS-03</span></div>
+  <div class="body">
+    <h3>Cyberangriffe erkennen</h3>
+    <ol><li><b>Phishing-Abwehr</b><span>Gefälschte E-Mails werden erkannt, auch wenn sie täuschend echt wirken.</span></li><li><b>Kontoübernahmen</b><span>Ungewöhnliche Logins, etwa aus einem fremden Land, lösen eine Zusatzprüfung aus.</span></li><li><b>Schadsoftware</b><span>Verdächtiges Verhalten auf Rechnern wird isoliert, bevor es sich ausbreitet.</span></li></ol>
+    <div class="refs"><div class="lbl">Ethik-Check</div><div><b>DAT-3</b> Manipulation der KI</div></div>
+  </div>
+  <div class="foot"><span>Muster und Auffälligkeiten erkennen</span><span>KI-Fähigkeitskarten</span></div>
+</div></section>
+<section class="sheet">
+<div class="card front" style="--c:#cf222e">
+  <div class="band"><span>KI analysiert und entscheidet</span><span class="code">MUS-06</span></div>
+  <div class="body">
+    <div class="cat">Muster und Auffälligkeiten erkennen</div>
+    <h2>Zusammenhänge im Warenkorb erkennen</h2>
+    <p>Die KI findet heraus, welche Produkte oder Leistungen häufig gemeinsam gekauft oder genutzt werden.</p>
+  </div>
+  <div class="meta">
+    <div><span class="k">Aufwand</span><span class="dots"><i class="on"></i><i class="on"></i><i class=""></i></span><span class="v">Anpassung nötig</span></div>
+    <div><span class="k">Daten</span><span class="dots"><i class="on"></i><i class="on"></i><i class="on"></i></span><span class="v">Große Bestände</span></div>
+    <div><span class="k">KI-Typ</span><span class="typ analytisch">Analytisch</span></div>
+  </div>
+  <div class="foot"><span>Pattern &amp; Anomaly Detection</span><span>55/93</span></div>
+</div>
+<div class="card front" style="--c:#cf222e">
+  <div class="band"><span>KI analysiert und entscheidet</span><span class="code">MUS-07</span></div>
+  <div class="body">
+    <div class="cat">Muster und Auffälligkeiten erkennen</div>
+    <h2>Regelverstöße erkennen</h2>
+    <p>Die KI prüft Vorgänge, Dokumente oder Kommunikation darauf, ob gesetzliche oder interne Regeln eingehalten werden, und meldet mögliche Verstöße.</p>
+  </div>
+  <div class="meta">
+    <div><span class="k">Aufwand</span><span class="dots"><i class="on"></i><i class="on"></i><i class=""></i></span><span class="v">Anpassung nötig</span></div>
+    <div><span class="k">Daten</span><span class="dots"><i class="on"></i><i class="on"></i><i class=""></i></span><span class="v">Eigene Dokumente</span></div>
+    <div><span class="k">KI-Typ</span><span class="typ analytisch">Analytisch</span></div>
+  </div>
+  <div class="foot"><span>Pattern &amp; Anomaly Detection</span><span>56/93</span></div>
+</div>
+<div class="card front" style="--c:#d4600b">
+  <div class="band"><span>KI analysiert und entscheidet</span><span class="code">EMP-01</span></div>
+  <div class="body">
+    <div class="cat">Empfehlen und optimieren</div>
+    <h2>Passende Produkte empfehlen</h2>
+    <p>Die KI schlägt Menschen Produkte, Inhalte oder Leistungen vor, die zu ihren bisherigen Interessen und zu ähnlichen Personen passen.</p>
+  </div>
+  <div class="meta">
+    <div><span class="k">Aufwand</span><span class="dots"><i class="on"></i><i class="on"></i><i class=""></i></span><span class="v">Anpassung nötig</span></div>
+    <div><span class="k">Daten</span><span class="dots"><i class="on"></i><i class="on"></i><i class="on"></i></span><span class="v">Große Bestände</span></div>
+    <div><span class="k">KI-Typ</span><span class="typ analytisch">Analytisch</span></div>
+  </div>
+  <div class="foot"><span>Recommendation &amp; Optimization</span><span>57/93</span></div>
+</div>
+<div class="card front" style="--c:#d4600b">
+  <div class="band"><span>KI analysiert und entscheidet</span><span class="code">EMP-02</span></div>
+  <div class="body">
+    <div class="cat">Empfehlen und optimieren</div>
+    <h2>Inhalte personalisieren</h2>
+    <p>Die KI passt Texte, Angebote oder Oberflächen an die einzelne Person an, etwa an Vorwissen, Sprache oder Vorlieben.</p>
+  </div>
+  <div class="meta">
+    <div><span class="k">Aufwand</span><span class="dots"><i class="on"></i><i class="on"></i><i class=""></i></span><span class="v">Anpassung nötig</span></div>
+    <div><span class="k">Daten</span><span class="dots"><i class="on"></i><i class="on"></i><i class="on"></i></span><span class="v">Große Bestände</span></div>
+    <div><span class="k">KI-Typ</span><span class="typ analytisch">Analytisch</span></div>
+  </div>
+  <div class="foot"><span>Recommendation &amp; Optimization</span><span>58/93</span></div>
+</div>
+<div class="card front" style="--c:#d4600b">
+  <div class="band"><span>KI analysiert und entscheidet</span><span class="code">EMP-03</span></div>
+  <div class="body">
+    <div class="cat">Empfehlen und optimieren</div>
+    <h2>Nächste beste Aktion vorschlagen</h2>
+    <p>Die KI schlägt in einer konkreten Situation vor, was als Nächstes am sinnvollsten ist, zum Beispiel welches Angebot, welche Antwort oder welcher Schritt. Fachbegriff: Next Best Action.</p>
+  </div>
+  <div class="meta">
+    <div><span class="k">Aufwand</span><span class="dots"><i class="on"></i><i class="on"></i><i class="on"></i></span><span class="v">KI-Projekt</span></div>
+    <div><span class="k">Daten</span><span class="dots"><i class="on"></i><i class="on"></i><i class="on"></i></span><span class="v">Große Bestände</span></div>
+    <div><span class="k">KI-Typ</span><span class="typ analytisch">Analytisch</span></div>
+  </div>
+  <div class="foot"><span>Recommendation &amp; Optimization</span><span>59/93</span></div>
+</div>
+<div class="card front" style="--c:#d4600b">
+  <div class="band"><span>KI analysiert und entscheidet</span><span class="code">EMP-04</span></div>
+  <div class="body">
+    <div class="cat">Empfehlen und optimieren</div>
+    <h2>Preise dynamisch anpassen</h2>
+    <p>Die KI passt Preise laufend an Nachfrage, Lagerbestand, Wettbewerb und Zeitpunkt an. Dabei gilt es, Fairness und Transparenz im Blick zu behalten.</p>
+  </div>
+  <div class="meta">
+    <div><span class="k">Aufwand</span><span class="dots"><i class="on"></i><i class="on"></i><i class="on"></i></span><span class="v">KI-Projekt</span></div>
+    <div><span class="k">Daten</span><span class="dots"><i class="on"></i><i class="on"></i><i class="on"></i></span><span class="v">Große Bestände</span></div>
+    <div><span class="k">KI-Typ</span><span class="typ analytisch">Analytisch</span></div>
+  </div>
+  <div class="foot"><span>Recommendation &amp; Optimization</span><span>60/93</span></div>
+</div>
+<div class="card front" style="--c:#d4600b">
+  <div class="band"><span>KI analysiert und entscheidet</span><span class="code">EMP-05</span></div>
+  <div class="body">
+    <div class="cat">Empfehlen und optimieren</div>
+    <h2>Routen und Touren planen</h2>
+    <p>Die KI berechnet die günstigste Reihenfolge und Strecke für viele Stopps und berücksichtigt dabei Zeitfenster, Verkehr und Kapazitäten.</p>
+  </div>
+  <div class="meta">
+    <div><span class="k">Aufwand</span><span class="dots"><i class="on"></i><i class=""></i><i class=""></i></span><span class="v">Sofort nutzbar</span></div>
+    <div><span class="k">Daten</span><span class="dots"><i class="on"></i><i class="on"></i><i class=""></i></span><span class="v">Eigene Dokumente</span></div>
+    <div><span class="k">KI-Typ</span><span class="typ analytisch">Analytisch</span></div>
+  </div>
+  <div class="foot"><span>Recommendation &amp; Optimization</span><span>61/93</span></div>
+</div>
+<div class="card front" style="--c:#d4600b">
+  <div class="band"><span>KI analysiert und entscheidet</span><span class="code">EMP-06</span></div>
+  <div class="body">
+    <div class="cat">Empfehlen und optimieren</div>
+    <h2>Ressourcen und Schichten einteilen</h2>
+    <p>Die KI verteilt Personal, Räume, Maschinen oder Budgets so, dass möglichst viele Anforderungen und Wünsche gleichzeitig erfüllt werden.</p>
+  </div>
+  <div class="meta">
+    <div><span class="k">Aufwand</span><span class="dots"><i class="on"></i><i class="on"></i><i class=""></i></span><span class="v">Anpassung nötig</span></div>
+    <div><span class="k">Daten</span><span class="dots"><i class="on"></i><i class="on"></i><i class=""></i></span><span class="v">Eigene Dokumente</span></div>
+    <div><span class="k">KI-Typ</span><span class="typ analytisch">Analytisch</span></div>
+  </div>
+  <div class="foot"><span>Recommendation &amp; Optimization</span><span>62/93</span></div>
+</div>
+<div class="card front" style="--c:#d4600b">
+  <div class="band"><span>KI analysiert und entscheidet</span><span class="code">EMP-07</span></div>
+  <div class="body">
+    <div class="cat">Empfehlen und optimieren</div>
+    <h2>Lagerbestände optimieren</h2>
+    <p>Die KI berechnet, wann und wie viel nachbestellt werden sollte, damit genug vorrätig ist, ohne unnötig Kapital im Lager zu binden.</p>
+  </div>
+  <div class="meta">
+    <div><span class="k">Aufwand</span><span class="dots"><i class="on"></i><i class="on"></i><i class=""></i></span><span class="v">Anpassung nötig</span></div>
+    <div><span class="k">Daten</span><span class="dots"><i class="on"></i><i class="on"></i><i class="on"></i></span><span class="v">Große Bestände</span></div>
+    <div><span class="k">KI-Typ</span><span class="typ analytisch">Analytisch</span></div>
+  </div>
+  <div class="foot"><span>Recommendation &amp; Optimization</span><span>63/93</span></div>
+</div></section>
+<section class="sheet backs">
+<div class="card back" style="--c:#d4600b">
+  <div class="band"><span>Anwendungsfälle</span><span class="code">EMP-01</span></div>
+  <div class="body">
+    <h3>Passende Produkte empfehlen</h3>
+    <ol><li><b>Onlineshop</b><span>„Das könnte Ihnen auch gefallen“ zeigt wirklich passende Artikel.</span></li><li><b>Weiterbildung</b><span>Mitarbeitende erhalten Kursvorschläge passend zu Rolle und Zielen.</span></li><li><b>B2B-Vertrieb</b><span>Kundenbetreuer sehen, welches Zusatzprodukt für einen Kunden sinnvoll ist.</span></li></ol>
+    <div class="refs"><div class="lbl">Ethik-Check</div><div><b>GES-3</b> Manipulation und Fehlinformation</div></div>
+  </div>
+  <div class="foot"><span>Empfehlen und optimieren</span><span>KI-Fähigkeitskarten</span></div>
+</div>
+<div class="card back" style="--c:#cf222e">
+  <div class="band"><span>Anwendungsfälle</span><span class="code">MUS-07</span></div>
+  <div class="body">
+    <h3>Regelverstöße erkennen</h3>
+    <ol><li><b>Geldwäscheprävention</b><span>Auffällige Kontobewegungen werden zur Prüfung vorgelegt.</span></li><li><b>Spesenabrechnungen</b><span>Abrechnungen, die gegen die Reiserichtlinie verstoßen, werden markiert.</span></li><li><b>Werbetexte</b><span>Marketingtexte werden vor Veröffentlichung auf unzulässige Versprechen geprüft.</span></li></ol>
+    <div class="refs"><div class="lbl">Ethik-Check</div><div><b>KON-1</b> Blindes Vertrauen in die KI</div><div><b>TRA-2</b> Nicht nachvollziehbare Entscheidungen</div></div>
+  </div>
+  <div class="foot"><span>Muster und Auffälligkeiten erkennen</span><span>KI-Fähigkeitskarten</span></div>
+</div>
+<div class="card back" style="--c:#cf222e">
+  <div class="band"><span>Anwendungsfälle</span><span class="code">MUS-06</span></div>
+  <div class="body">
+    <h3>Zusammenhänge im Warenkorb erkennen</h3>
+    <ol><li><b>Ladengestaltung</b><span>Häufig zusammen gekaufte Artikel werden nebeneinander platziert.</span></li><li><b>Bundles schnüren</b><span>Passende Pakete aus Produkt und Service entstehen auf Datenbasis.</span></li><li><b>Bestandsplanung</b><span>Wenn ein Artikel stark beworben wird, wird auch der Zubehörbestand erhöht.</span></li></ol>
+    
+  </div>
+  <div class="foot"><span>Muster und Auffälligkeiten erkennen</span><span>KI-Fähigkeitskarten</span></div>
+</div>
+<div class="card back" style="--c:#d4600b">
+  <div class="band"><span>Anwendungsfälle</span><span class="code">EMP-04</span></div>
+  <div class="body">
+    <h3>Preise dynamisch anpassen</h3>
+    <ol><li><b>Hotels und Reisen</b><span>Zimmerpreise folgen der erwarteten Auslastung.</span></li><li><b>Abverkauf von Frischware</b><span>Kurz vor Ablaufdatum wird automatisch rabattiert.</span></li><li><b>Onlinehandel</b><span>Preise reagieren auf Konkurrenzangebote innerhalb festgelegter Grenzen.</span></li></ol>
+    <div class="refs"><div class="lbl">Ethik-Check</div><div><b>FAI-2</b> Ungleiche Fehlerquoten</div><div><b>TRA-2</b> Nicht nachvollziehbare Entscheidungen</div><div><b>TRA-4</b> Fehlende Widerspruchsmöglichkeit</div></div>
+  </div>
+  <div class="foot"><span>Empfehlen und optimieren</span><span>KI-Fähigkeitskarten</span></div>
+</div>
+<div class="card back" style="--c:#d4600b">
+  <div class="band"><span>Anwendungsfälle</span><span class="code">EMP-03</span></div>
+  <div class="body">
+    <h3>Nächste beste Aktion vorschlagen</h3>
+    <ol><li><b>Kundengespräch</b><span>Während des Telefonats erhält die Beraterin einen passenden Lösungsvorschlag.</span></li><li><b>Forderungsmanagement</b><span>Je nach Kunde wird eine Erinnerung, ein Anruf oder eine Ratenzahlung vorgeschlagen.</span></li><li><b>Vertrieb</b><span>Das CRM zeigt, welcher Kontakt heute angerufen werden sollte.</span></li></ol>
+    <div class="refs"><div class="lbl">Ethik-Check</div><div><b>GES-3</b> Manipulation und Fehlinformation</div></div>
+  </div>
+  <div class="foot"><span>Empfehlen und optimieren</span><span>KI-Fähigkeitskarten</span></div>
+</div>
+<div class="card back" style="--c:#d4600b">
+  <div class="band"><span>Anwendungsfälle</span><span class="code">EMP-02</span></div>
+  <div class="body">
+    <h3>Inhalte personalisieren</h3>
+    <ol><li><b>Newsletter</b><span>Jede Empfängerin erhält Themen in der Reihenfolge, die sie am meisten interessiert.</span></li><li><b>Lernplattformen</b><span>Lernstoff passt sich dem Tempo und den Lücken der Lernenden an.</span></li><li><b>Kundenportal</b><span>Die Startseite zeigt die Funktionen, die jemand am häufigsten braucht.</span></li></ol>
+    <div class="refs"><div class="lbl">Ethik-Check</div><div><b>GES-3</b> Manipulation und Fehlinformation</div><div><b>DAT-1</b> Zu viele personenbezogene Daten</div></div>
+  </div>
+  <div class="foot"><span>Empfehlen und optimieren</span><span>KI-Fähigkeitskarten</span></div>
+</div>
+<div class="card back" style="--c:#d4600b">
+  <div class="band"><span>Anwendungsfälle</span><span class="code">EMP-07</span></div>
+  <div class="body">
+    <h3>Lagerbestände optimieren</h3>
+    <ol><li><b>Ersatzteillager</b><span>Selten gebrauchte, aber kritische Teile sind trotzdem verfügbar.</span></li><li><b>Filialbelieferung</b><span>Jede Filiale bekommt Ware passend zum örtlichen Absatz.</span></li><li><b>Apotheken und Kliniken</b><span>Medikamente werden rechtzeitig vor Engpässen bestellt.</span></li></ol>
+    
+  </div>
+  <div class="foot"><span>Empfehlen und optimieren</span><span>KI-Fähigkeitskarten</span></div>
+</div>
+<div class="card back" style="--c:#d4600b">
+  <div class="band"><span>Anwendungsfälle</span><span class="code">EMP-06</span></div>
+  <div class="body">
+    <h3>Ressourcen und Schichten einteilen</h3>
+    <ol><li><b>Dienstpläne</b><span>Schichten berücksichtigen Bedarf, Arbeitszeitgesetze und Wünsche der Mitarbeitenden.</span></li><li><b>Produktionsplanung</b><span>Aufträge werden so auf Maschinen verteilt, dass Rüstzeiten sinken.</span></li><li><b>Raumbelegung</b><span>Hochschulen planen Hörsäle und Kurse ohne Überschneidungen.</span></li></ol>
+    <div class="refs"><div class="lbl">Ethik-Check</div><div><b>GES-1</b> Auswirkungen auf Arbeitsplätze</div><div><b>FAI-2</b> Ungleiche Fehlerquoten</div></div>
+  </div>
+  <div class="foot"><span>Empfehlen und optimieren</span><span>KI-Fähigkeitskarten</span></div>
+</div>
+<div class="card back" style="--c:#d4600b">
+  <div class="band"><span>Anwendungsfälle</span><span class="code">EMP-05</span></div>
+  <div class="body">
+    <h3>Routen und Touren planen</h3>
+    <ol><li><b>Paketzustellung</b><span>Fahrer fahren weniger Kilometer und schaffen mehr Stopps.</span></li><li><b>Servicetechniker</b><span>Einsätze werden so geplant, dass Fahrzeiten sinken und Termine halten.</span></li><li><b>Pflegedienste</b><span>Touren berücksichtigen feste Uhrzeiten und Qualifikationen der Pflegekräfte.</span></li></ol>
+    
+  </div>
+  <div class="foot"><span>Empfehlen und optimieren</span><span>KI-Fähigkeitskarten</span></div>
+</div></section>
+<section class="sheet">
+<div class="card front" style="--c:#d4600b">
+  <div class="band"><span>KI analysiert und entscheidet</span><span class="code">EMP-08</span></div>
+  <div class="body">
+    <div class="cat">Empfehlen und optimieren</div>
+    <h2>Durch Ausprobieren lernen</h2>
+    <p>Die KI probiert verschiedene Möglichkeiten aus, beobachtet, was gut funktioniert, und verbessert ihre Entscheidungen Schritt für Schritt. Fachbegriff: Reinforcement Learning.</p>
+  </div>
+  <div class="meta">
+    <div><span class="k">Aufwand</span><span class="dots"><i class="on"></i><i class="on"></i><i class="on"></i></span><span class="v">KI-Projekt</span></div>
+    <div><span class="k">Daten</span><span class="dots"><i class="on"></i><i class="on"></i><i class="on"></i></span><span class="v">Große Bestände</span></div>
+    <div><span class="k">KI-Typ</span><span class="typ analytisch">Analytisch</span></div>
+  </div>
+  <div class="foot"><span>Recommendation &amp; Optimization</span><span>64/93</span></div>
+</div>
+<div class="card front" style="--c:#8250df">
+  <div class="band"><span>KI erschafft und handelt</span><span class="code">TXT-01</span></div>
+  <div class="body">
+    <div class="cat">Texte erzeugen</div>
+    <h2>Texte entwerfen</h2>
+    <p>Die KI schreibt aus wenigen Stichpunkten einen ersten Entwurf, etwa eine E-Mail, einen Bericht oder einen Beitrag. Der Mensch prüft und verfeinert ihn.</p>
+  </div>
+  <div class="meta">
+    <div><span class="k">Aufwand</span><span class="dots"><i class="on"></i><i class=""></i><i class=""></i></span><span class="v">Sofort nutzbar</span></div>
+    <div><span class="k">Daten</span><span class="dots"><i class="on"></i><i class=""></i><i class=""></i></span><span class="v">Keine eigenen</span></div>
+    <div><span class="k">KI-Typ</span><span class="typ generativ">Generativ</span></div>
+  </div>
+  <div class="foot"><span>Text Generation</span><span>65/93</span></div>
+</div>
+<div class="card front" style="--c:#8250df">
+  <div class="band"><span>KI erschafft und handelt</span><span class="code">TXT-02</span></div>
+  <div class="body">
+    <div class="cat">Texte erzeugen</div>
+    <h2>Texte umschreiben und anpassen</h2>
+    <p>Die KI formuliert vorhandene Texte für einen anderen Zweck um, etwa kürzer, förmlicher, freundlicher oder für eine andere Zielgruppe.</p>
+  </div>
+  <div class="meta">
+    <div><span class="k">Aufwand</span><span class="dots"><i class="on"></i><i class=""></i><i class=""></i></span><span class="v">Sofort nutzbar</span></div>
+    <div><span class="k">Daten</span><span class="dots"><i class="on"></i><i class=""></i><i class=""></i></span><span class="v">Keine eigenen</span></div>
+    <div><span class="k">KI-Typ</span><span class="typ generativ">Generativ</span></div>
+  </div>
+  <div class="foot"><span>Text Generation</span><span>66/93</span></div>
+</div>
+<div class="card front" style="--c:#8250df">
+  <div class="band"><span>KI erschafft und handelt</span><span class="code">TXT-03</span></div>
+  <div class="body">
+    <div class="cat">Texte erzeugen</div>
+    <h2>Antworten vorschlagen</h2>
+    <p>Die KI liest eine eingehende Nachricht und schlägt eine passende Antwort vor, die man übernehmen, anpassen oder verwerfen kann.</p>
+  </div>
+  <div class="meta">
+    <div><span class="k">Aufwand</span><span class="dots"><i class="on"></i><i class="on"></i><i class=""></i></span><span class="v">Anpassung nötig</span></div>
+    <div><span class="k">Daten</span><span class="dots"><i class="on"></i><i class="on"></i><i class=""></i></span><span class="v">Eigene Dokumente</span></div>
+    <div><span class="k">KI-Typ</span><span class="typ generativ">Generativ</span></div>
+  </div>
+  <div class="foot"><span>Text Generation</span><span>67/93</span></div>
+</div>
+<div class="card front" style="--c:#8250df">
+  <div class="band"><span>KI erschafft und handelt</span><span class="code">TXT-04</span></div>
+  <div class="body">
+    <div class="cat">Texte erzeugen</div>
+    <h2>Produkt- und Werbetexte erstellen</h2>
+    <p>Die KI schreibt aus Produktdaten verkaufsstarke Beschreibungen, Überschriften und Werbetexte, auch in vielen Varianten zum Testen.</p>
+  </div>
+  <div class="meta">
+    <div><span class="k">Aufwand</span><span class="dots"><i class="on"></i><i class=""></i><i class=""></i></span><span class="v">Sofort nutzbar</span></div>
+    <div><span class="k">Daten</span><span class="dots"><i class="on"></i><i class="on"></i><i class=""></i></span><span class="v">Eigene Dokumente</span></div>
+    <div><span class="k">KI-Typ</span><span class="typ generativ">Generativ</span></div>
+  </div>
+  <div class="foot"><span>Text Generation</span><span>68/93</span></div>
+</div>
+<div class="card front" style="--c:#8250df">
+  <div class="band"><span>KI erschafft und handelt</span><span class="code">TXT-05</span></div>
+  <div class="body">
+    <div class="cat">Texte erzeugen</div>
+    <h2>Im Dialog beraten</h2>
+    <p>Die KI führt ein Gespräch in natürlicher Sprache, stellt Rückfragen und hilft Schritt für Schritt weiter, rund um die Uhr. Fachbegriff: Conversational AI.</p>
+  </div>
+  <div class="meta">
+    <div><span class="k">Aufwand</span><span class="dots"><i class="on"></i><i class="on"></i><i class=""></i></span><span class="v">Anpassung nötig</span></div>
+    <div><span class="k">Daten</span><span class="dots"><i class="on"></i><i class="on"></i><i class=""></i></span><span class="v">Eigene Dokumente</span></div>
+    <div><span class="k">KI-Typ</span><span class="typ generativ">Generativ</span></div>
+  </div>
+  <div class="foot"><span>Text Generation</span><span>69/93</span></div>
+</div>
+<div class="card front" style="--c:#8250df">
+  <div class="band"><span>KI erschafft und handelt</span><span class="code">TXT-06</span></div>
+  <div class="body">
+    <div class="cat">Texte erzeugen</div>
+    <h2>Protokolle und Berichte erstellen</h2>
+    <p>Die KI macht aus Gesprächen, Daten oder Notizen fertige Protokolle, Berichte oder Statusmeldungen in einem festen Format.</p>
+  </div>
+  <div class="meta">
+    <div><span class="k">Aufwand</span><span class="dots"><i class="on"></i><i class=""></i><i class=""></i></span><span class="v">Sofort nutzbar</span></div>
+    <div><span class="k">Daten</span><span class="dots"><i class="on"></i><i class=""></i><i class=""></i></span><span class="v">Keine eigenen</span></div>
+    <div><span class="k">KI-Typ</span><span class="typ generativ">Generativ</span></div>
+  </div>
+  <div class="foot"><span>Text Generation</span><span>70/93</span></div>
+</div>
+<div class="card front" style="--c:#8250df">
+  <div class="band"><span>KI erschafft und handelt</span><span class="code">TXT-07</span></div>
+  <div class="body">
+    <div class="cat">Texte erzeugen</div>
+    <h2>Ideen sammeln</h2>
+    <p>Die KI liefert in kurzer Zeit viele Ideen, Blickwinkel und Varianten zu einer Fragestellung, als Anstoß für das Team, nicht als fertige Lösung.</p>
+  </div>
+  <div class="meta">
+    <div><span class="k">Aufwand</span><span class="dots"><i class="on"></i><i class=""></i><i class=""></i></span><span class="v">Sofort nutzbar</span></div>
+    <div><span class="k">Daten</span><span class="dots"><i class="on"></i><i class=""></i><i class=""></i></span><span class="v">Keine eigenen</span></div>
+    <div><span class="k">KI-Typ</span><span class="typ generativ">Generativ</span></div>
+  </div>
+  <div class="foot"><span>Text Generation</span><span>71/93</span></div>
+</div>
+<div class="card front" style="--c:#8250df">
+  <div class="band"><span>KI erschafft und handelt</span><span class="code">TXT-08</span></div>
+  <div class="body">
+    <div class="cat">Texte erzeugen</div>
+    <h2>Lern- und Schulungsinhalte erstellen</h2>
+    <p>Die KI erstellt aus vorhandenem Wissen Lernmaterial wie Erklärungen, Übungsaufgaben, Quizfragen oder Lernpfade.</p>
+  </div>
+  <div class="meta">
+    <div><span class="k">Aufwand</span><span class="dots"><i class="on"></i><i class=""></i><i class=""></i></span><span class="v">Sofort nutzbar</span></div>
+    <div><span class="k">Daten</span><span class="dots"><i class="on"></i><i class="on"></i><i class=""></i></span><span class="v">Eigene Dokumente</span></div>
+    <div><span class="k">KI-Typ</span><span class="typ generativ">Generativ</span></div>
+  </div>
+  <div class="foot"><span>Text Generation</span><span>72/93</span></div>
+</div></section>
+<section class="sheet backs">
+<div class="card back" style="--c:#8250df">
+  <div class="band"><span>Anwendungsfälle</span><span class="code">TXT-02</span></div>
+  <div class="body">
+    <h3>Texte umschreiben und anpassen</h3>
+    <ol><li><b>Ein Inhalt, viele Kanäle</b><span>Aus einem Blogartikel entstehen Post, Newsletter-Teaser und Kurzmeldung.</span></li><li><b>Tonalität im Service</b><span>Antworten an verärgerte Kunden werden empathischer formuliert.</span></li><li><b>Fachtext für Laien</b><span>Technische Produktinformationen werden für Endkunden verständlich.</span></li></ol>
+    <div class="refs"><div class="lbl">Ethik-Check</div><div><b>ZUV-1</b> Erfundene Inhalte</div></div>
+  </div>
+  <div class="foot"><span>Texte erzeugen</span><span>KI-Fähigkeitskarten</span></div>
+</div>
+<div class="card back" style="--c:#8250df">
+  <div class="band"><span>Anwendungsfälle</span><span class="code">TXT-01</span></div>
+  <div class="body">
+    <h3>Texte entwerfen</h3>
+    <ol><li><b>Angebote schreiben</b><span>Aus Notizen des Kundentermins entsteht ein Angebotsentwurf.</span></li><li><b>Stellenanzeigen</b><span>Die Personalabteilung erhält einen Entwurf, der zur Arbeitgebermarke passt.</span></li><li><b>Pressemitteilungen</b><span>Die Kommunikation startet mit einem Rohtext statt mit einem leeren Blatt.</span></li></ol>
+    <div class="refs"><div class="lbl">Ethik-Check</div><div><b>ZUV-1</b> Erfundene Inhalte</div><div><b>DAT-2</b> Daten verlassen das Unternehmen</div><div><b>TRA-1</b> Unerkannte KI</div></div>
+  </div>
+  <div class="foot"><span>Texte erzeugen</span><span>KI-Fähigkeitskarten</span></div>
+</div>
+<div class="card back" style="--c:#d4600b">
+  <div class="band"><span>Anwendungsfälle</span><span class="code">EMP-08</span></div>
+  <div class="body">
+    <h3>Durch Ausprobieren lernen</h3>
+    <ol><li><b>Gebäudeklima</b><span>Heizung und Lüftung lernen, Komfort mit möglichst wenig Energie zu erreichen.</span></li><li><b>Werbeanzeigen</b><span>Das Budget fließt automatisch in die Anzeigenvarianten, die am besten wirken.</span></li><li><b>Robotik</b><span>Greifroboter lernen, unterschiedlich geformte Teile sicher zu fassen.</span></li></ol>
+    <div class="refs"><div class="lbl">Ethik-Check</div><div><b>ZUV-3</b> Unbekannte Grenzfälle</div><div><b>GES-4</b> Ressourcen- und Energieverbrauch</div></div>
+  </div>
+  <div class="foot"><span>Empfehlen und optimieren</span><span>KI-Fähigkeitskarten</span></div>
+</div>
+<div class="card back" style="--c:#8250df">
+  <div class="band"><span>Anwendungsfälle</span><span class="code">TXT-05</span></div>
+  <div class="body">
+    <h3>Im Dialog beraten</h3>
+    <ol><li><b>Produktberatung</b><span>Der Assistent fragt nach dem Einsatzzweck und empfiehlt das passende Modell.</span></li><li><b>Erste Hilfe bei IT-Problemen</b><span>Mitarbeitende lösen einfache Probleme selbst, bevor ein Ticket entsteht.</span></li><li><b>Terminbuchung</b><span>Patienten vereinbaren im Chat einen Termin, auch am Wochenende.</span></li></ol>
+    <div class="refs"><div class="lbl">Ethik-Check</div><div><b>TRA-1</b> Unerkannte KI</div><div><b>ZUV-1</b> Erfundene Inhalte</div><div><b>TRA-3</b> Unklare Grenzen des Systems</div></div>
+  </div>
+  <div class="foot"><span>Texte erzeugen</span><span>KI-Fähigkeitskarten</span></div>
+</div>
+<div class="card back" style="--c:#8250df">
+  <div class="band"><span>Anwendungsfälle</span><span class="code">TXT-04</span></div>
+  <div class="body">
+    <h3>Produkt- und Werbetexte erstellen</h3>
+    <ol><li><b>Onlineshop</b><span>Tausende Artikel erhalten einzigartige, suchmaschinenfreundliche Beschreibungen.</span></li><li><b>Anzeigenvarianten</b><span>Das Marketing testet zehn Überschriften statt zwei.</span></li><li><b>Immobilienexposés</b><span>Aus Eckdaten und Fotos entsteht ein ansprechender Exposé-Text.</span></li></ol>
+    <div class="refs"><div class="lbl">Ethik-Check</div><div><b>GES-3</b> Manipulation und Fehlinformation</div><div><b>TRA-1</b> Unerkannte KI</div></div>
+  </div>
+  <div class="foot"><span>Texte erzeugen</span><span>KI-Fähigkeitskarten</span></div>
+</div>
+<div class="card back" style="--c:#8250df">
+  <div class="band"><span>Anwendungsfälle</span><span class="code">TXT-03</span></div>
+  <div class="body">
+    <h3>Antworten vorschlagen</h3>
+    <ol><li><b>Kundenservice</b><span>Die Servicekraft erhält einen fertigen Antwortvorschlag inklusive Kundendaten.</span></li><li><b>Bewertungen beantworten</b><span>Hotels antworten persönlich auf viele Online-Rezensionen.</span></li><li><b>Interne Anfragen</b><span>Wiederkehrende Fragen an Einkauf oder IT werden schneller beantwortet.</span></li></ol>
+    <div class="refs"><div class="lbl">Ethik-Check</div><div><b>ZUV-1</b> Erfundene Inhalte</div><div><b>KON-1</b> Blindes Vertrauen in die KI</div></div>
+  </div>
+  <div class="foot"><span>Texte erzeugen</span><span>KI-Fähigkeitskarten</span></div>
+</div>
+<div class="card back" style="--c:#8250df">
+  <div class="band"><span>Anwendungsfälle</span><span class="code">TXT-08</span></div>
+  <div class="body">
+    <h3>Lern- und Schulungsinhalte erstellen</h3>
+    <ol><li><b>Onboarding</b><span>Aus dem Handbuch entsteht ein Einführungskurs mit Wissenstest.</span></li><li><b>Produktschulungen</b><span>Der Vertrieb erhält zu jeder neuen Funktion kurze Lerneinheiten.</span></li><li><b>Prüfungsvorbereitung</b><span>Auszubildende üben mit automatisch erstellten Testfragen.</span></li></ol>
+    <div class="refs"><div class="lbl">Ethik-Check</div><div><b>ZUV-1</b> Erfundene Inhalte</div></div>
+  </div>
+  <div class="foot"><span>Texte erzeugen</span><span>KI-Fähigkeitskarten</span></div>
+</div>
+<div class="card back" style="--c:#8250df">
+  <div class="band"><span>Anwendungsfälle</span><span class="code">TXT-07</span></div>
+  <div class="body">
+    <h3>Ideen sammeln</h3>
+    <ol><li><b>Workshops</b><span>Das Team startet mit 30 Ideen und wählt die besten aus.</span></li><li><b>Kampagnenkonzepte</b><span>Die Agentur erhält ungewöhnliche Ansätze für eine Kampagne.</span></li><li><b>Produktnamen</b><span>Für ein neues Produkt entstehen Namensvorschläge samt Begründung.</span></li></ol>
+    <div class="refs"><div class="lbl">Ethik-Check</div><div><b>GES-2</b> Verlust von Fähigkeiten</div></div>
+  </div>
+  <div class="foot"><span>Texte erzeugen</span><span>KI-Fähigkeitskarten</span></div>
+</div>
+<div class="card back" style="--c:#8250df">
+  <div class="band"><span>Anwendungsfälle</span><span class="code">TXT-06</span></div>
+  <div class="body">
+    <h3>Protokolle und Berichte erstellen</h3>
+    <ol><li><b>Meeting-Protokoll</b><span>Beschlüsse und Aufgaben mit Verantwortlichen stehen direkt nach dem Termin fest.</span></li><li><b>Pflegedokumentation</b><span>Pflegekräfte sprechen kurz ein, der Bericht entsteht strukturiert.</span></li><li><b>Projektstatus</b><span>Aus dem Aufgabenboard entsteht der wöchentliche Statusbericht.</span></li></ol>
+    <div class="refs"><div class="lbl">Ethik-Check</div><div><b>ZUV-1</b> Erfundene Inhalte</div><div><b>DAT-1</b> Zu viele personenbezogene Daten</div></div>
+  </div>
+  <div class="foot"><span>Texte erzeugen</span><span>KI-Fähigkeitskarten</span></div>
+</div></section>
+<section class="sheet">
+<div class="card front" style="--c:#8250df">
+  <div class="band"><span>KI erschafft und handelt</span><span class="code">TXT-09</span></div>
+  <div class="body">
+    <div class="cat">Texte erzeugen</div>
+    <h2>Texte prüfen und verbessern</h2>
+    <p>Die KI liest Texte gegen und schlägt Verbesserungen vor: Rechtschreibung, Verständlichkeit, Stil, Einhaltung von Vorgaben oder fehlende Argumente.</p>
+  </div>
+  <div class="meta">
+    <div><span class="k">Aufwand</span><span class="dots"><i class="on"></i><i class=""></i><i class=""></i></span><span class="v">Sofort nutzbar</span></div>
+    <div><span class="k">Daten</span><span class="dots"><i class="on"></i><i class=""></i><i class=""></i></span><span class="v">Keine eigenen</span></div>
+    <div><span class="k">KI-Typ</span><span class="typ generativ">Generativ</span></div>
+  </div>
+  <div class="foot"><span>Text Generation</span><span>73/93</span></div>
+</div>
+<div class="card front" style="--c:#24292f">
+  <div class="band"><span>KI erschafft und handelt</span><span class="code">COD-01</span></div>
+  <div class="body">
+    <div class="cat">Code erzeugen</div>
+    <h2>Code schreiben</h2>
+    <p>Die KI schreibt aus einer Beschreibung in normaler Sprache funktionierenden Programmcode. Entwickler prüfen und übernehmen ihn.</p>
+  </div>
+  <div class="meta">
+    <div><span class="k">Aufwand</span><span class="dots"><i class="on"></i><i class=""></i><i class=""></i></span><span class="v">Sofort nutzbar</span></div>
+    <div><span class="k">Daten</span><span class="dots"><i class="on"></i><i class=""></i><i class=""></i></span><span class="v">Keine eigenen</span></div>
+    <div><span class="k">KI-Typ</span><span class="typ generativ">Generativ</span></div>
+  </div>
+  <div class="foot"><span>Code Generation</span><span>74/93</span></div>
+</div>
+<div class="card front" style="--c:#24292f">
+  <div class="band"><span>KI erschafft und handelt</span><span class="code">COD-02</span></div>
+  <div class="body">
+    <div class="cat">Code erzeugen</div>
+    <h2>Code erklären und dokumentieren</h2>
+    <p>Die KI liest bestehenden Code und erklärt verständlich, was er tut. Sie kann daraus auch Dokumentation erstellen.</p>
+  </div>
+  <div class="meta">
+    <div><span class="k">Aufwand</span><span class="dots"><i class="on"></i><i class=""></i><i class=""></i></span><span class="v">Sofort nutzbar</span></div>
+    <div><span class="k">Daten</span><span class="dots"><i class="on"></i><i class="on"></i><i class=""></i></span><span class="v">Eigene Dokumente</span></div>
+    <div><span class="k">KI-Typ</span><span class="typ generativ">Generativ</span></div>
+  </div>
+  <div class="foot"><span>Code Generation</span><span>75/93</span></div>
+</div>
+<div class="card front" style="--c:#24292f">
+  <div class="band"><span>KI erschafft und handelt</span><span class="code">COD-03</span></div>
+  <div class="body">
+    <div class="cat">Code erzeugen</div>
+    <h2>Fehler finden und beheben</h2>
+    <p>Die KI analysiert Fehlermeldungen und Code, findet die wahrscheinliche Ursache und schlägt eine Korrektur vor.</p>
+  </div>
+  <div class="meta">
+    <div><span class="k">Aufwand</span><span class="dots"><i class="on"></i><i class=""></i><i class=""></i></span><span class="v">Sofort nutzbar</span></div>
+    <div><span class="k">Daten</span><span class="dots"><i class="on"></i><i class="on"></i><i class=""></i></span><span class="v">Eigene Dokumente</span></div>
+    <div><span class="k">KI-Typ</span><span class="typ generativ">Generativ</span></div>
+  </div>
+  <div class="foot"><span>Code Generation</span><span>76/93</span></div>
+</div>
+<div class="card front" style="--c:#24292f">
+  <div class="band"><span>KI erschafft und handelt</span><span class="code">COD-04</span></div>
+  <div class="body">
+    <div class="cat">Code erzeugen</div>
+    <h2>Tests erzeugen</h2>
+    <p>Die KI schreibt automatische Tests, die prüfen, ob Software richtig funktioniert, und deckt dabei auch Grenzfälle ab.</p>
+  </div>
+  <div class="meta">
+    <div><span class="k">Aufwand</span><span class="dots"><i class="on"></i><i class=""></i><i class=""></i></span><span class="v">Sofort nutzbar</span></div>
+    <div><span class="k">Daten</span><span class="dots"><i class="on"></i><i class="on"></i><i class=""></i></span><span class="v">Eigene Dokumente</span></div>
+    <div><span class="k">KI-Typ</span><span class="typ generativ">Generativ</span></div>
+  </div>
+  <div class="foot"><span>Code Generation</span><span>77/93</span></div>
+</div>
+<div class="card front" style="--c:#24292f">
+  <div class="band"><span>KI erschafft und handelt</span><span class="code">COD-05</span></div>
+  <div class="body">
+    <div class="cat">Code erzeugen</div>
+    <h2>Code übersetzen und modernisieren</h2>
+    <p>Die KI überträgt Programme von einer Programmiersprache in eine andere oder von einer veralteten auf eine aktuelle Technik.</p>
+  </div>
+  <div class="meta">
+    <div><span class="k">Aufwand</span><span class="dots"><i class="on"></i><i class="on"></i><i class=""></i></span><span class="v">Anpassung nötig</span></div>
+    <div><span class="k">Daten</span><span class="dots"><i class="on"></i><i class="on"></i><i class=""></i></span><span class="v">Eigene Dokumente</span></div>
+    <div><span class="k">KI-Typ</span><span class="typ generativ">Generativ</span></div>
+  </div>
+  <div class="foot"><span>Code Generation</span><span>78/93</span></div>
+</div>
+<div class="card front" style="--c:#24292f">
+  <div class="band"><span>KI erschafft und handelt</span><span class="code">COD-06</span></div>
+  <div class="body">
+    <div class="cat">Code erzeugen</div>
+    <h2>Datenabfragen und Formeln erstellen</h2>
+    <p>Die KI baut aus einer Frage in Alltagssprache die passende Datenbankabfrage, Tabellenformel oder Automatisierungsregel.</p>
+  </div>
+  <div class="meta">
+    <div><span class="k">Aufwand</span><span class="dots"><i class="on"></i><i class=""></i><i class=""></i></span><span class="v">Sofort nutzbar</span></div>
+    <div><span class="k">Daten</span><span class="dots"><i class="on"></i><i class=""></i><i class=""></i></span><span class="v">Keine eigenen</span></div>
+    <div><span class="k">KI-Typ</span><span class="typ generativ">Generativ</span></div>
+  </div>
+  <div class="foot"><span>Code Generation</span><span>79/93</span></div>
+</div>
+<div class="card front" style="--c:#bf3989">
+  <div class="band"><span>KI erschafft und handelt</span><span class="code">MED-01</span></div>
+  <div class="body">
+    <div class="cat">Bilder, Audio und Video erzeugen</div>
+    <h2>Bilder aus Beschreibungen erzeugen</h2>
+    <p>Die KI erstellt aus einer Textbeschreibung ein neues Bild, etwa eine Illustration, ein Foto-ähnliches Motiv oder eine Skizze. Rechte und Kennzeichnung sind zu beachten.</p>
+  </div>
+  <div class="meta">
+    <div><span class="k">Aufwand</span><span class="dots"><i class="on"></i><i class=""></i><i class=""></i></span><span class="v">Sofort nutzbar</span></div>
+    <div><span class="k">Daten</span><span class="dots"><i class="on"></i><i class=""></i><i class=""></i></span><span class="v">Keine eigenen</span></div>
+    <div><span class="k">KI-Typ</span><span class="typ generativ">Generativ</span></div>
+  </div>
+  <div class="foot"><span>Media Generation</span><span>80/93</span></div>
+</div>
+<div class="card front" style="--c:#bf3989">
+  <div class="band"><span>KI erschafft und handelt</span><span class="code">MED-02</span></div>
+  <div class="body">
+    <div class="cat">Bilder, Audio und Video erzeugen</div>
+    <h2>Bilder bearbeiten und erweitern</h2>
+    <p>Die KI verändert vorhandene Bilder auf Zuruf: Hintergründe tauschen, Objekte entfernen, Bilder erweitern oder die Auflösung verbessern.</p>
+  </div>
+  <div class="meta">
+    <div><span class="k">Aufwand</span><span class="dots"><i class="on"></i><i class=""></i><i class=""></i></span><span class="v">Sofort nutzbar</span></div>
+    <div><span class="k">Daten</span><span class="dots"><i class="on"></i><i class=""></i><i class=""></i></span><span class="v">Keine eigenen</span></div>
+    <div><span class="k">KI-Typ</span><span class="typ generativ">Generativ</span></div>
+  </div>
+  <div class="foot"><span>Media Generation</span><span>81/93</span></div>
+</div></section>
+<section class="sheet backs">
+<div class="card back" style="--c:#24292f">
+  <div class="band"><span>Anwendungsfälle</span><span class="code">COD-02</span></div>
+  <div class="body">
+    <h3>Code erklären und dokumentieren</h3>
+    <ol><li><b>Altsysteme verstehen</b><span>Das Team versteht alten Code, dessen Entwickler das Unternehmen verlassen haben.</span></li><li><b>Einarbeitung</b><span>Neue Entwickler finden sich schneller in einem großen Projekt zurecht.</span></li><li><b>Dokumentation</b><span>Technische Doku bleibt aktuell, weil sie aus dem Code erzeugt wird.</span></li></ol>
+    <div class="refs"><div class="lbl">Ethik-Check</div><div><b>ZUV-1</b> Erfundene Inhalte</div></div>
+  </div>
+  <div class="foot"><span>Code erzeugen</span><span>KI-Fähigkeitskarten</span></div>
+</div>
+<div class="card back" style="--c:#24292f">
+  <div class="band"><span>Anwendungsfälle</span><span class="code">COD-01</span></div>
+  <div class="body">
+    <h3>Code schreiben</h3>
+    <ol><li><b>Softwareentwicklung</b><span>Wiederkehrende Bausteine entstehen in Minuten statt Stunden.</span></li><li><b>Prototypen</b><span>Eine Idee ist schon am Nachmittag als klickbarer Entwurf zu sehen.</span></li><li><b>Fachabteilungen</b><span>Kleine Auswertungen oder Skripte entstehen ohne Programmierkenntnisse.</span></li></ol>
+    <div class="refs"><div class="lbl">Ethik-Check</div><div><b>ZUV-1</b> Erfundene Inhalte</div><div><b>DAT-3</b> Manipulation der KI</div><div><b>GES-2</b> Verlust von Fähigkeiten</div></div>
+  </div>
+  <div class="foot"><span>Code erzeugen</span><span>KI-Fähigkeitskarten</span></div>
+</div>
+<div class="card back" style="--c:#8250df">
+  <div class="band"><span>Anwendungsfälle</span><span class="code">TXT-09</span></div>
+  <div class="body">
+    <h3>Texte prüfen und verbessern</h3>
+    <ol><li><b>Unternehmenssprache</b><span>Texte werden auf Einhaltung der Markenrichtlinien geprüft.</span></li><li><b>Verträge</b><span>Das System weist auf unklare Formulierungen und fehlende Klauseln hin.</span></li><li><b>Förderanträge</b><span>Der Antrag wird vor dem Einreichen auf Lücken und Widersprüche geprüft.</span></li></ol>
+    <div class="refs"><div class="lbl">Ethik-Check</div><div><b>KON-1</b> Blindes Vertrauen in die KI</div></div>
+  </div>
+  <div class="foot"><span>Texte erzeugen</span><span>KI-Fähigkeitskarten</span></div>
+</div>
+<div class="card back" style="--c:#24292f">
+  <div class="band"><span>Anwendungsfälle</span><span class="code">COD-05</span></div>
+  <div class="body">
+    <h3>Code übersetzen und modernisieren</h3>
+    <ol><li><b>Legacy-Modernisierung</b><span>Alte Großrechnerprogramme werden in eine moderne Sprache überführt.</span></li><li><b>Plattformwechsel</b><span>Eine Anwendung wird für eine neue Cloud-Umgebung angepasst.</span></li><li><b>Updates</b><span>Veraltete Bibliotheken werden im ganzen Projekt ersetzt.</span></li></ol>
+    <div class="refs"><div class="lbl">Ethik-Check</div><div><b>ZUV-3</b> Unbekannte Grenzfälle</div><div><b>ZUV-4</b> Abhängigkeit vom Anbieter</div></div>
+  </div>
+  <div class="foot"><span>Code erzeugen</span><span>KI-Fähigkeitskarten</span></div>
+</div>
+<div class="card back" style="--c:#24292f">
+  <div class="band"><span>Anwendungsfälle</span><span class="code">COD-04</span></div>
+  <div class="body">
+    <h3>Tests erzeugen</h3>
+    <ol><li><b>Qualitätssicherung</b><span>Neue Funktionen kommen direkt mit passenden Tests.</span></li><li><b>Altcode absichern</b><span>Bevor alter Code geändert wird, sichern Tests das bisherige Verhalten ab.</span></li><li><b>Testdaten</b><span>Realistische, aber erfundene Testdaten schützen echte Kundendaten.</span></li></ol>
+    <div class="refs"><div class="lbl">Ethik-Check</div><div><b>ZUV-3</b> Unbekannte Grenzfälle</div></div>
+  </div>
+  <div class="foot"><span>Code erzeugen</span><span>KI-Fähigkeitskarten</span></div>
+</div>
+<div class="card back" style="--c:#24292f">
+  <div class="band"><span>Anwendungsfälle</span><span class="code">COD-03</span></div>
+  <div class="body">
+    <h3>Fehler finden und beheben</h3>
+    <ol><li><b>Störungsbehebung</b><span>Bei Produktionsfehlern liegt schneller eine Ursache auf dem Tisch.</span></li><li><b>Code-Review</b><span>Vor dem Zusammenführen werden typische Fehler und Sicherheitslücken markiert.</span></li><li><b>Support für Fachanwender</b><span>Fehler in Tabellenformeln oder Makros werden erklärt und behoben.</span></li></ol>
+    <div class="refs"><div class="lbl">Ethik-Check</div><div><b>KON-1</b> Blindes Vertrauen in die KI</div></div>
+  </div>
+  <div class="foot"><span>Code erzeugen</span><span>KI-Fähigkeitskarten</span></div>
+</div>
+<div class="card back" style="--c:#bf3989">
+  <div class="band"><span>Anwendungsfälle</span><span class="code">MED-02</span></div>
+  <div class="body">
+    <h3>Bilder bearbeiten und erweitern</h3>
+    <ol><li><b>Produktfotos</b><span>Artikel werden freigestellt und vor passende Hintergründe gesetzt.</span></li><li><b>Formatanpassung</b><span>Ein Motiv wird für Banner, Story und Plakat passend erweitert.</span></li><li><b>Archivbilder</b><span>Alte, unscharfe Fotos werden für neue Publikationen aufgewertet.</span></li></ol>
+    <div class="refs"><div class="lbl">Ethik-Check</div><div><b>TRA-1</b> Unerkannte KI</div><div><b>GES-3</b> Manipulation und Fehlinformation</div></div>
+  </div>
+  <div class="foot"><span>Bilder, Audio und Video erzeugen</span><span>KI-Fähigkeitskarten</span></div>
+</div>
+<div class="card back" style="--c:#bf3989">
+  <div class="band"><span>Anwendungsfälle</span><span class="code">MED-01</span></div>
+  <div class="body">
+    <h3>Bilder aus Beschreibungen erzeugen</h3>
+    <ol><li><b>Moodboards</b><span>Das Designteam visualisiert Ideen, bevor ein Fotoshooting geplant wird.</span></li><li><b>Präsentationen</b><span>Passende Illustrationen entstehen ohne Bilddatenbank.</span></li><li><b>Kampagnenentwürfe</b><span>Mehrere Bildwelten werden vor der Produktion getestet.</span></li></ol>
+    <div class="refs"><div class="lbl">Ethik-Check</div><div><b>TRA-1</b> Unerkannte KI</div><div><b>GES-3</b> Manipulation und Fehlinformation</div></div>
+  </div>
+  <div class="foot"><span>Bilder, Audio und Video erzeugen</span><span>KI-Fähigkeitskarten</span></div>
+</div>
+<div class="card back" style="--c:#24292f">
+  <div class="band"><span>Anwendungsfälle</span><span class="code">COD-06</span></div>
+  <div class="body">
+    <h3>Datenabfragen und Formeln erstellen</h3>
+    <ol><li><b>Controlling</b><span>„Umsatz pro Kunde im Vorjahresvergleich“ wird zur fertigen Formel.</span></li><li><b>Datenanalyse</b><span>Analysten schreiben komplexe Datenbankabfragen schneller.</span></li><li><b>Büroautomatisierung</b><span>Wiederkehrende Tabellenaufgaben werden per Makro automatisiert.</span></li></ol>
+    <div class="refs"><div class="lbl">Ethik-Check</div><div><b>ZUV-1</b> Erfundene Inhalte</div></div>
+  </div>
+  <div class="foot"><span>Code erzeugen</span><span>KI-Fähigkeitskarten</span></div>
+</div></section>
+<section class="sheet">
+<div class="card front" style="--c:#bf3989">
+  <div class="band"><span>KI erschafft und handelt</span><span class="code">MED-03</span></div>
+  <div class="body">
+    <div class="cat">Bilder, Audio und Video erzeugen</div>
+    <h2>Stimmen und Sprache erzeugen</h2>
+    <p>Die KI liest Texte mit natürlich klingender Stimme vor, in vielen Sprachen und Sprechweisen. Fachbegriff: Text-to-Speech.</p>
+  </div>
+  <div class="meta">
+    <div><span class="k">Aufwand</span><span class="dots"><i class="on"></i><i class=""></i><i class=""></i></span><span class="v">Sofort nutzbar</span></div>
+    <div><span class="k">Daten</span><span class="dots"><i class="on"></i><i class=""></i><i class=""></i></span><span class="v">Keine eigenen</span></div>
+    <div><span class="k">KI-Typ</span><span class="typ generativ">Generativ</span></div>
+  </div>
+  <div class="foot"><span>Media Generation</span><span>82/93</span></div>
+</div>
+<div class="card front" style="--c:#bf3989">
+  <div class="band"><span>KI erschafft und handelt</span><span class="code">MED-04</span></div>
+  <div class="body">
+    <div class="cat">Bilder, Audio und Video erzeugen</div>
+    <h2>Videos erzeugen</h2>
+    <p>Die KI erstellt kurze Videoclips aus Text, Bildern oder Präsentationen, bis hin zu Erklärvideos mit virtuellen Sprechern.</p>
+  </div>
+  <div class="meta">
+    <div><span class="k">Aufwand</span><span class="dots"><i class="on"></i><i class=""></i><i class=""></i></span><span class="v">Sofort nutzbar</span></div>
+    <div><span class="k">Daten</span><span class="dots"><i class="on"></i><i class=""></i><i class=""></i></span><span class="v">Keine eigenen</span></div>
+    <div><span class="k">KI-Typ</span><span class="typ generativ">Generativ</span></div>
+  </div>
+  <div class="foot"><span>Media Generation</span><span>83/93</span></div>
+</div>
+<div class="card front" style="--c:#bf3989">
+  <div class="band"><span>KI erschafft und handelt</span><span class="code">MED-05</span></div>
+  <div class="body">
+    <div class="cat">Bilder, Audio und Video erzeugen</div>
+    <h2>Musik und Klänge erzeugen</h2>
+    <p>Die KI komponiert Hintergrundmusik, Jingles oder Soundeffekte passend zu Stimmung, Länge und Einsatzzweck.</p>
+  </div>
+  <div class="meta">
+    <div><span class="k">Aufwand</span><span class="dots"><i class="on"></i><i class=""></i><i class=""></i></span><span class="v">Sofort nutzbar</span></div>
+    <div><span class="k">Daten</span><span class="dots"><i class="on"></i><i class=""></i><i class=""></i></span><span class="v">Keine eigenen</span></div>
+    <div><span class="k">KI-Typ</span><span class="typ generativ">Generativ</span></div>
+  </div>
+  <div class="foot"><span>Media Generation</span><span>84/93</span></div>
+</div>
+<div class="card front" style="--c:#bf3989">
+  <div class="band"><span>KI erschafft und handelt</span><span class="code">MED-06</span></div>
+  <div class="body">
+    <div class="cat">Bilder, Audio und Video erzeugen</div>
+    <h2>Designs und Layouts vorschlagen</h2>
+    <p>Die KI erstellt Entwürfe für Präsentationen, Webseiten, Apps oder Drucksachen und hält sich dabei an vorgegebene Farben, Schriften und Regeln.</p>
+  </div>
+  <div class="meta">
+    <div><span class="k">Aufwand</span><span class="dots"><i class="on"></i><i class=""></i><i class=""></i></span><span class="v">Sofort nutzbar</span></div>
+    <div><span class="k">Daten</span><span class="dots"><i class="on"></i><i class="on"></i><i class=""></i></span><span class="v">Eigene Dokumente</span></div>
+    <div><span class="k">KI-Typ</span><span class="typ generativ">Generativ</span></div>
+  </div>
+  <div class="foot"><span>Media Generation</span><span>85/93</span></div>
+</div>
+<div class="card front" style="--c:#bf3989">
+  <div class="band"><span>KI erschafft und handelt</span><span class="code">MED-07</span></div>
+  <div class="body">
+    <div class="cat">Bilder, Audio und Video erzeugen</div>
+    <h2>3D-Modelle und Varianten erzeugen</h2>
+    <p>Die KI erzeugt dreidimensionale Modelle oder schlägt technische Formen vor, die bestimmte Anforderungen erfüllen. Fachbegriff: Generatives Design.</p>
+  </div>
+  <div class="meta">
+    <div><span class="k">Aufwand</span><span class="dots"><i class="on"></i><i class="on"></i><i class="on"></i></span><span class="v">KI-Projekt</span></div>
+    <div><span class="k">Daten</span><span class="dots"><i class="on"></i><i class="on"></i><i class=""></i></span><span class="v">Eigene Dokumente</span></div>
+    <div><span class="k">KI-Typ</span><span class="typ generativ">Generativ</span></div>
+  </div>
+  <div class="foot"><span>Media Generation</span><span>86/93</span></div>
+</div>
+<div class="card front" style="--c:#116329">
+  <div class="band"><span>KI erschafft und handelt</span><span class="code">AGT-01</span></div>
+  <div class="body">
+    <div class="cat">Aufgaben selbstständig erledigen</div>
+    <h2>Mehrstufige Aufgaben erledigen</h2>
+    <p>Die KI zerlegt ein Ziel in einzelne Schritte und arbeitet sie nacheinander ab, prüft Zwischenergebnisse und passt ihr Vorgehen an. Fachbegriff: KI-Agent.</p>
+  </div>
+  <div class="meta">
+    <div><span class="k">Aufwand</span><span class="dots"><i class="on"></i><i class="on"></i><i class=""></i></span><span class="v">Anpassung nötig</span></div>
+    <div><span class="k">Daten</span><span class="dots"><i class="on"></i><i class=""></i><i class=""></i></span><span class="v">Keine eigenen</span></div>
+    <div><span class="k">KI-Typ</span><span class="typ generativ">Generativ</span></div>
+  </div>
+  <div class="foot"><span>AI Agents &amp; Automation</span><span>87/93</span></div>
+</div>
+<div class="card front" style="--c:#116329">
+  <div class="band"><span>KI erschafft und handelt</span><span class="code">AGT-02</span></div>
+  <div class="body">
+    <div class="cat">Aufgaben selbstständig erledigen</div>
+    <h2>Software bedienen</h2>
+    <p>Die KI bedient Programme, Websites oder Formulare so, wie ein Mensch es tun würde, also klicken, tippen und navigieren, auch in Systemen ohne Schnittstelle.</p>
+  </div>
+  <div class="meta">
+    <div><span class="k">Aufwand</span><span class="dots"><i class="on"></i><i class="on"></i><i class=""></i></span><span class="v">Anpassung nötig</span></div>
+    <div><span class="k">Daten</span><span class="dots"><i class="on"></i><i class=""></i><i class=""></i></span><span class="v">Keine eigenen</span></div>
+    <div><span class="k">KI-Typ</span><span class="typ generativ">Generativ</span></div>
+  </div>
+  <div class="foot"><span>AI Agents &amp; Automation</span><span>88/93</span></div>
+</div>
+<div class="card front" style="--c:#116329">
+  <div class="band"><span>KI erschafft und handelt</span><span class="code">AGT-03</span></div>
+  <div class="body">
+    <div class="cat">Aufgaben selbstständig erledigen</div>
+    <h2>Werkzeuge und Systeme verknüpfen</h2>
+    <p>Die KI ruft selbstständig andere Systeme auf, etwa Kalender, CRM oder Datenbanken, und kombiniert deren Ergebnisse, um eine Aufgabe zu lösen.</p>
+  </div>
+  <div class="meta">
+    <div><span class="k">Aufwand</span><span class="dots"><i class="on"></i><i class="on"></i><i class=""></i></span><span class="v">Anpassung nötig</span></div>
+    <div><span class="k">Daten</span><span class="dots"><i class="on"></i><i class="on"></i><i class=""></i></span><span class="v">Eigene Dokumente</span></div>
+    <div><span class="k">KI-Typ</span><span class="typ generativ">Generativ</span></div>
+  </div>
+  <div class="foot"><span>AI Agents &amp; Automation</span><span>89/93</span></div>
+</div>
+<div class="card front" style="--c:#116329">
+  <div class="band"><span>KI erschafft und handelt</span><span class="code">AGT-04</span></div>
+  <div class="body">
+    <div class="cat">Aufgaben selbstständig erledigen</div>
+    <h2>Vorgänge vorab bearbeiten</h2>
+    <p>Die KI bereitet Fälle so vor, dass ein Mensch nur noch entscheiden muss: Sie sammelt Informationen, prüft Regeln und schlägt ein Ergebnis vor.</p>
+  </div>
+  <div class="meta">
+    <div><span class="k">Aufwand</span><span class="dots"><i class="on"></i><i class="on"></i><i class="on"></i></span><span class="v">KI-Projekt</span></div>
+    <div><span class="k">Daten</span><span class="dots"><i class="on"></i><i class="on"></i><i class=""></i></span><span class="v">Eigene Dokumente</span></div>
+    <div><span class="k">KI-Typ</span><span class="typ generativ">Generativ</span></div>
+  </div>
+  <div class="foot"><span>AI Agents &amp; Automation</span><span>90/93</span></div>
+</div></section>
+<section class="sheet backs">
+<div class="card back" style="--c:#bf3989">
+  <div class="band"><span>Anwendungsfälle</span><span class="code">MED-05</span></div>
+  <div class="body">
+    <h3>Musik und Klänge erzeugen</h3>
+    <ol><li><b>Videoproduktion</b><span>Jedes Video erhält lizenzfreie Musik in passender Länge.</span></li><li><b>Markenklang</b><span>Für eine Marke entstehen Varianten eines akustischen Logos.</span></li><li><b>Wartemusik</b><span>Die Hotline erhält eine eigene, zur Marke passende Warteschleife.</span></li></ol>
+    <div class="refs"><div class="lbl">Ethik-Check</div><div><b>TRA-1</b> Unerkannte KI</div></div>
+  </div>
+  <div class="foot"><span>Bilder, Audio und Video erzeugen</span><span>KI-Fähigkeitskarten</span></div>
+</div>
+<div class="card back" style="--c:#bf3989">
+  <div class="band"><span>Anwendungsfälle</span><span class="code">MED-04</span></div>
+  <div class="body">
+    <h3>Videos erzeugen</h3>
+    <ol><li><b>Produktvideos</b><span>Aus Produktbildern entstehen kurze Clips für soziale Medien.</span></li><li><b>Interne Kommunikation</b><span>Die Geschäftsleitung verschickt Updates als Video in mehreren Sprachen.</span></li><li><b>Storyboards</b><span>Werbespots werden als bewegter Entwurf getestet, bevor gedreht wird.</span></li></ol>
+    <div class="refs"><div class="lbl">Ethik-Check</div><div><b>GES-3</b> Manipulation und Fehlinformation</div><div><b>TRA-1</b> Unerkannte KI</div></div>
+  </div>
+  <div class="foot"><span>Bilder, Audio und Video erzeugen</span><span>KI-Fähigkeitskarten</span></div>
+</div>
+<div class="card back" style="--c:#bf3989">
+  <div class="band"><span>Anwendungsfälle</span><span class="code">MED-03</span></div>
+  <div class="body">
+    <h3>Stimmen und Sprache erzeugen</h3>
+    <ol><li><b>Schulungsvideos</b><span>Erklärvideos werden ohne Tonstudio vertont und leicht aktualisiert.</span></li><li><b>Telefonansagen</b><span>Ansagen sind schnell geändert, wenn sich Öffnungszeiten ändern.</span></li><li><b>Barrierefreiheit</b><span>Artikel und Dokumente stehen auch als Audioversion bereit.</span></li></ol>
+    <div class="refs"><div class="lbl">Ethik-Check</div><div><b>GES-3</b> Manipulation und Fehlinformation</div><div><b>TRA-1</b> Unerkannte KI</div></div>
+  </div>
+  <div class="foot"><span>Bilder, Audio und Video erzeugen</span><span>KI-Fähigkeitskarten</span></div>
+</div>
+<div class="card back" style="--c:#116329">
+  <div class="band"><span>Anwendungsfälle</span><span class="code">AGT-01</span></div>
+  <div class="body">
+    <h3>Mehrstufige Aufgaben erledigen</h3>
+    <ol><li><b>Marktrecherche</b><span>Der Agent sammelt Informationen zu zehn Wettbewerbern und erstellt eine Vergleichstabelle.</span></li><li><b>Reiseplanung</b><span>Flug, Hotel und Termine werden passend zur Reiserichtlinie vorgeschlagen.</span></li><li><b>Angebotsvergleich</b><span>Der Agent holt Angebote ein, vergleicht sie und bereitet eine Entscheidung vor.</span></li></ol>
+    <div class="refs"><div class="lbl">Ethik-Check</div><div><b>KON-3</b> Zu viel Autonomie</div><div><b>DAT-3</b> Manipulation der KI</div></div>
+  </div>
+  <div class="foot"><span>Aufgaben selbstständig erledigen</span><span>KI-Fähigkeitskarten</span></div>
+</div>
+<div class="card back" style="--c:#bf3989">
+  <div class="band"><span>Anwendungsfälle</span><span class="code">MED-07</span></div>
+  <div class="body">
+    <h3>3D-Modelle und Varianten erzeugen</h3>
+    <ol><li><b>Leichtbau</b><span>Bauteile werden mit weniger Material bei gleicher Stabilität entworfen.</span></li><li><b>Produktvisualisierung</b><span>Kunden sehen Produktvarianten in 3D, bevor sie gefertigt werden.</span></li><li><b>Architektur</b><span>Erste Gebäudeentwürfe entstehen aus Grundstück und Vorgaben.</span></li></ol>
+    <div class="refs"><div class="lbl">Ethik-Check</div><div><b>ZUV-3</b> Unbekannte Grenzfälle</div></div>
+  </div>
+  <div class="foot"><span>Bilder, Audio und Video erzeugen</span><span>KI-Fähigkeitskarten</span></div>
+</div>
+<div class="card back" style="--c:#bf3989">
+  <div class="band"><span>Anwendungsfälle</span><span class="code">MED-06</span></div>
+  <div class="body">
+    <h3>Designs und Layouts vorschlagen</h3>
+    <ol><li><b>Präsentationen</b><span>Aus einer Gliederung entsteht ein gestaltetes Foliendeck im Firmendesign.</span></li><li><b>App-Entwürfe</b><span>Das Produktteam testet mehrere Bildschirmentwürfe mit Nutzern.</span></li><li><b>Werbemittel</b><span>Ein Plakatentwurf wird automatisch in viele Formate übertragen.</span></li></ol>
+    
+  </div>
+  <div class="foot"><span>Bilder, Audio und Video erzeugen</span><span>KI-Fähigkeitskarten</span></div>
+</div>
+<div class="card back" style="--c:#116329">
+  <div class="band"><span>Anwendungsfälle</span><span class="code">AGT-04</span></div>
+  <div class="body">
+    <h3>Vorgänge vorab bearbeiten</h3>
+    <ol><li><b>Schadenregulierung</b><span>Einfache Schäden sind fertig vorbereitet, die Sachbearbeiterin gibt nur frei.</span></li><li><b>Reisekostenabrechnung</b><span>Belege werden geprüft, zugeordnet und zur Freigabe vorgelegt.</span></li><li><b>Bewerbermanagement</b><span>Unterlagen werden vollständig aufbereitet, die Auswahl trifft das Team.</span></li></ol>
+    <div class="refs"><div class="lbl">Ethik-Check</div><div><b>KON-1</b> Blindes Vertrauen in die KI</div><div><b>KON-2</b> Unklare Verantwortung</div></div>
+  </div>
+  <div class="foot"><span>Aufgaben selbstständig erledigen</span><span>KI-Fähigkeitskarten</span></div>
+</div>
+<div class="card back" style="--c:#116329">
+  <div class="band"><span>Anwendungsfälle</span><span class="code">AGT-03</span></div>
+  <div class="body">
+    <h3>Werkzeuge und Systeme verknüpfen</h3>
+    <ol><li><b>Terminkoordination</b><span>Freie Zeiten mehrerer Personen werden gefunden und Einladungen verschickt.</span></li><li><b>Kundenanfragen</b><span>Der Assistent prüft Bestellstatus, Lager und Versand in einem Schritt.</span></li><li><b>Reporting</b><span>Zahlen aus mehreren Systemen werden zu einem Bericht zusammengeführt.</span></li></ol>
+    <div class="refs"><div class="lbl">Ethik-Check</div><div><b>KON-3</b> Zu viel Autonomie</div><div><b>DAT-2</b> Daten verlassen das Unternehmen</div></div>
+  </div>
+  <div class="foot"><span>Aufgaben selbstständig erledigen</span><span>KI-Fähigkeitskarten</span></div>
+</div>
+<div class="card back" style="--c:#116329">
+  <div class="band"><span>Anwendungsfälle</span><span class="code">AGT-02</span></div>
+  <div class="body">
+    <h3>Software bedienen</h3>
+    <ol><li><b>Altsysteme</b><span>Daten werden zwischen Systemen übertragen, die nicht miteinander verbunden sind.</span></li><li><b>Behördenportale</b><span>Wiederkehrende Meldungen werden automatisch eingetragen.</span></li><li><b>Softwaretests</b><span>Neue Versionen werden wie von echten Nutzern durchgeklickt.</span></li></ol>
+    <div class="refs"><div class="lbl">Ethik-Check</div><div><b>KON-3</b> Zu viel Autonomie</div><div><b>DAT-3</b> Manipulation der KI</div></div>
+  </div>
+  <div class="foot"><span>Aufgaben selbstständig erledigen</span><span>KI-Fähigkeitskarten</span></div>
+</div></section>
+<section class="sheet">
+<div class="card front" style="--c:#116329">
+  <div class="band"><span>KI erschafft und handelt</span><span class="code">AGT-05</span></div>
+  <div class="body">
+    <div class="cat">Aufgaben selbstständig erledigen</div>
+    <h2>Mehrere KI-Helfer zusammenarbeiten lassen</h2>
+    <p>Mehrere spezialisierte KI-Agenten teilen sich eine Aufgabe, etwa einer recherchiert, einer schreibt und einer prüft, und stimmen sich untereinander ab.</p>
+  </div>
+  <div class="meta">
+    <div><span class="k">Aufwand</span><span class="dots"><i class="on"></i><i class="on"></i><i class="on"></i></span><span class="v">KI-Projekt</span></div>
+    <div><span class="k">Daten</span><span class="dots"><i class="on"></i><i class="on"></i><i class=""></i></span><span class="v">Eigene Dokumente</span></div>
+    <div><span class="k">KI-Typ</span><span class="typ generativ">Generativ</span></div>
+  </div>
+  <div class="foot"><span>AI Agents &amp; Automation</span><span>91/93</span></div>
+</div>
+<div class="card front" style="--c:#116329">
+  <div class="band"><span>KI erschafft und handelt</span><span class="code">AGT-06</span></div>
+  <div class="body">
+    <div class="cat">Aufgaben selbstständig erledigen</div>
+    <h2>Persönlich assistieren</h2>
+    <p>Die KI unterstützt eine einzelne Person im Arbeitsalltag, behält Aufgaben, E-Mails und Termine im Blick und erinnert an Wichtiges.</p>
+  </div>
+  <div class="meta">
+    <div><span class="k">Aufwand</span><span class="dots"><i class="on"></i><i class=""></i><i class=""></i></span><span class="v">Sofort nutzbar</span></div>
+    <div><span class="k">Daten</span><span class="dots"><i class="on"></i><i class="on"></i><i class=""></i></span><span class="v">Eigene Dokumente</span></div>
+    <div><span class="k">KI-Typ</span><span class="typ generativ">Generativ</span></div>
+  </div>
+  <div class="foot"><span>AI Agents &amp; Automation</span><span>92/93</span></div>
+</div>
+<div class="card front" style="--c:#116329">
+  <div class="band"><span>KI erschafft und handelt</span><span class="code">AGT-07</span></div>
+  <div class="body">
+    <div class="cat">Aufgaben selbstständig erledigen</div>
+    <h2>Physische Abläufe steuern</h2>
+    <p>Die KI steuert Maschinen, Roboter oder Fahrzeuge in der realen Welt und reagiert dabei auf das, was ihre Sensoren wahrnehmen.</p>
+  </div>
+  <div class="meta">
+    <div><span class="k">Aufwand</span><span class="dots"><i class="on"></i><i class="on"></i><i class="on"></i></span><span class="v">KI-Projekt</span></div>
+    <div><span class="k">Daten</span><span class="dots"><i class="on"></i><i class="on"></i><i class="on"></i></span><span class="v">Große Bestände</span></div>
+    <div><span class="k">KI-Typ</span><span class="typ analytisch">Analytisch</span></div>
+  </div>
+  <div class="foot"><span>AI Agents &amp; Automation</span><span>93/93</span></div>
+</div><div class="card empty"></div><div class="card empty"></div><div class="card empty"></div><div class="card empty"></div><div class="card empty"></div><div class="card empty"></div></section>
+<section class="sheet backs">
+<div class="card back" style="--c:#116329">
+  <div class="band"><span>Anwendungsfälle</span><span class="code">AGT-07</span></div>
+  <div class="body">
+    <h3>Physische Abläufe steuern</h3>
+    <ol><li><b>Intralogistik</b><span>Fahrerlose Transportsysteme bringen Material selbstständig an die Linie.</span></li><li><b>Kommissionierung</b><span>Roboter greifen unterschiedliche Artikel aus Behältern.</span></li><li><b>Landwirtschaft</b><span>Maschinen erkennen Unkraut und behandeln nur die betroffenen Stellen.</span></li></ol>
+    <div class="refs"><div class="lbl">Ethik-Check</div><div><b>ZUV-3</b> Unbekannte Grenzfälle</div><div><b>KON-3</b> Zu viel Autonomie</div></div>
+  </div>
+  <div class="foot"><span>Aufgaben selbstständig erledigen</span><span>KI-Fähigkeitskarten</span></div>
+</div>
+<div class="card back" style="--c:#116329">
+  <div class="band"><span>Anwendungsfälle</span><span class="code">AGT-06</span></div>
+  <div class="body">
+    <h3>Persönlich assistieren</h3>
+    <ol><li><b>Tagesbriefing</b><span>Jeden Morgen gibt es eine Übersicht über Termine, offene Punkte und wichtige Mails.</span></li><li><b>Besprechungsvorbereitung</b><span>Vor jedem Kundentermin liegen die relevanten Infos bereit.</span></li><li><b>Nachfassen</b><span>Die KI erinnert an zugesagte Rückmeldungen und schlägt Texte dafür vor.</span></li></ol>
+    <div class="refs"><div class="lbl">Ethik-Check</div><div><b>DAT-2</b> Daten verlassen das Unternehmen</div></div>
+  </div>
+  <div class="foot"><span>Aufgaben selbstständig erledigen</span><span>KI-Fähigkeitskarten</span></div>
+</div>
+<div class="card back" style="--c:#116329">
+  <div class="band"><span>Anwendungsfälle</span><span class="code">AGT-05</span></div>
+  <div class="body">
+    <h3>Mehrere KI-Helfer zusammenarbeiten lassen</h3>
+    <ol><li><b>Content-Produktion</b><span>Recherche, Entwurf und Faktencheck laufen als abgestimmte Kette.</span></li><li><b>Softwareentwicklung</b><span>Ein Agent schreibt Code, ein anderer testet und meldet Fehler zurück.</span></li><li><b>Ausschreibungen</b><span>Agenten bearbeiten technische, rechtliche und kaufmännische Teile parallel.</span></li></ol>
+    <div class="refs"><div class="lbl">Ethik-Check</div><div><b>KON-3</b> Zu viel Autonomie</div><div><b>KON-2</b> Unklare Verantwortung</div></div>
+  </div>
+  <div class="foot"><span>Aufgaben selbstständig erledigen</span><span>KI-Fähigkeitskarten</span></div>
+</div><div class="card empty"></div><div class="card empty"></div><div class="card empty"></div><div class="card empty"></div><div class="card empty"></div><div class="card empty"></div></section>
+</body></html>
