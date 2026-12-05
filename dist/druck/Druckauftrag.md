@@ -1,68 +1,57 @@
-# Druckauftrag: KI-Fähigkeitskarten, Ethik-Karten und Workshop-Canvas
+# Druckauftrag: Ansatzpunkt KI
 
-Alle Dateien sind druckfertige PDFs mit Beschnittzugabe, in CMYK und mit Schriften in Pfaden.
+> Automatisch erzeugt mit `node scripts/build.mjs --druck`. Stand der Inhalte: 12/2026.
 
-## 1. KI-Fähigkeitskarten
+Ein Kartenformat, zwei Kartendateien, zwei Arbeitsbögen. Alle Karten haben das Endformat **A6 hoch, 105 × 148 mm**.
 
-| | |
-|---|---|
-| Datei | `ki-faehigkeitskarten_druck.pdf` |
-| Anzahl Karten | 93 (verschiedene Motive) |
-| Seiten | 186; Reihenfolge: Seite 1 = Vorderseite Karte 1, Seite 2 = Rückseite Karte 1, Seite 3 = Vorderseite Karte 2, usw. |
-| Endformat | 63 × 88 mm (Spielkartenformat, Poker-Größe) |
-| Datenformat | 69 × 94 mm (3 mm Beschnitt rundum), TrimBox und BleedBox sind gesetzt |
-| Druck | 4/4-farbig (beidseitig farbig) |
+## 1. Karten für die Druckerei (Einzelseiten mit Beschnitt)
 
-## 2. Ethik-Karten
+| Datei | Inhalt | Seiten |
+|---|---|---|
+| `ki-faehigkeitskarten_A6_druck.pdf` | 108 Karten: 18 Orientierungskarten und 90 Fähigkeitskarten | 216 |
+| `ethik-karten_A6_druck.pdf` | 33 Karten: 1 Ablaufkarte, 2 Vorab-Karten, 6 Dimensionskarten, 24 Detailkarten | 66 |
 
-| | |
-|---|---|
-| Datei | `ethik-karten_druck.pdf` |
-| Anzahl Karten | 31 (1 Ablaufkarte, 6 Dimensionskarten, 24 Detailkarten) |
-| Seiten | 62; gleiche Reihenfolge wie oben (Vorderseite, Rückseite im Wechsel) |
-| Format, Druck | wie oben: 63 × 88 mm Endformat, 69 × 94 mm Datenformat, 4/4-farbig |
+- Reihenfolge: Seite 1 = Vorderseite Karte 1, Seite 2 = Rückseite Karte 1, Seite 3 = Vorderseite Karte 2 und so weiter. Kein Spiegeln nötig.
+- Endformat 105 × 148 mm, Datenformat 111 × 154 mm (3 mm Beschnitt rundum). TrimBox und BleedBox sind gesetzt.
+- Druck 4/4-farbig. Jede Karte ist ein eigenes Motiv: zusammen 141 Sorten.
+- Bei Online-Druckereien läuft das meist als „Postkarte A6“ oder „Karteikarte“ mit vielen Sorten.
 
-Die beiden Decks können als zwei getrennte Kartenspiele oder als ein Spiel mit 124 Karten produziert werden.
+## 2. Karten für den Copyshop (A3-Bögen mit Schnittmarken)
 
-## 3. Workshop-Canvas
+| Datei | Inhalt | Bögen |
+|---|---|---|
+| `ki-faehigkeitskarten_A6_A3-boegen_copyshop.pdf` | 4 Karten je Bogen A3 hochkant, Vorder- und Rückseite im Wechsel | 27 |
+| `ethik-karten_A6_A3-boegen_copyshop.pdf` | wie oben | 9 |
 
-| | |
-|---|---|
-| Datei | `workshop-canvas_A3_druck.pdf` |
-| Endformat | A3 quer, 420 × 297 mm |
-| Datenformat | 426 × 303 mm (3 mm Beschnitt) |
-| Druck | 4/0-farbig (einseitig) |
-| Hinweis | Reine Vektordatei, lässt sich verlustfrei auf A2 oder A1 vergrößern. |
+A3, beidseitig, **Wenden an der langen Kante**, Skalierung 100 %, Karton 300 bis 350 g/m² matt. An den Schnittmarken schneiden. Zwischen zwei Karten liegen 6 mm Beschnitt, die wegfallen.
 
-## Variante A6 (größere Karten, Ordner `A6/`)
+## 3. Arbeitsbögen
 
-Gleiche Inhalte, größere Schrift. Endformat **A6, 105 × 148 mm**.
+| Datei | Inhalt | Format |
+|---|---|---|
+| `prozessbogen_A3_druck.pdf` | Prozessbogen, vier Schritte je Bogen | A3 quer, 420 × 297 mm, ohne Beschnitt (weißer Rand) |
+| `steckbrief_A3_druck.pdf` | Übergabe-Steckbrief | A3 quer, 420 × 297 mm, ohne Beschnitt (weißer Rand) |
 
-| Datei | Inhalt |
-|---|---|
-| `A6/ki-faehigkeitskarten_A6_druck.pdf` | 93 Karten, 186 Seiten (Vorder-/Rückseite im Wechsel), Datenformat 111 × 154 mm (3 mm Beschnitt) |
-| `A6/ethik-karten_A6_druck.pdf` | 31 Karten, 62 Seiten, gleiches Format |
-| `A6/ki-faehigkeitskarten_A6_A3-boegen_copyshop.pdf` | Für Copyshop: A3 hochkant, 4 Karten pro Bogen mit Beschnitt und Schnittmarken, 24 Bögen |
-| `A6/ethik-karten_A6_A3-boegen_copyshop.pdf` | Für Copyshop: 8 Bögen A3 |
-
-Copyshop-Bögen: A3, beidseitig, **Wenden an der langen Kante**, Skalierung 100 %, auf 300–350 g matt. An den Schnittmarken schneiden (zwischen zwei Karten liegen 6 mm Beschnitt, die wegfallen).
-
-Bei Online-Druckereien läuft A6 auf dickem Karton meist als „Postkarte“ (z. B. 300–350 g, matt, optional cellophaniert und mit runden Ecken). Wichtig: Jede Karte ist ein eigenes Motiv (93 bzw. 31 Sorten).
+Druck 4/0-farbig auf 120 bis 170 g/m² Papier matt, gut beschreibbar. Je Team zwei Prozessbögen und ein Steckbrief.
 
 ## Technische Angaben
 
-- Farbraum: CMYK. Die Umrechnung aus RGB erfolgte mit einer Standardkonvertierung ohne eingebettetes Profil (z. B. kein FOGRA39). Bitte mit dem eigenen Profil prüfen; kräftiges Blau und Violett können gedämpfter wirken als am Bildschirm. Ein Proof vor dem Auflagendruck ist erwünscht.
+- Farbraum: CMYK.
+- Schwarz: Text, Linien und graue Flächen sind reines Schwarz (nur K), kein Vierfarb-Schwarz.
+- Kein PDF/X und kein eingebettetes Ausgabeprofil. Die Umrechnung nach CMYK erfolgte mit der Standardumrechnung von Ghostscript. Bitte mit dem Hausprofil prüfen; kräftiges Blau und Violett können gedämpfter wirken als am Bildschirm.
 - Schriften: in Pfade umgewandelt, keine Schriftdateien nötig.
 - Bilder: keine, alle Inhalte sind Vektoren.
-- Sicherheitsabstand: Texte liegen mindestens 3 mm innerhalb des Endformats.
-- Vorder- und Rückseiten sind seitengleich angelegt (Einzelseiten, kein Spiegeln nötig).
+- Sicherheitsabstand: Texte liegen mindestens 5 mm innerhalb des Endformats.
+
+## Vor dem Auflagendruck
+
+- Preflight der Dateien in der Druckerei.
+- Ein Probedruck (Proof oder Andruck) von mindestens einem Bogen je Datei, um Farben, Ampelfarben und Lesbarkeit zu prüfen.
 
 ## Empfehlungen zur Ausführung (bitte Angebot dazu)
 
-- Karton: 300–350 g/m² Spielkarten- oder Bilderdruckkarton, matt
-- Veredelung: beidseitig matt cellophaniert oder lackiert (Karten werden in Workshops oft angefasst)
+- Karton: 300 bis 350 g/m², matt, beidseitig matt cellophaniert oder lackiert (die Karten werden oft angefasst und mit Folienstift markiert)
 - Ecken: abgerundet, Radius ca. 3 mm
-- Verpackung: je Deck eine Faltschachtel oder Banderole (Druckdaten dafür sind noch nicht enthalten)
-- Canvas: 120–170 g/m² Papier matt, oder als beschreibbares Plakat
+- Verpackung: Schachtel oder Banderole (Druckdaten dafür sind nicht enthalten)
 
 Offen und vom Auftraggeber festzulegen: Auflage, Verpackung, Liefertermin.

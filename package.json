@@ -1,14 +1,14 @@
 {
-  "name": "ai-design-sprint-karten",
+  "name": "ansatzpunkt-ki",
   "private": true,
   "type": "module",
-  "description": "KI-Fähigkeitskarten und Ethik-Karten für den AI Design Sprint",
+  "description": "Ansatzpunkt KI: Fähigkeitskarten, Ethik-Karten, Arbeitsbögen und Leitfaden für Workshops",
   "scripts": {
     "build": "node scripts/build.mjs",
     "check": "node scripts/build.mjs --check",
     "pdf": "node scripts/build.mjs --pdf",
     "druck": "node scripts/build.mjs --druck",
-    "mpc": "node scripts/build.mjs --mpc"
+    "online": "node scripts/build.mjs --online"
   },
   "devDependencies": {
     "playwright": "^1.47.0"

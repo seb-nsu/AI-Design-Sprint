@@ -1,2 +1,4 @@
 node_modules/
-dist/druck/makeplayingcards-4x6/
+# Einzelbilder für Online-Whiteboards, erzeugt mit: node scripts/build.mjs --online
+dist/online/karten/
+dist/online/boegen/

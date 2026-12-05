@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="de"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ansatzpunkt KI: Übergabe-Steckbrief</title>
+<style>
+@page { size: A3 landscape; margin: 0; }
+* { box-sizing: border-box; }
+html { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+body { margin: 0; font-family: "Inter", "Segoe UI", Helvetica, Arial, sans-serif; color: #000; background: #e8e8e8; }
+.nb { white-space: nowrap; }
+.bogen { width: 420mm; height: 297mm; background: #fff; margin: 0 auto; padding: 12mm 14mm 9mm; display: flex; flex-direction: column; gap: 3.6mm; overflow: hidden;
+  --gruen: #1a8f3c; --gelb: #f5b301; --rot: #d92d20; }
+header { display: flex; align-items: flex-end; gap: 8mm; }
+header h1 { font-size: 20pt; margin: 0; white-space: nowrap; }
+header h1 small { font-size: 9pt; font-weight: 600; color: #555; display: block; letter-spacing: .04em; text-transform: uppercase; margin-bottom: 1mm; }
+.f { flex: 1; border-bottom: 0.3mm solid #888; font-size: 7.5pt; color: #555; padding-bottom: 6.5mm; }
+.f.s { flex: .45; } .f.xs { flex: .28; }
+.lead { display: flex; gap: 8mm; }
+.box { border: 0.35mm solid #bbb; border-radius: 2.5mm; padding: 3mm 3.6mm; display: flex; flex-direction: column; overflow: hidden; }
+.bh { font-size: 11pt; font-weight: 700; display: flex; align-items: center; gap: 2.2mm; margin-bottom: 1mm; }
+.n { width: 6mm; height: 6mm; border-radius: 50%; background: #000; color: #fff; font-size: 8pt; display: inline-flex; align-items: center; justify-content: center; flex: none; }
+.hint { font-size: 7.6pt; color: #555; line-height: 1.4; }
+.sub { font-size: 7pt; font-weight: 700; text-transform: uppercase; letter-spacing: .04em; color: #555; margin: 2.4mm 0 1mm; }
+.cb { display: inline-flex; align-items: center; gap: 1.4mm; font-size: 8pt; margin-right: 3mm; white-space: nowrap; }
+.cb i { width: 3.4mm; height: 3.4mm; border: 0.35mm solid #555; border-radius: .6mm; flex: none; }
+.scale { display: flex; flex-direction: column; gap: 1mm; } .scale .cb { margin: 0; white-space: normal; }
+.rows { flex: 1; display: grid; font-size: 7pt; color: #555; margin-top: 2mm; min-height: 0; }
+.rows span { border-bottom: 0.3mm solid #ccc; padding: 0 0 .6mm; display: flex; align-items: flex-end; }
+.mt { margin-top: auto; }
+.kz { display: inline-block; width: 19mm; height: 7.5mm; border: 0.35mm solid #555; border-radius: 1mm; margin-right: 2mm; }
+.lamp { font-size: 7pt; font-weight: 700; display: inline-flex; align-items: center; gap: 1mm; margin-left: 2.4mm; }
+.lamp i { width: 4.2mm; height: 4.2mm; border-radius: 50%; border: 0.3mm solid #000; flex: none; }
+.g i { background: var(--gruen); } .y i { background: var(--gelb); } .r i { background: var(--rot); }
+.foot { font-size: 6.8pt; color: #666; display: flex; justify-content: space-between; gap: 6mm; }
+@media print { body { background: none; } }
+/* Prozessbogen */
+.pt { flex: 1; display: grid; grid-template-columns: 37mm repeat(4, 1fr); grid-template-rows: 9mm 50fr 30fr 15fr 42fr 13fr 14fr 25fr;
+  border: 0.35mm solid #888; border-radius: 2.5mm; overflow: hidden; }
+.pt > div { border-right: 0.3mm solid #bbb; border-bottom: 0.3mm solid #bbb; padding: 2mm 2.6mm; }
+.pt > div:nth-child(5n) { border-right: 0; }
+.pt > div:nth-last-child(-n+5) { border-bottom: 0; }
+.pt .rh { background: #f1f1f1; display: flex; flex-direction: column; gap: .8mm; }
+.pt .rh b { font-size: 9.4pt; } .pt .rh span { font-size: 6.9pt; color: #555; line-height: 1.35; }
+.pt .ch { background: #000; color: #fff; font-size: 9pt; font-weight: 700; display: flex; align-items: center; gap: 2mm; padding-top: 0; padding-bottom: 0; }
+.pt .ch u { display: inline-block; width: 12mm; border-bottom: 0.3mm solid #fff; height: 4.6mm; text-decoration: none; }
+.pt .ch.first { background: #000; }
+.pt .mid { display: flex; align-items: center; flex-wrap: wrap; gap: 1mm 0; }
+/* Steckbrief */
+.grid { flex: 1; display: grid; gap: 3.6mm; grid-template-columns: 1fr 1fr 1fr 1fr; grid-template-rows: .8fr 1.12fr .95fr; min-height: 0; }
+.span2 { grid-column: span 2; }
+.sentence { margin-top: auto; font-size: 11pt; line-height: 2.5; display: grid; grid-template-columns: auto 1fr; column-gap: 3mm; align-items: end; }
+.sentence u { border-bottom: 0.3mm solid #888; height: 9mm; text-decoration: none; }
+.calc { display: flex; align-items: flex-end; gap: 1.6mm; font-size: 7pt; color: #555; margin-top: 1mm; }
+.calc div { flex: 1; border-bottom: 0.3mm solid #888; padding-bottom: 6mm; line-height: 1.25; }
+.calc div.res { flex: 1.2; border: 0.35mm solid #000; border-radius: 1mm; padding: 1mm 1.4mm 6mm; color: #000; font-weight: 600; }
+.calc b { font-size: 10pt; color: #000; padding-bottom: 1.5mm; }
+.amp { display: grid; grid-template-columns: auto auto 1fr auto; gap: 2.3mm 2.5mm; align-items: center; margin-top: 1.6mm; }
+.amp .d { font-size: 8pt; font-weight: 700; }
+.amp .dn { font-size: 7.4pt; }
+.amp .ln { border-bottom: 0.3mm solid #ccc; align-self: end; height: 4mm; font-size: 6.2pt; color: #888; }
+.amp .l { white-space: nowrap; }
+.amp .sep { grid-column: 1 / -1; border-top: 0.3mm solid #ccc; height: 0; }
+.matrix { flex: 1; margin-top: 3mm; display: grid; grid-template-columns: 5mm 1fr 1fr; grid-template-rows: 1fr 1fr 5mm; gap: 1mm; min-height: 0; font-size: 6.9pt; color: #555; }
+.matrix .q { border: 0.3mm solid #ccc; border-radius: 1mm; padding: 1.6mm 2mm; font-size: 7.4pt; }
+.matrix .q b { color: #000; display: block; font-size: 8.6pt; }
+.matrix .ya { writing-mode: vertical-rl; transform: rotate(180deg); text-align: center; grid-row: 1 / 3; font-weight: 700; color: #000; }
+.matrix .xa { grid-column: 2 / 4; text-align: center; font-weight: 700; color: #000; }
+.q.best { background: #e6f4ea; }
+.lines { flex: 1; display: flex; flex-direction: column; justify-content: space-evenly; margin-top: 1mm; }
+.lines span { border-bottom: 0.3mm solid #ccc; font-size: 7pt; color: #555; padding-bottom: 5mm; }
+</style></head>
+<body>
+<section class="bogen">
+<header><h1><small>Ansatzpunkt KI</small>Übergabe-Steckbrief</h1><div class="f">Name der Idee</div><div class="f s">Team</div><div class="f s">Datum</div></header>
+<div class="grid">
+<div class="box span2"><div class="bh"><span class="n">1</span>Die Idee in einem Satz</div><div class="hint">So, dass sie jemand ohne Vorwissen versteht. Kürzel der genutzten Fähigkeitskarten dazuschreiben.</div><div class="sentence"><span>Für</span><u></u><span>nutzen wir</span><u></u><span>damit</span><u></u></div><div class="sub">Kartenkürzel</div><div><span class="kz"></span><span class="kz"></span><span class="kz"></span><span class="kz"></span></div></div>
+<div class="box "><div class="bh"><span class="n">2</span>Nutzen und Kosten</div><div class="hint">Grob überschlagen reicht. Woran messen wir den Erfolg?</div><div class="sub">Rechenzeile</div><div class="calc"><div>Fälle pro Monat</div><b>×</b><div>Minuten je Fall</div><b>×</b><div>Anteil, den die KI spart</div><b>=</b><div class="res">Minuten pro Monat</div></div>
+  <div class="sub">Kosten</div><div class="calc"><div>einmalig</div><div>laufend pro Monat</div></div><div class="sub">Kennzahl und Zielwert</div></div>
+<div class="box "><div class="bh"><span class="n">3</span>Machbarkeit</div><div class="hint">Einstufung von den Karten übernehmen und an eure Lage anpassen.</div><div class="sub">Aufwand</div><div class="scale"><label class="cb"><i></i><span>Sofort nutzbar</span></label><label class="cb"><i></i><span>Anpassung nötig</span></label><label class="cb"><i></i><span>Eigenes <span class="nb">KI-Projekt</span></span></label></div><div class="sub">Daten</div><div class="scale"><label class="cb"><i></i><span>Keine eigenen Daten nötig</span></label><label class="cb"><i></i><span>Eigene Beispiele</span></label><label class="cb"><i></i><span>Große Bestände aus der Vergangenheit oder Sensordaten</span></label></div><div class="sub">Welche Daten haben wir? Welche fehlen?</div></div>
+<div class="box "><div class="bh"><span class="n">4</span>Menschen und Rollen</div><div class="hint">Wer ist beteiligt, wer betroffen? Wer saß heute nicht am Tisch?</div><div class="sub">Höchste Stufe im künftigen Ablauf</div><div><label class="cb"><i></i><span>Mensch</span></label><label class="cb"><i></i><span>KI nach Freigabe</span></label><label class="cb"><i></i><span>KI selbstständig</span></label></div><div class="sub">Was bleibt beim Menschen?</div><div class="lines"><span></span><span></span></div><div class="sub">Wer verantwortet die Lösung?</div><div class="lines" style="flex:.5"><span></span></div></div>
+<div class="box span2"><div class="bh"><span class="n">5</span>Ethik-Check</div><div class="hint">Erst die beiden Vorab-Karten, dann jede Dimension bewerten. Bei Gelb oder Rot die Detailkarten ziehen und Maßnahmen in Feld 6 festhalten.</div><div class="amp">
+  <span class="d">V-1</span><span class="dn">Verbotene Praktiken</span><span class="ln"></span><span class="l"><label class="cb"><i></i><span>trifft nicht zu</span></label><label class="cb"><i></i><span>trifft zu: Stopp</span></label></span>
+  <span class="d">V-2</span><span class="dn">Urheberrecht und Nutzungsrechte</span><span class="ln"></span><span class="l"><label class="cb"><i></i><span>geklärt</span></label><label class="cb"><i></i><span>offen</span></label></span>
+  <span class="sep"></span>
+  <span class="d" style="color:#b5179e">FAI</span><span class="dn">Fairness und Diskriminierung</span><span class="ln"></span><span class="l"><span class="lamp g"><i></i>Grün</span><span class="lamp y"><i></i>Gelb</span><span class="lamp r"><i></i>Rot</span></span><span class="d" style="color:#175cd3">TRA</span><span class="dn">Transparenz und Erklärbarkeit</span><span class="ln"></span><span class="l"><span class="lamp g"><i></i>Grün</span><span class="lamp y"><i></i>Gelb</span><span class="lamp r"><i></i>Rot</span></span><span class="d" style="color:#344054">DAT</span><span class="dn">Datenschutz und Sicherheit</span><span class="ln"></span><span class="l"><span class="lamp g"><i></i>Grün</span><span class="lamp y"><i></i>Gelb</span><span class="lamp r"><i></i>Rot</span></span><span class="d" style="color:#6941c6">KON</span><span class="dn">Menschliche Kontrolle und Verantwortung</span><span class="ln"></span><span class="l"><span class="lamp g"><i></i>Grün</span><span class="lamp y"><i></i>Gelb</span><span class="lamp r"><i></i>Rot</span></span><span class="d" style="color:#0e7090">ZUV</span><span class="dn">Zuverlässigkeit und Qualität</span><span class="ln"></span><span class="l"><span class="lamp g"><i></i>Grün</span><span class="lamp y"><i></i>Gelb</span><span class="lamp r"><i></i>Rot</span></span><span class="d" style="color:#7a5230">GES</span><span class="dn">Gesellschaft, Arbeit und Umwelt</span><span class="ln"></span><span class="l"><span class="lamp g"><i></i>Grün</span><span class="lamp y"><i></i>Gelb</span><span class="lamp r"><i></i>Rot</span></span></div>
+  <div class="hint mt"><b>Rot ohne Maßnahme und ohne zuständige Person geht nicht in die Bewertung.</b></div></div>
+<div class="box "><div class="bh"><span class="n">6</span>Risiken und Gegenmaßnahmen</div><div class="hint">Aus dem Detail-Check: Kartenkürzel, Risiko, Maßnahme, zuständige Person.</div><div class="rows" style="grid-template-columns:.55fr 2.2fr .9fr .7fr;grid-template-rows:5mm repeat(5, 1fr)"><span>Kürzel</span><span>Risiko und Maßnahme</span><span>Wer</span><span>Bis wann</span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span></div></div>
+<div class="box "><div class="bh"><span class="n">7</span>Offene Fragen und Annahmen</div><div class="hint">Was müssen wir noch herausfinden? Welche Annahme ist am unsichersten?</div></div>
+<div class="box "><div class="bh"><span class="n">8</span>Bewertung</div><div class="hint">Wo steht die Idee? Mit einem Punkt markieren.</div><div class="matrix"><span class="ya">Nutzen ↑</span><div class="q best"><b>Zuerst umsetzen</b>hoher Nutzen, geringer Aufwand</div><div class="q"><b>Planen</b>hoher Nutzen, hoher Aufwand</div><div class="q"><b>Nebenbei</b>geringer Nutzen, geringer Aufwand</div><div class="q"><b>Zurückstellen</b>geringer Nutzen, hoher Aufwand</div><span></span><span class="xa">Aufwand →</span></div></div>
+<div class="box "><div class="bh"><span class="n">9</span>Erster Test</div><div class="hint">Was probieren wir in den nächsten zwei Wochen aus?</div><div class="sub">Mit welchen Beispielen oder Daten?</div><div class="lines"><span></span></div><div class="sub">Woran erkennen wir, dass es funktioniert?</div><div class="lines"><span></span></div><div class="sub">Wer entscheidet danach, wie es weitergeht?</div><div class="lines"><span></span></div></div>
+<div class="box "><div class="bh"><span class="n">10</span>Nächste Schritte und Übergabe</div><div class="hint">Wer übernimmt die Idee nach dem Workshop?</div><div class="sub">Übergeben an</div><div class="lines" style="flex:.4"><span></span></div><div class="rows" style="grid-template-columns:2fr 1fr .8fr;grid-template-rows:5mm repeat(3, 1fr)"><span>Schritt</span><span>Wer</span><span>Bis wann</span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span></div></div>
+</div>
+<div class="foot"><span>Die Kürzel auf den Karten (z. B. NLP-04, KON-3) machen den Steckbrief auch ohne Karten lesbar.</span><span>Ansatzpunkt KI · Übergabe-Steckbrief · A3 quer · Stand 12/2026</span></div>
+</section>
+</body></html>
