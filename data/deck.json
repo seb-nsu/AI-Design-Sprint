@@ -1,39 +1,268 @@
 {
-  "title": "KI-Fähigkeitskarten",
-  "subtitle": "93 Fähigkeiten für den AI Design Sprint",
-  "language": "de",
-  "themes": [
-    {
-      "id": "T1",
-      "name": "KI nimmt wahr",
-      "description": "KI erfasst, was in Bildern, Tönen, Texten und Dokumenten steckt, und macht es für Maschinen nutzbar.",
-      "categories": ["CV", "AUD", "NLP", "DOK"]
-    },
-    {
-      "id": "T2",
-      "name": "KI analysiert und entscheidet",
-      "description": "KI findet Informationen, erkennt Muster, schaut in die Zukunft und schlägt die beste nächste Handlung vor.",
-      "categories": ["INF", "VOR", "MUS", "EMP"]
-    },
-    {
-      "id": "T3",
-      "name": "KI erschafft und handelt",
-      "description": "KI erzeugt neue Inhalte wie Texte, Code und Medien und erledigt Aufgaben selbstständig.",
-      "categories": ["TXT", "COD", "MED", "AGT"]
-    }
-  ],
-  "categories": {
-    "CV":  { "name": "Bilder und Videos verstehen", "short": "Computer Vision", "color": "#1f6feb", "file": "cards/t1-wahrnehmen.json" },
-    "AUD": { "name": "Sprache und Klang verstehen", "short": "Audio & Speech", "color": "#0e8a9c", "file": "cards/t1-wahrnehmen.json" },
-    "NLP": { "name": "Texte verstehen", "short": "Natural Language Processing", "color": "#6f42c1", "file": "cards/t1-wahrnehmen.json" },
-    "DOK": { "name": "Dokumente und Daten erfassen", "short": "Document AI", "color": "#5a6b7d", "file": "cards/t1-wahrnehmen.json" },
-    "INF": { "name": "Informationen finden und ordnen", "short": "AI finds and organizes information", "color": "#2da44e", "file": "cards/t2-analysieren.json" },
-    "VOR": { "name": "Vorhersagen treffen", "short": "Prediction", "color": "#bf8700", "file": "cards/t2-analysieren.json" },
-    "MUS": { "name": "Muster und Auffälligkeiten erkennen", "short": "Pattern & Anomaly Detection", "color": "#cf222e", "file": "cards/t2-analysieren.json" },
-    "EMP": { "name": "Empfehlen und optimieren", "short": "Recommendation & Optimization", "color": "#d4600b", "file": "cards/t2-analysieren.json" },
-    "TXT": { "name": "Texte erzeugen", "short": "Text Generation", "color": "#8250df", "file": "cards/t3-erschaffen.json" },
-    "COD": { "name": "Code erzeugen", "short": "Code Generation", "color": "#24292f", "file": "cards/t3-erschaffen.json" },
-    "MED": { "name": "Bilder, Audio und Video erzeugen", "short": "Media Generation", "color": "#bf3989", "file": "cards/t3-erschaffen.json" },
-    "AGT": { "name": "Aufgaben selbstständig erledigen", "short": "AI Agents & Automation", "color": "#116329", "file": "cards/t3-erschaffen.json" }
+ "name": "Ansatzpunkt KI",
+ "claim": "Karten und Bögen, mit denen Teams im eigenen Ablauf Ansatzpunkte für KI finden, prüfen und übergeben",
+ "title": "KI-Fähigkeitskarten",
+ "subtitle": "Was KI kann, mit je drei Beispielen aus dem Unternehmensalltag",
+ "language": "de",
+ "stand": "12/2026",
+ "formate": [
+  {
+   "name": "Ansatzpunkt KI: Denkanstoß",
+   "dauer": "90 Minuten",
+   "zweck": "Erste Ideen mit dem Kernset, ohne Prozessaufnahme im Detail."
+  },
+  {
+   "name": "Ansatzpunkt KI: Werkstatt (Halbtag)",
+   "dauer": "4 Stunden",
+   "zweck": "Ein mitgebrachter Ablauf wird geprüft, mit Karten belegt und bewertet."
+  },
+  {
+   "name": "Ansatzpunkt KI: Werkstatt (Tag)",
+   "dauer": "7,5 Stunden",
+   "zweck": "Der Ablauf wird gemeinsam aufgenommen, dann wie im Halbtag, mit mehr Tiefe."
   }
+ ],
+ "legend": {
+  "aufwand": {
+   "1": {
+    "kurz": "Sofort nutzbar",
+    "lang": "Sofort nutzbar mit einem Standard-Werkzeug"
+   },
+   "2": {
+    "kurz": "Anpassung nötig",
+    "lang": "Anpassung nötig, z. B. eigenes Wissen anbinden"
+   },
+   "3": {
+    "kurz": "Eigenes KI-Projekt",
+    "lang": "Eigenes KI-Projekt: Modell trainieren, tief einbinden"
+   }
+  },
+  "daten": {
+   "1": {
+    "kurz": "Keine eigenen",
+    "lang": "Keine eigenen Daten nötig"
+   },
+   "2": {
+    "kurz": "Eigene Beispiele",
+    "lang": "Eigene Beispiele: Dokumente, Bilder, Aufnahmen oder Tabellen"
+   },
+   "3": {
+    "kurz": "Große Bestände",
+    "lang": "Große Bestände aus der Vergangenheit oder Sensordaten"
+   }
+  },
+  "typ": {
+   "generativ": {
+    "kurz": "Generativ",
+    "lang": "Erzeugt Inhalte. Typischer Fehler: erfindet etwas."
+   },
+   "analytisch": {
+    "kurz": "Analytisch",
+    "lang": "Erkennt, bewertet, sagt vorher, steuert. Typischer Fehler: stuft falsch ein."
+   }
+  },
+  "hinweis": "Die Einstufung beschreibt einen typischen Einstieg. Je nach Unternehmen, vorhandenen Werkzeugen und Anspruch kann sie abweichen.",
+  "recht": "Rechtliche Hinweise geben den Stand {stand} wieder und ersetzen keine Rechtsberatung."
+ },
+ "anleitung": {
+  "title": "So nutzt ihr die Karten",
+  "steps": [
+   [
+    "Ablauf aufschreiben",
+    "Haltet euren heutigen Ablauf Schritt für Schritt auf dem Prozessbogen fest."
+   ],
+   [
+    "Kategorien wählen",
+    "Sucht mit den Kategoriekarten die Bereiche, die zu euren Engstellen passen."
+   ],
+   [
+    "Karten zuordnen",
+    "Legt passende Fähigkeitskarten an die Schritte und notiert das Kürzel."
+   ],
+   [
+    "Prüfen",
+    "Macht den Ethik-Check mit Vorab-Karten, Ampel und Detailkarten."
+   ],
+   [
+    "Festhalten",
+    "Füllt den Steckbrief aus und vereinbart einen ersten Test."
+   ]
+  ]
+ },
+ "themes": [
+  {
+   "id": "T1",
+   "name": "KI versteht",
+   "description": "KI erfasst, was in Bildern, Tönen, Texten und Dokumenten steckt, fasst es zusammen und macht es nutzbar.",
+   "frage": "Wo steckt bei euch Wissen in Bildern, Aufnahmen, Texten oder Dokumenten, das heute jemand von Hand herausholt?",
+   "categories": [
+    "CV",
+    "AUD",
+    "NLP",
+    "DOK"
+   ]
+  },
+  {
+   "id": "T2",
+   "name": "KI analysiert und entscheidet",
+   "description": "KI findet Informationen, erkennt Muster, schätzt ab, was kommt, und schlägt eine sinnvolle nächste Handlung vor.",
+   "frage": "Wo sucht, schätzt oder entscheidet ihr heute nach Bauchgefühl, obwohl es Daten dazu gibt?",
+   "categories": [
+    "INF",
+    "VOR",
+    "MUS",
+    "EMP"
+   ]
+  },
+  {
+   "id": "T3",
+   "name": "KI erschafft und handelt",
+   "description": "KI erzeugt neue Inhalte wie Texte, Software und Medien und erledigt Aufgaben in mehreren Schritten, nach Freigabe oder selbstständig.",
+   "frage": "Wo entstehen bei euch immer wieder ähnliche Texte, Bilder oder Abläufe, die viel Zeit kosten?",
+   "categories": [
+    "TXT",
+    "COD",
+    "MED",
+    "AGT"
+   ]
+  }
+ ],
+ "categories": {
+  "CV": {
+   "name": "Bilder und Videos verstehen",
+   "short": "Computer Vision",
+   "color": "#1f6feb",
+   "file": "cards/t1-verstehen.json",
+   "intro": "KI erkennt, was auf Fotos und in Videos zu sehen ist: Dinge, Schrift, Mängel, Bewegungen und Räume.",
+   "frage": "Wo schaut bei euch jemand auf Bilder, Kameras oder Bauteile, um etwas zu prüfen, zu zählen oder zu finden?"
+  },
+  "AUD": {
+   "name": "Sprache und Klang verstehen",
+   "short": "Audio & Speech",
+   "color": "#0e8a9c",
+   "file": "cards/t1-verstehen.json",
+   "intro": "KI hört zu: Sie schreibt Gesprochenes mit, unterscheidet Stimmen, erkennt Geräusche und dolmetscht.",
+   "frage": "Wo wird bei euch gesprochen, telefoniert oder diktiert, ohne dass es danach nutzbar ist?"
+  },
+  "NLP": {
+   "name": "Texte verstehen",
+   "short": "Natural Language Processing",
+   "color": "#6f42c1",
+   "file": "cards/t1-verstehen.json",
+   "intro": "KI liest Texte, ordnet sie ein, zieht Angaben heraus, fasst zusammen und übersetzt.",
+   "frage": "Wo lesen bei euch Menschen viele Texte, nur um sie zu sortieren, weiterzuleiten oder das Wichtigste herauszuholen?"
+  },
+  "DOK": {
+   "name": "Dokumente und Daten erfassen",
+   "short": "Document AI",
+   "color": "#5a6b7d",
+   "file": "cards/t1-verstehen.json",
+   "intro": "KI liest Formulare, Tabellen und Pläne aus, prüft Unterlagen und bringt Daten in eine einheitliche Form.",
+   "frage": "Wo tippt bei euch jemand etwas aus Dokumenten ab oder prüft Unterlagen von Hand?"
+  },
+  "INF": {
+   "name": "Informationen finden und ordnen",
+   "short": "Search & Knowledge",
+   "color": "#2da44e",
+   "file": "cards/t2-analysieren.json",
+   "intro": "KI findet Wissen, das im Unternehmen und im Netz verstreut ist, ordnet es und beantwortet Fragen dazu.",
+   "frage": "Wo sucht ihr lange nach Informationen oder fragt immer dieselben Personen?"
+  },
+  "VOR": {
+   "name": "Vorhersagen treffen",
+   "short": "Prediction",
+   "color": "#bf8700",
+   "file": "cards/t2-analysieren.json",
+   "intro": "KI schätzt aus Erfahrungsdaten ab, was wahrscheinlich passiert: Nachfrage, Ausfälle, Risiken und Dauern.",
+   "frage": "Wo plant ihr heute nach Bauchgefühl, obwohl es Daten aus der Vergangenheit gibt?"
+  },
+  "MUS": {
+   "name": "Muster und Auffälligkeiten erkennen",
+   "short": "Pattern & Anomaly Detection",
+   "color": "#cf222e",
+   "file": "cards/t2-analysieren.json",
+   "intro": "KI lernt, was normal ist, und meldet, was abweicht: Betrug, Störungen, Regelverstöße und Engstellen.",
+   "frage": "Wo fallen Fehler, Betrug oder Umwege bei euch erst auf, wenn es zu spät ist?"
+  },
+  "EMP": {
+   "name": "Empfehlen und optimieren",
+   "short": "Recommendation & Optimization",
+   "color": "#d4600b",
+   "file": "cards/t2-analysieren.json",
+   "intro": "KI schlägt vor, was als Nächstes sinnvoll ist, und plant Touren, Schichten, Bestände und Preise.",
+   "frage": "Wo verteilt ihr knappe Mittel wie Zeit, Personal, Fahrzeuge oder Ware von Hand?"
+  },
+  "TXT": {
+   "name": "Texte erzeugen",
+   "short": "Text Generation",
+   "color": "#8250df",
+   "file": "cards/t3-erschaffen.json",
+   "intro": "KI schreibt Entwürfe, formuliert um, schlägt Antworten vor und führt Gespräche im Chat.",
+   "frage": "Wo schreibt ihr immer wieder ähnliche Texte oder beantwortet dieselben Fragen?"
+  },
+  "COD": {
+   "name": "Software und Daten erzeugen",
+   "short": "Code & Data Generation",
+   "color": "#24292f",
+   "file": "cards/t3-erschaffen.json",
+   "intro": "KI schreibt, erklärt und prüft Programmcode, baut kleine Anwendungen und erzeugt künstliche Daten.",
+   "frage": "Wo fehlt euch ein kleines Werkzeug, eine Auswertung oder die Zeit, alte Software zu pflegen?"
+  },
+  "MED": {
+   "name": "Bilder, Audio und Video erzeugen",
+   "short": "Media Generation",
+   "color": "#bf3989",
+   "file": "cards/t3-erschaffen.json",
+   "intro": "KI erzeugt und bearbeitet Bilder, Stimmen, Videos, Musik, Layouts und Formen.",
+   "frage": "Wo braucht ihr Bilder, Ton oder Entwürfe und wartet heute lange darauf oder verzichtet ganz?"
+  },
+  "AGT": {
+   "name": "Aufgaben selbstständig erledigen",
+   "short": "AI Agents & Automation",
+   "color": "#116329",
+   "file": "cards/t3-erschaffen.json",
+   "intro": "KI arbeitet Aufgaben in mehreren Schritten ab, bedient Software und verbindet Systeme, nach Freigabe oder selbstständig.",
+   "frage": "Wo wandert bei euch eine Aufgabe durch viele Hände und Programme, obwohl jeder Schritt klar geregelt ist?"
+  }
+ },
+ "kernset": [
+  "CV-01",
+  "CV-03",
+  "CV-05",
+  "CV-10",
+  "AUD-01",
+  "AUD-05",
+  "AUD-06",
+  "NLP-01",
+  "NLP-03",
+  "NLP-04",
+  "NLP-05",
+  "DOK-01",
+  "DOK-03",
+  "DOK-04",
+  "INF-01",
+  "INF-02",
+  "INF-06",
+  "INF-09",
+  "VOR-01",
+  "VOR-03",
+  "VOR-05",
+  "MUS-02",
+  "MUS-05",
+  "MUS-06",
+  "EMP-01",
+  "EMP-05",
+  "EMP-06",
+  "TXT-01",
+  "TXT-03",
+  "TXT-05",
+  "TXT-06",
+  "COD-01",
+  "COD-04",
+  "MED-01",
+  "MED-03",
+  "AGT-01",
+  "AGT-03",
+  "AGT-04"
+ ]
 }

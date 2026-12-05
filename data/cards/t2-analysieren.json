@@ -1,298 +1,802 @@
 {
-  "INF": [
-    {
-      "name": "Nach Bedeutung suchen",
-      "text": "Die KI findet Inhalte, die zur Frage passen, auch wenn darin ganz andere Wörter stehen. Gesucht wird nach dem Sinn, nicht nur nach exakten Begriffen.",
-      "cases": [
-        ["Wissensdatenbank im Service", "„Kunde kommt nicht ins Konto“ findet auch Artikel zu „Passwort zurücksetzen“."],
-        ["Interne Dokumentensuche", "Mitarbeitende finden Präsentationen, ohne den Dateinamen zu kennen."],
-        ["Patentrecherche", "Ähnliche Erfindungen werden gefunden, obwohl sie anders beschrieben sind."]
-      ]
-    },
-    {
-      "name": "Antworten aus eigenem Wissen geben",
-      "text": "Die KI durchsucht die Dokumente eines Unternehmens und formuliert daraus eine Antwort mit Quellenangabe. Fachbegriff: Retrieval-Augmented Generation (RAG).",
-      "cases": [
-        ["HR-Assistent", "Fragen zu Reisekosten oder Elternzeit werden auf Basis der echten Richtlinien beantwortet."],
-        ["Vertriebsunterstützung", "Der Außendienst erhält technische Details zu Produkten in Sekunden."],
-        ["Einarbeitung", "Neue Mitarbeitende fragen den Assistenten statt die Kollegen."]
-      ]
-    },
-    {
-      "name": "Inhalte automatisch verschlagworten",
-      "text": "Die KI vergibt passende Schlagworte und Kategorien für Dokumente, Bilder oder Produkte, damit man sie später schneller wiederfindet.",
-      "cases": [
-        ["Digitales Archiv", "Eingescannte Dokumente erhalten Kunde, Thema und Jahr als Merkmale."],
-        ["Mediathek", "Fotos und Videos im Marketing werden nach Motiv und Stimmung sortiert."],
-        ["Produktdaten anreichern", "Shopartikel bekommen Filtermerkmale wie Material und Stil."]
-      ]
-    },
-    {
-      "name": "Ähnliches gruppieren",
-      "text": "Die KI sortiert eine große Menge von Dingen in Gruppen, die sich ähneln, ohne dass vorher jemand die Gruppen festgelegt hat. Fachbegriff: Clustering.",
-      "cases": [
-        ["Kundensegmente finden", "Das Marketing entdeckt Kundengruppen mit ähnlichem Kaufverhalten."],
-        ["Feedback bündeln", "Tausende Kommentare werden zu wenigen Kernthemen zusammengefasst."],
-        ["Sortiment bereinigen", "Sehr ähnliche Artikel werden sichtbar und können reduziert werden."]
-      ]
-    },
-    {
-      "name": "Wissen vernetzen",
-      "text": "Die KI erkennt, wie Personen, Firmen, Produkte und Themen zusammenhängen, und stellt diese Verbindungen als Netz dar. Fachbegriff: Knowledge Graph.",
-      "cases": [
-        ["Lieferketten durchschauen", "Der Einkauf sieht, welche Lieferanten indirekt von derselben Fabrik abhängen."],
-        ["Experten im Haus finden", "Man erfährt, wer bereits an einem ähnlichen Thema gearbeitet hat."],
-        ["Compliance-Prüfung", "Verflechtungen zwischen Geschäftspartnern werden sichtbar."]
-      ]
-    },
-    {
-      "name": "Informationsquellen beobachten",
-      "text": "Die KI liest laufend Nachrichten, Websites oder Datenbanken mit und meldet sich, wenn etwas Relevantes auftaucht.",
-      "cases": [
-        ["Wettbewerb beobachten", "Neue Produkte und Preisänderungen der Konkurrenz werden wöchentlich zusammengefasst."],
-        ["Gesetzesänderungen", "Die Rechtsabteilung wird informiert, wenn sich eine relevante Vorschrift ändert."],
-        ["Risiken bei Lieferanten", "Meldungen über Streiks oder Insolvenzen lösen einen Hinweis aus."]
-      ]
-    },
-    {
-      "name": "Daten in normaler Sprache abfragen",
-      "text": "Man stellt der KI eine Frage in Alltagssprache, und sie holt die passenden Zahlen aus Datenbanken und Tabellen, ohne dass man Formeln oder Abfragesprachen kennen muss.",
-      "cases": [
-        ["Vertriebszahlen", "„Welche Region ist im letzten Quartal am stärksten gewachsen?“ wird sofort beantwortet."],
-        ["Controlling", "Führungskräfte prüfen Budgets selbst, ohne auf einen Bericht zu warten."],
-        ["Lagerbestände", "Das Team fragt nach Artikeln, die bald ausgehen."]
-      ]
-    },
-    {
-      "name": "Erkenntnisse aus Daten formulieren",
-      "text": "Die KI untersucht Zahlen und Diagramme und beschreibt in Worten, was auffällt, etwa Trends, Ausreißer oder mögliche Gründe.",
-      "cases": [
-        ["Monatsbericht", "Zu jedem Diagramm gibt es eine kurze Erklärung, was sich verändert hat."],
-        ["Kampagnenauswertung", "Das Marketing erfährt, welche Zielgruppen überdurchschnittlich reagiert haben."],
-        ["Betriebsdaten", "Die Produktionsleitung erhält Hinweise auf Ursachen für Ausschussspitzen."]
-      ]
-    }
-  ],
-  "VOR": [
-    {
-      "name": "Nachfrage vorhersagen",
-      "text": "Die KI schätzt aus Vergangenheitsdaten und Einflüssen wie Wetter, Feiertagen oder Aktionen, wie viel von einem Produkt oder einer Leistung künftig gebraucht wird.",
-      "cases": [
-        ["Bäckerei-Filialen", "Jede Filiale backt so viel, wie voraussichtlich verkauft wird, und wirft weniger weg."],
-        ["Personalplanung", "Callcenter planen Schichten passend zum erwarteten Anrufaufkommen."],
-        ["Energieversorgung", "Stadtwerke schätzen den Strombedarf für den nächsten Tag."]
-      ]
-    },
-    {
-      "name": "Kündigungen vorhersagen",
-      "text": "Die KI erkennt an Verhaltensmustern, welche Kundinnen und Kunden wahrscheinlich bald abspringen, damit man rechtzeitig handeln kann. Fachbegriff: Churn Prediction.",
-      "cases": [
-        ["Abo-Dienste", "Gefährdete Abonnenten erhalten ein passendes Angebot, bevor sie kündigen."],
-        ["Banken", "Kundenbetreuer melden sich, wenn ein Kunde Geld zu einem anderen Institut verschiebt."],
-        ["Software als Dienst", "Kunden mit sinkender Nutzung bekommen gezielte Unterstützung."]
-      ]
-    },
-    {
-      "name": "Ausfälle vorhersagen",
-      "text": "Die KI wertet Sensordaten von Maschinen aus und schätzt ab, wann ein Teil voraussichtlich kaputtgeht. So kann man warten, bevor etwas ausfällt. Fachbegriff: Predictive Maintenance.",
-      "cases": [
-        ["Produktionsanlagen", "Lager und Motoren werden getauscht, bevor die Linie stillsteht."],
-        ["Fahrzeugflotten", "Lkw kommen zur Wartung, bevor sie auf der Strecke liegen bleiben."],
-        ["Aufzüge und Gebäudetechnik", "Der Service fährt los, bevor Bewohner eine Störung melden."]
-      ]
-    },
-    {
-      "name": "Wahrscheinlichkeit eines Abschlusses schätzen",
-      "text": "Die KI schätzt ein, wie wahrscheinlich es ist, dass ein Interessent kauft oder ein Angebot angenommen wird, und hilft so, Zeit richtig zu verteilen. Fachbegriff: Lead Scoring.",
-      "cases": [
-        ["Vertriebs-Pipeline", "Das Team konzentriert sich auf die Anfragen mit den besten Chancen."],
-        ["Umsatzprognose", "Die Geschäftsleitung erhält eine realistischere Quartalsvorschau."],
-        ["Angebotskalkulation", "Man sieht, ab welchem Preis die Annahmechance deutlich sinkt."]
-      ]
-    },
-    {
-      "name": "Risiken bewerten",
-      "text": "Die KI schätzt ab, wie hoch ein Risiko ist, etwa dass ein Kredit nicht zurückgezahlt wird oder ein Schaden eintritt. Sie gibt eine Einschätzung, die Entscheidung trifft der Mensch.",
-      "cases": [
-        ["Kreditprüfung", "Anträge mit geringem Risiko werden schneller bearbeitet, unklare Fälle gehen an Fachleute."],
-        ["Versicherungstarife", "Prämien werden passender zum tatsächlichen Risiko kalkuliert."],
-        ["Lieferantenbewertung", "Der Einkauf sieht, bei welchen Partnern Lieferprobleme drohen."]
-      ]
-    },
-    {
-      "name": "Preise und Werte schätzen",
-      "text": "Die KI schätzt, was etwas wert ist oder kosten sollte, anhand vieler Merkmale und vergleichbarer Fälle.",
-      "cases": [
-        ["Immobilienbewertung", "Makler erhalten eine erste Werteinschätzung für ein Objekt."],
-        ["Gebrauchtwagenankauf", "Händler machen in Minuten ein fundiertes Ankaufsangebot."],
-        ["Projektkalkulation", "Der Aufwand neuer Projekte wird anhand früherer Projekte geschätzt."]
-      ]
-    },
-    {
-      "name": "Zeiten und Dauern vorhersagen",
-      "text": "Die KI schätzt, wie lange etwas dauern wird, etwa eine Lieferung, eine Reparatur oder die Bearbeitung eines Antrags.",
-      "cases": [
-        ["Liefertermine", "Kunden erhalten ein verlässliches Zeitfenster für ihre Zustellung."],
-        ["Notaufnahme", "Patienten sehen eine realistische Wartezeit."],
-        ["Projektsteuerung", "Verzögerungen werden erkannt, bevor ein Meilenstein platzt."]
-      ]
-    },
-    {
-      "name": "Trends früh erkennen",
-      "text": "Die KI entdeckt in Suchanfragen, sozialen Medien oder Verkaufsdaten erste Anzeichen dafür, dass ein Thema oder Produkt bald stark gefragt sein wird.",
-      "cases": [
-        ["Modehandel", "Einkäufer bestellen Trendartikel, bevor die Nachfrage ihren Höhepunkt erreicht."],
-        ["Produktentwicklung", "Neue Kundenbedürfnisse fließen früh in die Planung ein."],
-        ["Content-Planung", "Die Redaktion greift Themen auf, die gerade an Fahrt gewinnen."]
-      ]
-    },
-    {
-      "name": "Szenarien durchspielen",
-      "text": "Die KI berechnet, was passieren würde, wenn sich etwas ändert, etwa ein Preis, eine Werbeausgabe oder eine Lieferzeit. So lassen sich Entscheidungen vorher testen. Fachbegriff: What-if-Simulation.",
-      "cases": [
-        ["Preisänderungen", "Man sieht vorab, wie sich eine Preiserhöhung auf Absatz und Gewinn auswirkt."],
-        ["Standortplanung", "Verschiedene Lagerstandorte werden nach Kosten und Lieferzeit verglichen."],
-        ["Budgetverteilung", "Das Marketing testet, welcher Kanal mit mehr Budget den meisten Ertrag bringt."]
-      ]
-    }
-  ],
-  "MUS": [
-    {
-      "name": "Betrug erkennen",
-      "text": "Die KI erkennt Vorgänge, die typischen Betrugsmustern ähneln, zum Beispiel ungewöhnliche Zahlungen oder auffällige Schadenmeldungen, und meldet sie zur Prüfung.",
-      "cases": [
-        ["Kartenzahlungen", "Verdächtige Transaktionen werden in Sekunden gestoppt und nachgefragt."],
-        ["Versicherungsschäden", "Auffällige Schadenfälle gehen an spezialisierte Sachbearbeiter."],
-        ["Onlinehandel", "Bestellungen mit gestohlenen Daten werden vor dem Versand erkannt."]
-      ]
-    },
-    {
-      "name": "Ungewöhnliches in Datenströmen finden",
-      "text": "Die KI lernt, wie „normal“ aussieht, und schlägt Alarm, wenn Messwerte, Zahlen oder Abläufe davon abweichen. Fachbegriff: Anomalieerkennung.",
-      "cases": [
-        ["IT-Betrieb", "Ungewöhnliche Serverlast wird gemeldet, bevor die Website ausfällt."],
-        ["Energieverbrauch", "Ein Gebäude mit plötzlich hohem Verbrauch deutet auf einen Defekt hin."],
-        ["Buchhaltung", "Ungewöhnliche Buchungen werden vor dem Monatsabschluss geprüft."]
-      ]
-    },
-    {
-      "name": "Cyberangriffe erkennen",
-      "text": "Die KI beobachtet Aktivitäten in Netzwerken und Systemen und erkennt Muster, die auf einen Angriff oder einen Einbruch hindeuten.",
-      "cases": [
-        ["Phishing-Abwehr", "Gefälschte E-Mails werden erkannt, auch wenn sie täuschend echt wirken."],
-        ["Kontoübernahmen", "Ungewöhnliche Logins, etwa aus einem fremden Land, lösen eine Zusatzprüfung aus."],
-        ["Schadsoftware", "Verdächtiges Verhalten auf Rechnern wird isoliert, bevor es sich ausbreitet."]
-      ]
-    },
-    {
-      "name": "Ursachen finden",
-      "text": "Die KI untersucht viele Einflussgrößen gleichzeitig und zeigt, welche am stärksten mit einem Problem zusammenhängen. So findet man Ursachen schneller.",
-      "cases": [
-        ["Ausschuss in der Produktion", "Man erkennt, dass Fehler vor allem bei einer bestimmten Rohstoffcharge auftreten."],
-        ["Reklamationen", "Häufungen bei einem Lieferanten oder Produktionstag werden sichtbar."],
-        ["Kundenabwanderung", "Das Team sieht, welche Erlebnisse besonders oft vor einer Kündigung stehen."]
-      ]
-    },
-    {
-      "name": "Verhalten und Abläufe verstehen",
-      "text": "Die KI liest aus Systemdaten ab, wie Prozesse tatsächlich ablaufen, wo Umwege entstehen und wo es hakt. Fachbegriff: Process Mining.",
-      "cases": [
-        ["Bestellprozess", "Man sieht, warum manche Bestellungen fünfmal länger brauchen als andere."],
-        ["Rechnungsfreigaben", "Schleifen und unnötige Freigaben werden sichtbar."],
-        ["Kundenreise", "Das Team erkennt, an welcher Stelle Kunden den Kauf abbrechen."]
-      ]
-    },
-    {
-      "name": "Zusammenhänge im Warenkorb erkennen",
-      "text": "Die KI findet heraus, welche Produkte oder Leistungen häufig gemeinsam gekauft oder genutzt werden.",
-      "cases": [
-        ["Ladengestaltung", "Häufig zusammen gekaufte Artikel werden nebeneinander platziert."],
-        ["Bundles schnüren", "Passende Pakete aus Produkt und Service entstehen auf Datenbasis."],
-        ["Bestandsplanung", "Wenn ein Artikel stark beworben wird, wird auch der Zubehörbestand erhöht."]
-      ]
-    },
-    {
-      "name": "Regelverstöße erkennen",
-      "text": "Die KI prüft Vorgänge, Dokumente oder Kommunikation darauf, ob gesetzliche oder interne Regeln eingehalten werden, und meldet mögliche Verstöße.",
-      "cases": [
-        ["Geldwäscheprävention", "Auffällige Kontobewegungen werden zur Prüfung vorgelegt."],
-        ["Spesenabrechnungen", "Abrechnungen, die gegen die Reiserichtlinie verstoßen, werden markiert."],
-        ["Werbetexte", "Marketingtexte werden vor Veröffentlichung auf unzulässige Versprechen geprüft."]
-      ]
-    }
-  ],
-  "EMP": [
-    {
-      "name": "Passende Produkte empfehlen",
-      "text": "Die KI schlägt Menschen Produkte, Inhalte oder Leistungen vor, die zu ihren bisherigen Interessen und zu ähnlichen Personen passen.",
-      "cases": [
-        ["Onlineshop", "„Das könnte Ihnen auch gefallen“ zeigt wirklich passende Artikel."],
-        ["Weiterbildung", "Mitarbeitende erhalten Kursvorschläge passend zu Rolle und Zielen."],
-        ["B2B-Vertrieb", "Kundenbetreuer sehen, welches Zusatzprodukt für einen Kunden sinnvoll ist."]
-      ]
-    },
-    {
-      "name": "Inhalte personalisieren",
-      "text": "Die KI passt Texte, Angebote oder Oberflächen an die einzelne Person an, etwa an Vorwissen, Sprache oder Vorlieben.",
-      "cases": [
-        ["Newsletter", "Jede Empfängerin erhält Themen in der Reihenfolge, die sie am meisten interessiert."],
-        ["Lernplattformen", "Lernstoff passt sich dem Tempo und den Lücken der Lernenden an."],
-        ["Kundenportal", "Die Startseite zeigt die Funktionen, die jemand am häufigsten braucht."]
-      ]
-    },
-    {
-      "name": "Nächste beste Aktion vorschlagen",
-      "text": "Die KI schlägt in einer konkreten Situation vor, was als Nächstes am sinnvollsten ist, zum Beispiel welches Angebot, welche Antwort oder welcher Schritt. Fachbegriff: Next Best Action.",
-      "cases": [
-        ["Kundengespräch", "Während des Telefonats erhält die Beraterin einen passenden Lösungsvorschlag."],
-        ["Forderungsmanagement", "Je nach Kunde wird eine Erinnerung, ein Anruf oder eine Ratenzahlung vorgeschlagen."],
-        ["Vertrieb", "Das CRM zeigt, welcher Kontakt heute angerufen werden sollte."]
-      ]
-    },
-    {
-      "name": "Preise dynamisch anpassen",
-      "text": "Die KI passt Preise laufend an Nachfrage, Lagerbestand, Wettbewerb und Zeitpunkt an. Dabei gilt es, Fairness und Transparenz im Blick zu behalten.",
-      "cases": [
-        ["Hotels und Reisen", "Zimmerpreise folgen der erwarteten Auslastung."],
-        ["Abverkauf von Frischware", "Kurz vor Ablaufdatum wird automatisch rabattiert."],
-        ["Onlinehandel", "Preise reagieren auf Konkurrenzangebote innerhalb festgelegter Grenzen."]
-      ]
-    },
-    {
-      "name": "Routen und Touren planen",
-      "text": "Die KI berechnet die günstigste Reihenfolge und Strecke für viele Stopps und berücksichtigt dabei Zeitfenster, Verkehr und Kapazitäten.",
-      "cases": [
-        ["Paketzustellung", "Fahrer fahren weniger Kilometer und schaffen mehr Stopps."],
-        ["Servicetechniker", "Einsätze werden so geplant, dass Fahrzeiten sinken und Termine halten."],
-        ["Pflegedienste", "Touren berücksichtigen feste Uhrzeiten und Qualifikationen der Pflegekräfte."]
-      ]
-    },
-    {
-      "name": "Ressourcen und Schichten einteilen",
-      "text": "Die KI verteilt Personal, Räume, Maschinen oder Budgets so, dass möglichst viele Anforderungen und Wünsche gleichzeitig erfüllt werden.",
-      "cases": [
-        ["Dienstpläne", "Schichten berücksichtigen Bedarf, Arbeitszeitgesetze und Wünsche der Mitarbeitenden."],
-        ["Produktionsplanung", "Aufträge werden so auf Maschinen verteilt, dass Rüstzeiten sinken."],
-        ["Raumbelegung", "Hochschulen planen Hörsäle und Kurse ohne Überschneidungen."]
-      ]
-    },
-    {
-      "name": "Lagerbestände optimieren",
-      "text": "Die KI berechnet, wann und wie viel nachbestellt werden sollte, damit genug vorrätig ist, ohne unnötig Kapital im Lager zu binden.",
-      "cases": [
-        ["Ersatzteillager", "Selten gebrauchte, aber kritische Teile sind trotzdem verfügbar."],
-        ["Filialbelieferung", "Jede Filiale bekommt Ware passend zum örtlichen Absatz."],
-        ["Apotheken und Kliniken", "Medikamente werden rechtzeitig vor Engpässen bestellt."]
-      ]
-    },
-    {
-      "name": "Durch Ausprobieren lernen",
-      "text": "Die KI probiert verschiedene Möglichkeiten aus, beobachtet, was gut funktioniert, und verbessert ihre Entscheidungen Schritt für Schritt. Fachbegriff: Reinforcement Learning.",
-      "cases": [
-        ["Gebäudeklima", "Heizung und Lüftung lernen, Komfort mit möglichst wenig Energie zu erreichen."],
-        ["Werbeanzeigen", "Das Budget fließt automatisch in die Anzeigenvarianten, die am besten wirken."],
-        ["Robotik", "Greifroboter lernen, unterschiedlich geformte Teile sicher zu fassen."]
-      ]
-    }
-  ]
+ "INF": [
+  {
+   "name": "Nach Bedeutung suchen",
+   "text": "Die KI findet Inhalte, die zur Frage passen, auch wenn darin ganz andere Wörter stehen. Gesucht wird nach dem Sinn, nicht nur nach exakten Begriffen. Fachbegriff: semantische Suche.",
+   "cases": [
+    [
+     "Wissensdatenbank im Service",
+     "„Komme nicht ins Konto“ findet auch Artikel zu „Passwort zurücksetzen“."
+    ],
+    [
+     "Interne Dokumentensuche",
+     "Mitarbeitende finden Präsentationen, ohne den Dateinamen zu kennen."
+    ],
+    [
+     "Patentrecherche",
+     "Ähnliche Erfindungen werden gefunden, obwohl sie anders beschrieben sind."
+    ]
+   ],
+   "aufwand": 2,
+   "daten": 2,
+   "typ": "analytisch",
+   "ethik": [
+    "ZUV-3"
+   ]
+  },
+  {
+   "name": "Aus eigenem Wissen antworten",
+   "text": "Die KI durchsucht die Dokumente eines Unternehmens und formuliert daraus eine Antwort mit Quellenangabe, bei einzelnen Dokumenten mit der Textstelle. Fachbegriff: Retrieval-Augmented Generation (RAG).",
+   "cases": [
+    [
+     "Richtlinien nachschlagen",
+     "„Wie viele Urlaubstage stehen mir zu?“ wird auf Basis der geltenden Regelung beantwortet."
+    ],
+    [
+     "Vertriebsunterstützung",
+     "Der Außendienst erhält technische Details zu Produkten in Sekunden."
+    ],
+    [
+     "Ausschreibungen prüfen",
+     "Der Vertrieb erfährt schnell, welche Anforderungen ein Angebot erfüllen muss."
+    ]
+   ],
+   "aufwand": 2,
+   "daten": 2,
+   "typ": "generativ",
+   "ethik": [
+    "ZUV-1",
+    "DAT-2",
+    "TRA-1"
+   ]
+  },
+  {
+   "name": "Ähnliches gruppieren",
+   "text": "Die KI sortiert eine große Menge von Dingen in Gruppen, die sich ähneln, ohne dass vorher jemand die Gruppen festgelegt hat. Fachbegriff: Clustering.",
+   "cases": [
+    [
+     "Kundensegmente finden",
+     "Das Marketing entdeckt Gruppen mit ähnlichem Kaufverhalten."
+    ],
+    [
+     "Feedback bündeln",
+     "Tausende Kommentare werden zu wenigen Kernthemen zusammengefasst."
+    ],
+    [
+     "Sortiment bereinigen",
+     "Sehr ähnliche Artikel werden sichtbar und können reduziert werden."
+    ]
+   ],
+   "aufwand": 2,
+   "daten": 3,
+   "typ": "analytisch",
+   "ethik": [
+    "FAI-3"
+   ]
+  },
+  {
+   "name": "Wissen vernetzen",
+   "text": "Die KI erkennt, wie Personen, Firmen, Produkte und Themen zusammenhängen, und stellt diese Verbindungen als Netz dar. Fachbegriff: Knowledge Graph.",
+   "cases": [
+    [
+     "Lieferketten durchschauen",
+     "Der Einkauf sieht, welche Lieferanten indirekt von derselben Fabrik abhängen."
+    ],
+    [
+     "Fachleute im Haus finden",
+     "Man erfährt, wer bereits an einem ähnlichen Thema gearbeitet hat."
+    ],
+    [
+     "Compliance-Prüfung",
+     "Verflechtungen zwischen Geschäftspartnern werden sichtbar."
+    ]
+   ],
+   "aufwand": 3,
+   "daten": 3,
+   "typ": "analytisch",
+   "ethik": [
+    "DAT-1",
+    "DAT-4"
+   ]
+  },
+  {
+   "name": "Informationsquellen beobachten",
+   "text": "Die KI liest laufend Nachrichten, Websites oder Datenbanken mit und meldet sich, wenn etwas Relevantes auftaucht.",
+   "cases": [
+    [
+     "Wettbewerb beobachten",
+     "Neue Produkte und Preisänderungen der Konkurrenz werden wöchentlich zusammengefasst."
+    ],
+    [
+     "Gesetzesänderungen",
+     "Die Rechtsabteilung wird informiert, wenn sich eine relevante Vorschrift ändert."
+    ],
+    [
+     "Risiken bei Lieferanten",
+     "Meldungen über Streiks oder Insolvenzen lösen einen Hinweis aus."
+    ]
+   ],
+   "aufwand": 1,
+   "daten": 1,
+   "typ": "generativ",
+   "ethik": [
+    "ZUV-1"
+   ]
+  },
+  {
+   "name": "Daten in Alltagssprache abfragen",
+   "text": "Man stellt der KI eine Frage in Alltagssprache. Sie holt die passenden Zahlen aus Datenbanken und Tabellen und zeigt die verwendete Abfrage oder Formel, damit sich das Ergebnis prüfen lässt.",
+   "cases": [
+    [
+     "Vertriebszahlen",
+     "„Welche Region ist im letzten Quartal am stärksten gewachsen?“ wird sofort beantwortet."
+    ],
+    [
+     "Controlling",
+     "„Umsatz pro Kunde im Vorjahresvergleich“ wird zur fertigen Formel."
+    ],
+    [
+     "Lagerbestände",
+     "Das Team fragt nach Artikeln, die bald ausgehen."
+    ]
+   ],
+   "aufwand": 2,
+   "daten": 3,
+   "typ": "generativ",
+   "ethik": [
+    "ZUV-1",
+    "KON-1"
+   ]
+  },
+  {
+   "name": "Erkenntnisse aus Daten formulieren",
+   "text": "Die KI untersucht Zahlen und Diagramme und beschreibt in Worten, was auffällt, etwa Trends, Ausreißer oder mögliche Gründe.",
+   "cases": [
+    [
+     "Monatsbericht",
+     "Zu jedem Diagramm gibt es eine kurze Erklärung, was sich verändert hat."
+    ],
+    [
+     "Kampagnenauswertung",
+     "Das Marketing erfährt, welche Zielgruppen überdurchschnittlich reagiert haben."
+    ],
+    [
+     "Betriebsdaten",
+     "Die Produktionsleitung erhält Hinweise auf Ursachen für Ausschussspitzen."
+    ]
+   ],
+   "aufwand": 1,
+   "daten": 2,
+   "typ": "generativ",
+   "ethik": [
+    "ZUV-1",
+    "KON-1"
+   ]
+  },
+  {
+   "name": "Mehrere Formate zusammen verstehen",
+   "text": "Die KI verarbeitet Text, Bild, Ton und Tabellen in einem Schritt und verbindet, was in den verschiedenen Formaten steckt. Fachbegriff: multimodale KI.",
+   "cases": [
+    [
+     "Schadenmeldung",
+     "Foto, Sprachnachricht und Formular werden gemeinsam zu einem Vorgang ausgewertet."
+    ],
+    [
+     "Besprechung nachbereiten",
+     "Aufzeichnung, Folien und Chat ergeben zusammen ein Protokoll."
+    ],
+    [
+     "Reklamation prüfen",
+     "Die KI gleicht das Foto des Schadens mit Bestellung und Schriftverkehr ab."
+    ]
+   ],
+   "aufwand": 2,
+   "daten": 2,
+   "typ": "generativ",
+   "ethik": [
+    "ZUV-1",
+    "KON-1"
+   ]
+  },
+  {
+   "name": "Gründlich recherchieren",
+   "text": "Die KI durchsucht selbstständig viele Quellen, liest sie und schreibt einen gegliederten Bericht mit Quellenangaben. Das dauert Minuten statt Sekunden. Fachbegriff: Deep Research.",
+   "cases": [
+    [
+     "Marktüberblick",
+     "Zu einem neuen Geschäftsfeld entsteht ein Bericht über Anbieter, Preise und Trends."
+    ],
+    [
+     "Fördermittel finden",
+     "Passende Programme werden mit Fristen und Bedingungen zusammengestellt."
+    ],
+    [
+     "Lieferanten vorab prüfen",
+     "Öffentliche Informationen zu einem neuen Partner liegen gebündelt vor."
+    ]
+   ],
+   "aufwand": 1,
+   "daten": 1,
+   "typ": "generativ",
+   "ethik": [
+    "ZUV-1",
+    "KON-1"
+   ]
+  }
+ ],
+ "VOR": [
+  {
+   "name": "Nachfrage vorhersagen",
+   "text": "Die KI schätzt aus Vergangenheitsdaten und Einflüssen wie Wetter, Feiertagen oder Aktionen, wie viel von einem Produkt oder einer Leistung künftig gebraucht wird.",
+   "cases": [
+    [
+     "Bäckerei-Filialen",
+     "Jede Filiale backt so viel, wie voraussichtlich verkauft wird, und wirft weniger weg."
+    ],
+    [
+     "Personalplanung",
+     "Callcenter planen Schichten passend zum erwarteten Anrufaufkommen."
+    ],
+    [
+     "Energieversorgung",
+     "Stadtwerke schätzen den Strombedarf für den nächsten Tag."
+    ]
+   ],
+   "aufwand": 3,
+   "daten": 3,
+   "typ": "analytisch",
+   "ethik": [
+    "ZUV-2"
+   ]
+  },
+  {
+   "name": "Kündigungen vorhersagen",
+   "text": "Die KI erkennt an Verhaltensmustern, wer aus der Kundschaft wahrscheinlich bald abspringt, damit man rechtzeitig handeln kann. Fachbegriff: Churn Prediction.",
+   "cases": [
+    [
+     "Abo-Dienste",
+     "Wer zu kündigen droht, erhält vorher ein passendes Angebot."
+    ],
+    [
+     "Energieversorger",
+     "Vor Ablauf der Preisbindung meldet sich die Kundenbetreuung bei wechselbereiten Haushalten."
+    ],
+    [
+     "Software als Dienst",
+     "Firmenkunden mit sinkender Nutzung bekommen gezielte Unterstützung."
+    ]
+   ],
+   "aufwand": 3,
+   "daten": 3,
+   "typ": "analytisch",
+   "ethik": [
+    "DAT-1"
+   ]
+  },
+  {
+   "name": "Ausfälle vorhersagen",
+   "text": "Die KI wertet Sensordaten von Maschinen aus und schätzt ab, wann ein Teil voraussichtlich kaputtgeht. So kann man warten, bevor etwas ausfällt. Fachbegriff: Predictive Maintenance.",
+   "cases": [
+    [
+     "Produktionsanlagen",
+     "Lager und Motoren werden getauscht, bevor die Linie stillsteht."
+    ],
+    [
+     "Fahrzeugflotten",
+     "Lkw kommen zur Wartung, bevor sie auf der Strecke liegen bleiben."
+    ],
+    [
+     "Aufzüge und Gebäudetechnik",
+     "Der Service fährt los, bevor jemand eine Störung meldet."
+    ]
+   ],
+   "aufwand": 3,
+   "daten": 3,
+   "typ": "analytisch",
+   "ethik": [
+    "ZUV-2"
+   ]
+  },
+  {
+   "name": "Abschlusschancen schätzen",
+   "text": "Die KI schätzt ein, wie wahrscheinlich aus einer Anfrage ein Auftrag wird, und hilft so, Zeit richtig zu verteilen. Fachbegriff: Lead Scoring.",
+   "cases": [
+    [
+     "Vertriebs-Pipeline",
+     "Das Team konzentriert sich auf die Anfragen mit den besten Chancen."
+    ],
+    [
+     "Umsatzprognose",
+     "Die Geschäftsleitung erhält eine realistischere Quartalsvorschau."
+    ],
+    [
+     "Messekontakte",
+     "Nach der Messe ist klar, welche Kontakte zuerst angerufen werden."
+    ]
+   ],
+   "aufwand": 2,
+   "daten": 3,
+   "typ": "analytisch",
+   "ethik": [
+    "FAI-3"
+   ]
+  },
+  {
+   "name": "Risiken bewerten",
+   "text": "Die KI schätzt ab, wie hoch ein Risiko ist, etwa dass ein Kredit nicht zurückgezahlt wird oder ein Schaden eintritt. Die Entscheidung trifft der Mensch. Bei Krediten und Versicherungen streng geregelt.",
+   "cases": [
+    [
+     "Kreditprüfung",
+     "Klare Fälle werden vorbereitet, unklare und alle Ablehnungen prüft ein Mensch."
+    ],
+    [
+     "Versicherungstarife",
+     "Prämien werden passender zum tatsächlichen Risiko kalkuliert."
+    ],
+    [
+     "Lieferantenbewertung",
+     "Der Einkauf sieht, bei welchen Partnern Lieferprobleme drohen."
+    ]
+   ],
+   "aufwand": 3,
+   "daten": 3,
+   "typ": "analytisch",
+   "ethik": [
+    "FAI-1",
+    "FAI-2",
+    "TRA-2",
+    "KON-4"
+   ]
+  },
+  {
+   "name": "Preise und Werte schätzen",
+   "text": "Die KI schätzt, was etwas wert ist oder kosten sollte, anhand vieler Merkmale und vergleichbarer Fälle.",
+   "cases": [
+    [
+     "Immobilienbewertung",
+     "Das Maklerbüro erhält eine erste Werteinschätzung für ein Objekt."
+    ],
+    [
+     "Gebrauchtwagenankauf",
+     "Der Handel macht in Minuten ein fundiertes Ankaufsangebot."
+    ],
+    [
+     "Angebote kalkulieren",
+     "Der Preis für eine Sonderanfertigung wird anhand ähnlicher Aufträge geschätzt."
+    ]
+   ],
+   "aufwand": 3,
+   "daten": 3,
+   "typ": "analytisch",
+   "ethik": [
+    "FAI-3",
+    "TRA-2"
+   ]
+  },
+  {
+   "name": "Zeiten und Dauern vorhersagen",
+   "text": "Die KI schätzt, wie lange etwas dauern wird, etwa eine Lieferung, eine Reparatur oder die Bearbeitung eines Antrags.",
+   "cases": [
+    [
+     "Liefertermine",
+     "Wer bestellt, erhält ein verlässliches Zeitfenster für die Zustellung."
+    ],
+    [
+     "Notaufnahme",
+     "Wartende sehen eine realistische Wartezeit."
+    ],
+    [
+     "Projektsteuerung",
+     "Verzögerungen werden erkannt, bevor ein Meilenstein platzt."
+    ]
+   ],
+   "aufwand": 3,
+   "daten": 3,
+   "typ": "analytisch",
+   "ethik": [
+    "ZUV-2"
+   ]
+  },
+  {
+   "name": "Trends früh erkennen",
+   "text": "Die KI entdeckt in Suchanfragen und sozialen Medien erste Anzeichen dafür, dass ein Thema oder Produkt bald stark gefragt sein wird.",
+   "cases": [
+    [
+     "Modehandel",
+     "Der Einkauf bestellt Trendartikel, bevor die Nachfrage ihren Höhepunkt erreicht."
+    ],
+    [
+     "Produktentwicklung",
+     "Neue Bedürfnisse der Kundschaft fließen früh in die Planung ein."
+    ],
+    [
+     "Content-Planung",
+     "Die Redaktion greift Themen auf, die gerade an Fahrt gewinnen."
+    ]
+   ],
+   "aufwand": 2,
+   "daten": 1,
+   "typ": "analytisch",
+   "ethik": [
+    "ZUV-3"
+   ]
+  },
+  {
+   "name": "Szenarien durchspielen",
+   "text": "Die KI schätzt, was voraussichtlich passiert, wenn sich etwas ändert, etwa ein Preis, eine Werbeausgabe oder eine Lieferzeit. So lassen sich Entscheidungen vorher durchspielen. Fachbegriff: What-if-Simulation.",
+   "cases": [
+    [
+     "Preisänderungen",
+     "Man sieht vorab, wie sich eine Preiserhöhung auf Absatz und Gewinn auswirkt."
+    ],
+    [
+     "Standortplanung",
+     "Verschiedene Lagerstandorte werden nach Kosten und Lieferzeit verglichen."
+    ],
+    [
+     "Budgetverteilung",
+     "Das Marketing testet, welcher Kanal mit mehr Budget den meisten Ertrag bringt."
+    ]
+   ],
+   "aufwand": 3,
+   "daten": 3,
+   "typ": "analytisch",
+   "ethik": [
+    "ZUV-3"
+   ]
+  }
+ ],
+ "MUS": [
+  {
+   "name": "Betrug erkennen",
+   "text": "Die KI erkennt Vorgänge, die typischen Betrugsmustern ähneln, zum Beispiel ungewöhnliche Zahlungen oder auffällige Schadenmeldungen, und meldet sie zur Prüfung.",
+   "cases": [
+    [
+     "Kartenzahlungen",
+     "Verdächtige Zahlungen werden in Sekunden gestoppt, die Bank fragt bei der Kundschaft nach."
+    ],
+    [
+     "Versicherungsschäden",
+     "Auffällige Schadenfälle gehen an ein spezialisiertes Team."
+    ],
+    [
+     "Onlinehandel",
+     "Bestellungen mit gestohlenen Daten werden vor dem Versand erkannt."
+    ]
+   ],
+   "aufwand": 3,
+   "daten": 3,
+   "typ": "analytisch",
+   "ethik": [
+    "FAI-2",
+    "TRA-4",
+    "KON-1"
+   ]
+  },
+  {
+   "name": "Ungewöhnliches in Datenströmen finden",
+   "text": "Die KI lernt, wie „normal“ aussieht, und schlägt Alarm, wenn Messwerte, Zahlen oder Abläufe davon abweichen. Fachbegriff: Anomalieerkennung.",
+   "cases": [
+    [
+     "IT-Betrieb",
+     "Ungewöhnliche Serverlast wird gemeldet, bevor die Website ausfällt."
+    ],
+    [
+     "Energieverbrauch",
+     "Ein Gebäude mit plötzlich hohem Verbrauch deutet auf einen Defekt hin."
+    ],
+    [
+     "Buchhaltung",
+     "Ungewöhnliche Buchungen werden vor dem Monatsabschluss geprüft."
+    ]
+   ],
+   "aufwand": 2,
+   "daten": 3,
+   "typ": "analytisch",
+   "ethik": [
+    "ZUV-2"
+   ]
+  },
+  {
+   "name": "Cyberangriffe erkennen",
+   "text": "Die KI beobachtet Aktivitäten in Netzwerken und Systemen und erkennt Muster, die auf einen Angriff oder einen Einbruch hindeuten.",
+   "cases": [
+    [
+     "Phishing-Abwehr",
+     "Gefälschte E-Mails werden erkannt, auch wenn sie täuschend echt wirken."
+    ],
+    [
+     "Kontoübernahmen",
+     "Ungewöhnliche Logins, etwa aus einem fremden Land, lösen eine Zusatzprüfung aus."
+    ],
+    [
+     "Schadsoftware",
+     "Verdächtiges Verhalten auf Rechnern wird isoliert, bevor es sich ausbreitet."
+    ]
+   ],
+   "aufwand": 2,
+   "daten": 3,
+   "typ": "analytisch",
+   "ethik": [
+    "DAT-3",
+    "DAT-4"
+   ]
+  },
+  {
+   "name": "Einflussfaktoren finden",
+   "text": "Die KI untersucht viele Einflussgrößen gleichzeitig und zeigt, welche am stärksten mit einem Problem zusammenhängen. Ein Zusammenhang ist noch kein Beweis für eine Ursache.",
+   "cases": [
+    [
+     "Ausschuss in der Produktion",
+     "Man erkennt, dass Fehler vor allem bei einer bestimmten Rohstoffcharge auftreten."
+    ],
+    [
+     "Reklamationen",
+     "Häufungen bei einem Lieferanten oder Produktionstag werden sichtbar."
+    ],
+    [
+     "Kündigungen",
+     "Das Team sieht, welche Erlebnisse besonders oft vor einer Kündigung stehen."
+    ]
+   ],
+   "aufwand": 2,
+   "daten": 3,
+   "typ": "analytisch",
+   "ethik": [
+    "KON-1"
+   ]
+  },
+  {
+   "name": "Abläufe sichtbar machen",
+   "text": "Die KI liest aus Systemdaten ab, wie Prozesse tatsächlich ablaufen, wo Umwege entstehen und wo es hakt. Fachbegriff: Process Mining.",
+   "cases": [
+    [
+     "Bestellprozess",
+     "Man sieht, warum manche Bestellungen fünfmal länger brauchen als andere."
+    ],
+    [
+     "Rechnungsfreigaben",
+     "Schleifen und unnötige Freigaben werden sichtbar."
+    ],
+    [
+     "Kundenreise",
+     "Das Team erkennt, an welcher Stelle der Kauf häufig abgebrochen wird."
+    ]
+   ],
+   "aufwand": 2,
+   "daten": 3,
+   "typ": "analytisch",
+   "ethik": [
+    "DAT-4"
+   ]
+  },
+  {
+   "name": "Regelverstöße erkennen",
+   "text": "Die KI prüft Vorgänge, Dokumente oder Kommunikation darauf, ob gesetzliche oder interne Regeln eingehalten werden, und meldet mögliche Verstöße.",
+   "cases": [
+    [
+     "Lieferkette",
+     "Nachweise von Lieferanten werden auf fehlende oder abgelaufene Zertifikate geprüft."
+    ],
+    [
+     "Spesenabrechnungen",
+     "Abrechnungen, die gegen die Reiserichtlinie verstoßen, werden markiert."
+    ],
+    [
+     "Werbetexte",
+     "Marketingtexte werden vor Veröffentlichung auf unzulässige Versprechen geprüft."
+    ]
+   ],
+   "aufwand": 2,
+   "daten": 2,
+   "typ": "analytisch",
+   "ethik": [
+    "KON-1",
+    "TRA-2",
+    "DAT-4"
+   ]
+  }
+ ],
+ "EMP": [
+  {
+   "name": "Passende Produkte empfehlen",
+   "text": "Die KI schlägt Menschen Produkte, Inhalte oder Leistungen vor, die zu ihren bisherigen Interessen und zu ähnlichen Personen passen. Sie erkennt auch, was häufig zusammen gekauft wird.",
+   "cases": [
+    [
+     "Onlineshop",
+     "„Das könnte Ihnen auch gefallen“ zeigt passende Artikel."
+    ],
+    [
+     "Bundles schnüren",
+     "Häufig zusammen gekaufte Produkte und Services werden als Paket angeboten."
+    ],
+    [
+     "B2B-Vertrieb",
+     "Die Kundenbetreuung sieht, welches Zusatzprodukt für eine Firma sinnvoll ist."
+    ]
+   ],
+   "aufwand": 2,
+   "daten": 3,
+   "typ": "analytisch",
+   "ethik": [
+    "GES-3"
+   ]
+  },
+  {
+   "name": "Inhalte personalisieren",
+   "text": "Die KI stimmt Texte, Angebote oder Oberflächen auf die einzelne Person ab, etwa auf Vorwissen, Sprache oder Vorlieben.",
+   "cases": [
+    [
+     "Newsletter",
+     "Alle erhalten die Themen in der Reihenfolge, die sie am meisten interessiert."
+    ],
+    [
+     "Lernplattformen",
+     "Lernstoff passt sich dem Tempo und den Lücken der Lernenden an."
+    ],
+    [
+     "Werbeanzeigen",
+     "Das Budget fließt automatisch in die Anzeigenvarianten, die am besten ankommen."
+    ]
+   ],
+   "aufwand": 2,
+   "daten": 3,
+   "typ": "analytisch",
+   "ethik": [
+    "V-1",
+    "GES-3",
+    "DAT-1"
+   ]
+  },
+  {
+   "name": "Nächste beste Aktion vorschlagen",
+   "text": "Die KI schlägt in einer konkreten Situation vor, was als Nächstes am sinnvollsten ist, zum Beispiel welches Angebot, welche Antwort oder welcher Schritt. Fachbegriff: Next Best Action.",
+   "cases": [
+    [
+     "Kundengespräch",
+     "Während des Telefonats erscheint ein passender Lösungsvorschlag."
+    ],
+    [
+     "Forderungsmanagement",
+     "Je nach Fall wird eine Erinnerung, ein Anruf oder eine Ratenzahlung vorgeschlagen."
+    ],
+    [
+     "Vertrieb",
+     "Das CRM zeigt, welcher Kontakt heute angerufen werden sollte."
+    ]
+   ],
+   "aufwand": 3,
+   "daten": 3,
+   "typ": "analytisch",
+   "ethik": [
+    "GES-3",
+    "FAI-3"
+   ]
+  },
+  {
+   "name": "Preise dynamisch anpassen",
+   "text": "Die KI passt Preise laufend an Nachfrage, Lagerbestand, Wettbewerb und Zeitpunkt an. Preise, die auf einzelne Personen zugeschnitten sind, müssen gekennzeichnet werden.",
+   "cases": [
+    [
+     "Hotels und Reisen",
+     "Zimmerpreise folgen der erwarteten Auslastung."
+    ],
+    [
+     "Abverkauf von Frischware",
+     "Kurz vor Ablaufdatum wird automatisch rabattiert."
+    ],
+    [
+     "Onlinehandel",
+     "Preise reagieren auf Konkurrenzangebote innerhalb festgelegter Grenzen."
+    ]
+   ],
+   "aufwand": 3,
+   "daten": 3,
+   "typ": "analytisch",
+   "ethik": [
+    "FAI-3",
+    "GES-3",
+    "TRA-2"
+   ]
+  },
+  {
+   "name": "Routen und Touren planen",
+   "text": "Die KI berechnet die günstigste Reihenfolge und Strecke für viele Stopps und berücksichtigt dabei Zeitfenster, Verkehr und Kapazitäten.",
+   "cases": [
+    [
+     "Paketzustellung",
+     "Weniger Kilometer und mehr Stopps je Tour."
+    ],
+    [
+     "Servicetechniker",
+     "Einsätze werden so geplant, dass Fahrzeiten sinken und Termine halten."
+    ],
+    [
+     "Pflegedienste",
+     "Touren berücksichtigen feste Uhrzeiten und Qualifikationen der Pflegekräfte."
+    ]
+   ],
+   "aufwand": 1,
+   "daten": 2,
+   "typ": "analytisch",
+   "ethik": [
+    "GES-1"
+   ]
+  },
+  {
+   "name": "Ressourcen und Schichten einteilen",
+   "text": "Die KI verteilt Personal, Räume, Maschinen oder Budgets so, dass möglichst viele Anforderungen und Wünsche gleichzeitig erfüllt werden.",
+   "cases": [
+    [
+     "Dienstpläne",
+     "Schichten berücksichtigen Bedarf, Arbeitszeitgesetz und Wünsche der Mitarbeitenden. Der Betriebsrat ist beteiligt."
+    ],
+    [
+     "Produktionsplanung",
+     "Aufträge werden so auf Maschinen verteilt, dass Rüstzeiten sinken."
+    ],
+    [
+     "Raumbelegung",
+     "Hochschulen planen Hörsäle und Kurse ohne Überschneidungen."
+    ]
+   ],
+   "aufwand": 2,
+   "daten": 2,
+   "typ": "analytisch",
+   "ethik": [
+    "GES-1",
+    "KON-4",
+    "DAT-4"
+   ]
+  },
+  {
+   "name": "Lagerbestände optimieren",
+   "text": "Die KI berechnet, wann und wie viel nachbestellt werden sollte, damit genug vorrätig ist, ohne unnötig Kapital im Lager zu binden.",
+   "cases": [
+    [
+     "Ersatzteillager",
+     "Selten gebrauchte, aber kritische Teile sind trotzdem verfügbar."
+    ],
+    [
+     "Saisonware",
+     "Der Einkauf sieht, wann Restbestände rechtzeitig reduziert werden sollten."
+    ],
+    [
+     "Apotheken und Kliniken",
+     "Medikamente werden rechtzeitig vor Engpässen bestellt."
+    ]
+   ],
+   "aufwand": 2,
+   "daten": 3,
+   "typ": "analytisch",
+   "ethik": [
+    "ZUV-2"
+   ]
+  },
+  {
+   "name": "Komplexe Fragen durchdenken",
+   "text": "Die KI wägt bei einer schwierigen Frage mehrere Schritte, Bedingungen und Möglichkeiten ab und legt ihren Lösungsweg offen. Fachbegriff: Reasoning-Modell.",
+   "cases": [
+    [
+     "Entscheidungsvorlage",
+     "Für „kaufen, mieten oder leasen“ entstehen Varianten mit Annahmen, Vor- und Nachteilen."
+    ],
+    [
+     "Planung mit vielen Bedingungen",
+     "Ein Umzugsplan berücksichtigt Fristen, Abhängigkeiten und Engpässe."
+    ],
+    [
+     "Fehlersuche",
+     "Die KI grenzt Schritt für Schritt ein, warum ein Ablauf immer wieder hängt."
+    ]
+   ],
+   "aufwand": 1,
+   "daten": 1,
+   "typ": "generativ",
+   "ethik": [
+    "ZUV-1",
+    "KON-1"
+   ]
+  }
+ ]
 }

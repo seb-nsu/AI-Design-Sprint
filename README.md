@@ -1,105 +1,115 @@
-# AI Design Sprint: Kartendecks
+# Ansatzpunkt KI
 
-Zwei druckfertige Kartendecks auf Deutsch für Workshops nach dem AI-Design-Sprint-Vorgehen.
+Ein Karten-Set auf Deutsch, mit dem Teams im eigenen Arbeitsablauf Ansatzpunkte für KI finden, auf Risiken prüfen und so festhalten, dass jemand damit weiterarbeiten kann. Für Workshops vor Ort und online, in 90 Minuten (Denkanstoß), an einem halben oder an einem ganzen Tag (Werkstatt).
 
-| Deck | Inhalt | Druckdatei |
+Stand der Inhalte: 12/2026.
+
+| Bestandteil | Inhalt | Zum Selbstdrucken |
 |---|---|---|
-| **KI-Fähigkeitskarten** | 93 Karten, 3 Themen, 12 Kategorien | [`dist/ki-faehigkeitskarten.pdf`](dist/ki-faehigkeitskarten.pdf) |
-| **Ethik-Karten** (Ethical Risk Mitigation) | 1 Ablaufkarte, 6 Dimensionskarten, 24 Detailkarten | [`dist/ethik-karten.pdf`](dist/ethik-karten.pdf) |
-| **Workshop-Canvas** | A3-Arbeitsbogen für eine KI-Idee | [`dist/workshop-canvas.pdf`](dist/workshop-canvas.pdf) |
+| **KI-Fähigkeitskarten** | 90 Karten in 3 Themen und 12 Kategorien, dazu 18 Orientierungskarten (Titel, Anleitung, Legende, 3 Themenkarten, 12 Kategoriekarten mit Suchfrage) | [`dist/ki-faehigkeitskarten.pdf`](dist/ki-faehigkeitskarten.pdf) |
+| **Ethik-Karten** | 33 Karten: Ablaufkarte, 2 Vorab-Karten, 6 Dimensionskarten, 24 Detailkarten | [`dist/ethik-karten.pdf`](dist/ethik-karten.pdf) |
+| **Prozessbogen** | A3 quer: Ablauf heute und künftig, vier Schritte je Bogen, mit Feldern für Kartenkürzel | [`dist/prozessbogen.pdf`](dist/prozessbogen.pdf) |
+| **Übergabe-Steckbrief** | A3 quer: Idee, Nutzen und Kosten, Machbarkeit, Rollen, Ethik-Check, Risiken, Bewertung, erster Test, Übergabe | [`dist/steckbrief.pdf`](dist/steckbrief.pdf) |
+| **Moderationsleitfaden** | Ablaufpläne für drei Formate, Kernset, Online-Variante | [`docs/leitfaden.md`](docs/leitfaden.md), [`dist/leitfaden.pdf`](dist/leitfaden.pdf) |
+| **Karten-Browser** | Alle Karten in einer Datei, mit Suche und Filter, für Online-Workshops | [`dist/online/karten-browser.html`](dist/online/karten-browser.html) |
 
-Den gesamten Text zum Lesen und Durchsuchen gibt es im [Katalog](docs/katalog.md).
+Den gesamten Text zum Lesen und Durchsuchen gibt es im [Katalog](docs/katalog.md). Was sich gegenüber dem ersten Stand mit 93 Karten geändert hat, steht in [`docs/aenderungen.md`](docs/aenderungen.md), einschließlich der Zuordnung alter zu neuen Kartenkürzeln.
+
+## So läuft ein Workshop
+
+1. **Ablauf aufschreiben:** Das Team hält seinen heutigen Ablauf Schritt für Schritt auf dem Prozessbogen fest.
+2. **Kategorien wählen:** Die zwölf Kategoriekarten tragen je eine Suchfrage. Das Team wählt die Kategorien, die zu seinen Engstellen passen.
+3. **Karten zuordnen:** Passende Fähigkeitskarten werden an die Schritte gelegt, ihr Kürzel (zum Beispiel NLP-04) kommt auf den Bogen.
+4. **Prüfen:** Ethik-Check in drei Schritten, rund 40 Minuten.
+5. **Festhalten:** Der Steckbrief fasst die Idee zusammen, mit erstem Test und Übergabe.
+
+Die genauen Zeiten für alle Formate stehen im [Moderationsleitfaden](docs/leitfaden.md).
 
 ## KI-Fähigkeitskarten
 
-Jede Karte beschreibt eine zeitlose **Fähigkeit** von KI, kein bestimmtes Produkt oder Tool.
+Jede Karte beschreibt eine **Fähigkeit** von KI, kein bestimmtes Produkt.
 
-- **Vorderseite:** Name der Fähigkeit und eine kurze Erklärung in einfacher Sprache, ohne technisches Vorwissen.
-- **Rückseite:** Drei konkrete Anwendungsfälle aus dem Unternehmensalltag.
-
-Zusätzlich auf jeder Karte:
-
-- **Aufwand** (Vorderseite, 1–3 Punkte): Sofort nutzbar · Anpassung nötig · Individuelles KI-Projekt
-- **Datenbedarf** (Vorderseite, 1–3 Punkte): Keine eigenen Daten · Eigene Dokumente oder Beispiele · Große Datenbestände oder Sensordaten
-- **KI-Typ** (Vorderseite): Generativ oder Analytisch
-- **Ethik-Check** (Rückseite, bei sensiblen Fähigkeiten): bis zu 3 Ethik-Karten, die das Team bei dieser Fähigkeit prüfen sollte
-
-Die Einstufung beschreibt einen typischen Einstieg und kann je nach Unternehmen abweichen. Sie steht in [`data/meta.json`](data/meta.json).
+- **Vorderseite:** Name der Fähigkeit, kurze Erklärung ohne Vorwissen, dazu Aufwand (Sofort nutzbar, Anpassung nötig, Eigenes KI-Projekt), Daten (Keine eigenen, Eigene Beispiele, Große Bestände) und KI-Typ (Generativ oder Analytisch).
+- **Rückseite:** Drei Anwendungsfälle aus dem Unternehmensalltag und unter „Ethik-Check“ die Ethik-Karten, die bei dieser Fähigkeit besonders wichtig sind. Jede Karte hat mindestens einen Verweis.
 
 | Thema | Kategorie | Karten |
 |---|---|---|
-| **T1 · KI nimmt wahr** | CV · Bilder und Videos verstehen (Computer Vision) | 10 |
-| | AUD · Sprache und Klang verstehen (Audio & Speech) | 6 |
-| | NLP · Texte verstehen (Natural Language Processing) | 10 |
-| | DOK · Dokumente und Daten erfassen (Document AI) | 6 |
-| **T2 · KI analysiert und entscheidet** | INF · Informationen finden und ordnen | 8 |
-| | VOR · Vorhersagen treffen (Prediction) | 9 |
-| | MUS · Muster und Auffälligkeiten erkennen | 7 |
+| **T1 · KI versteht** | CV · Bilder und Videos verstehen | 11 |
+| | AUD · Sprache und Klang verstehen | 6 |
+| | NLP · Texte verstehen | 8 |
+| | DOK · Dokumente und Daten erfassen | 5 |
+| **T2 · KI analysiert und entscheidet** | INF · Informationen finden und ordnen | 9 |
+| | VOR · Vorhersagen treffen | 9 |
+| | MUS · Muster und Auffälligkeiten erkennen | 6 |
 | | EMP · Empfehlen und optimieren | 8 |
 | **T3 · KI erschafft und handelt** | TXT · Texte erzeugen | 9 |
-| | COD · Code erzeugen | 6 |
+| | COD · Software und Daten erzeugen | 5 |
 | | MED · Bilder, Audio und Video erzeugen | 7 |
-| | AGT · Aufgaben selbstständig erledigen (Agenten) | 7 |
-| | **Summe** | **93** |
+| | AGT · Aufgaben selbstständig erledigen | 7 |
+| | **Summe** | **90** |
+
+Ein **Kernset** aus 38 Karten deckt alle Kategorien ab und reicht für den Denkanstoß. Die Liste steht in `data/deck.json` unter `kernset` und im Leitfaden.
 
 ## Ethik-Karten
 
-Mit den Ethik-Karten prüft ein Team eine geplante KI-Idee auf Risiken und Fairness-Fragen.
+Der Ethik-Check läuft in drei Schritten:
 
-Dimensionen: Fairness und Diskriminierung · Transparenz und Erklärbarkeit · Datenschutz und Sicherheit · Menschliche Kontrolle und Verantwortung · Zuverlässigkeit und Qualität · Gesellschaft, Arbeit und Umwelt.
+1. **Vorab (ca. 5 Min.):** V-1 Verbotene Praktiken (Stopp-Karte) und V-2 Urheberrecht und Nutzungsrechte. Trifft V-1 zu, wird die Idee so nicht weiterverfolgt.
+2. **Grob-Check (ca. 15 Min.):** Sechs Dimensionskarten, jede mit eigenen Kriterien für Gelb und Rot: Fairness und Diskriminierung, Transparenz und Erklärbarkeit, Datenschutz und Sicherheit, Menschliche Kontrolle und Verantwortung, Zuverlässigkeit und Qualität, Gesellschaft, Arbeit und Umwelt.
+3. **Detail-Check (ca. 20 Min.):** Für jede Dimension mit Gelb oder Rot die vier Detailkarten mit Warnsignalen und Gegenmaßnahmen.
 
-Das Deck funktioniert als **Trichter in zwei Stufen**:
+Regel: Rot ohne Maßnahme und ohne zuständige Person geht nicht in die Bewertung.
 
-1. **Grob-Check (ca. 5 Min.):** Mit den 6 Dimensionskarten (oder dem Ablaufbogen auf Seite 1 des PDFs) bewertet das Team jede Dimension mit einer Ampel: Grün = kein Thema, Gelb = beobachten, Rot = vor dem Start klären.
-2. **Detail-Check (ca. 10 Min.):** Nur für Dimensionen mit Gelb oder Rot werden die 4 Detailkarten gezogen. Vorderseite: Risiko und Leitfrage. Rückseite: Warnsignale und Gegenmaßnahmen. Für jedes relevante Risiko eine Maßnahme und eine verantwortliche Person festhalten.
-
-## Workshop-Canvas
-
-Ein A3-Bogen (quer), der eine KI-Idee von Anfang bis Ende abbildet: Prozess und Problem → gewählte Fähigkeitskarten → KI-Idee in einem Satz → Nutzen → Machbarkeit (Aufwand, Daten) → Ethik-Ampel → Risiken und Gegenmaßnahmen → offene Fragen → Bewertung (Nutzen/Aufwand) → nächste Schritte.
+Die rechtlichen Hinweise auf den Karten geben den Stand 12/2026 wieder und ersetzen keine Rechtsberatung. Eine juristische Prüfung der Karten steht noch aus.
 
 ## Drucken
 
-- A4, Skalierung 100 % (tatsächliche Größe), **beidseitig, Bindung an der langen Kante**.
-- 9 Karten pro Blatt im Spielkartenformat 63 × 88 mm; an den gestrichelten Linien schneiden.
-- Auf jede Seite mit Vorderseiten folgt die Seite mit den passenden, gespiegelt angeordneten Rückseiten.
-- Tipp: 200 g/m² Papier oder Karton, danach mit Schneidemaschine zuschneiden.
+Alle Karten haben das Format **A6 hoch (105 × 148 mm)**.
 
-## An eine Druckerei geben
+**Selbst drucken:** Die PDFs in `dist/` auf A4 mit Skalierung 100 %, beidseitig, Wenden an der langen Kante. Jedes Blatt einmal längs und einmal quer in der Mitte schneiden, das ergibt vier Karten. Empfohlen ist Karton mit 200 bis 300 g/m². Prozessbogen und Steckbrief auf A3 quer.
 
-In [`dist/druck/`](dist/druck) liegen druckfertige Daten mit Beschreibung für die Druckerei ([`Druckauftrag.md`](dist/druck/Druckauftrag.md)):
+**Druckerei oder Copyshop:** In [`dist/druck/`](dist/druck) liegen die Druckdaten mit einer Beschreibung für die Druckerei ([`Druckauftrag.md`](dist/druck/Druckauftrag.md)):
 
-- Jede Karte als eigene Seite, Vorder- und Rückseite im Wechsel
-- Endformat 63 × 88 mm, Datenformat 69 × 94 mm (3 mm Beschnitt), TrimBox/BleedBox gesetzt
-- CMYK, Schriften in Pfaden, keine Bilder
-- Canvas als A3 quer mit 3 mm Beschnitt
-- **Variante A6** (105 × 148 mm, ca. 1,7-fache Schrift) in `dist/druck/A6/`: Einzelkarten für die Druckerei und A3-Bögen mit 4 Karten und Schnittmarken für den Copyshop
+- Einzelseiten je Karte mit 3 mm Beschnitt, Vorder- und Rückseite im Wechsel, TrimBox und BleedBox gesetzt
+- A3-Bögen mit vier Karten und Schnittmarken für den Copyshop
+- Prozessbogen und Steckbrief in A3
+- CMYK, Text und Grautöne in reinem Schwarz (nur K), Schriften in Pfaden
 
-Für **MakePlayingCards** (Format 4" × 6", 101,6 × 152,4 mm) erzeugt `node scripts/build.mjs --mpc` je Kartenseite ein PNG mit 1272 × 1872 px (300 dpi, 1/8" Beschnitt) in `dist/druck/makeplayingcards-4x6/` (nicht im Repo, wird lokal erzeugt).
+## Online-Workshops
 
-Neu erzeugen mit `node scripts/build.mjs --druck` (benötigt Playwright, Ghostscript und Python mit `pypdf`).
+- [`dist/online/karten-browser.html`](dist/online/karten-browser.html) herunterladen und im Browser öffnen. Die Datei läuft ohne Internet. Suche, Filter nach Kategorie und Kernset, ein Klick dreht die Karte um.
+- `node scripts/build.mjs --online` erzeugt in `dist/online/karten/` jede Kartenseite als Bild (840 × 1184 Pixel, nach Kürzel benannt) und in `dist/online/boegen/` Prozessbogen und Steckbrief als Bild für das Online-Whiteboard. Diese Bilder liegen nicht im Repository.
+- Der Online-Ablauf mit Zeiten steht im Leitfaden unter „Online-Variante“.
 
-## Inhalte ändern
+## Daten ändern und neu bauen
 
-Alle Texte liegen als JSON in [`data/`](data):
+Alle Texte stehen in `data/`. Die Dateien in `dist/` und `docs/katalog.md` sowie `docs/leitfaden.md` werden daraus erzeugt und nicht von Hand bearbeitet.
+
+| Datei | Inhalt |
+|---|---|
+| `data/deck.json` | Name, Stand, Formate, Legende, Themen, Kategorien mit Suchfrage, Kernset |
+| `data/cards/*.json` | Fähigkeitskarten je Thema: Name, Text, drei Anwendungsfälle, Aufwand, Daten, KI-Typ, Ethik-Verweise |
+| `data/ethics.json` | Ablauf, Ampel, Vorab-Karten, Dimensionen mit Kriterien, Detailkarten |
+| `data/leitfaden.md` | Moderationsleitfaden (Quelle) |
+
+Die Kürzel der Fähigkeitskarten ergeben sich aus Kategorie und Reihenfolge in der Datei. Wer eine Karte einfügt oder entfernt, verschiebt die Kürzel der folgenden Karten in dieser Kategorie.
 
 ```
-data/
-  deck.json                 Themen, Kategorien, Farben
-  cards/t1-wahrnehmen.json  Karten für Thema 1
-  cards/t2-analysieren.json Karten für Thema 2
-  cards/t3-erschaffen.json  Karten für Thema 3
-  meta.json                 Aufwand, Datenbedarf, KI-Typ, Ethik-Verweise je Karte
-  ethics.json               Ethik-Karten und Dimensionen
+npm install
+node scripts/build.mjs            # HTML, Katalog, Leitfaden
+node scripts/build.mjs --check    # prüft, ob jeder Text auf seine Karte passt
+node scripts/build.mjs --pdf      # PDFs zum Selbstdrucken
+node scripts/build.mjs --druck    # Druckdaten (benötigt Ghostscript und Python mit pypdf)
+node scripts/build.mjs --online   # Einzelbilder für Online-Whiteboards
 ```
 
-Danach neu erzeugen:
+Das Bauskript bricht ab, wenn ein Text nicht auf seine Karte passt, eine Fähigkeitskarte keinen Ethik-Verweis hat oder ein Verweis ins Leere zeigt.
 
-```bash
-npm install          # einmalig, für PDF-Erzeugung (Playwright)
-npm run build        # HTML + Katalog
-npm run check        # prüft, ob Text auf allen Karten Platz hat
-npm run pdf          # zusätzlich PDFs
-npm run druck        # Druckerei-Daten in dist/druck/
-```
+PDF/X-3 mit dem Farbprofil der Druckerei: `DRUCK_ICC=/pfad/zum/profil.icc node scripts/build.mjs --druck`. Ohne diese Angabe entstehen CMYK-PDFs ohne eingebettetes Ausgabeprofil.
 
-Die Inhalte sind eigenständig formuliert und lehnen sich nur in der Struktur (Themen, Kategorien, Vorder-/Rückseite) an das AI-Design-Sprint-Vorgehen an.
+## Noch offen
+
+- Pilot-Workshop mit Copyshop-Ausdrucken vor dem Auflagendruck
+- Juristische Gegenprüfung der Rechtsaussagen auf den Karten
+- Markenrecherche für den Namen im Register
+- Preflight und Probedruck in der Druckerei

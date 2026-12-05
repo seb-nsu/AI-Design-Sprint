@@ -1,0 +1,748 @@
+{
+ "CV": [
+  {
+   "name": "Objekte erkennen",
+   "text": "Die KI findet in einem Bild oder Video bestimmte Dinge, etwa Personen, Fahrzeuge oder Produkte, und markiert, wo sie sich befinden.",
+   "cases": [
+    [
+     "Regalkontrolle im Handel",
+     "Kameras melden leere Regalplätze, bevor die Kundschaft vor einer Lücke steht."
+    ],
+    [
+     "Sicherheit auf der Baustelle",
+     "Die KI erkennt, ob Personen im Gefahrenbereich einen Helm tragen."
+    ],
+    [
+     "Inventur im Lager",
+     "Eine Drohne zählt Paletten in Hochregalen, statt dass jemand mit der Liste durchgeht."
+    ]
+   ],
+   "aufwand": 2,
+   "daten": 2,
+   "typ": "analytisch",
+   "ethik": [
+    "DAT-4"
+   ]
+  },
+  {
+   "name": "Bilder einordnen",
+   "text": "Die KI ordnet ein ganzes Bild einer Gruppe zu, zum Beispiel „Rechnung“, „Schadenfoto“ oder „Ausweis“, und vergibt auf Wunsch Schlagworte. So lassen sich große Bildmengen automatisch sortieren.",
+   "cases": [
+    [
+     "Posteingang sortieren",
+     "Hochgeladene Fotos und Scans landen automatisch im richtigen Vorgang."
+    ],
+    [
+     "Mediathek",
+     "Fotos und Videos im Marketing bekommen Schlagworte zu Motiv und Stimmung."
+    ],
+    [
+     "Schadenmeldungen vorprüfen",
+     "Die Versicherung erkennt, ob ein Foto einen Wasser-, Glas- oder Blechschaden zeigt."
+    ]
+   ],
+   "aufwand": 2,
+   "daten": 2,
+   "typ": "analytisch",
+   "ethik": [
+    "DAT-1"
+   ]
+  },
+  {
+   "name": "Qualitätsmängel sehen",
+   "text": "Die KI vergleicht Bilder von Bauteilen oder Produkten mit dem Sollzustand und entdeckt Kratzer, Risse oder Fehlstellen, oft schneller und gleichmäßiger als das menschliche Auge.",
+   "cases": [
+    [
+     "Endkontrolle in der Fertigung",
+     "Jedes Teil wird am Band fotografiert und fehlerhafte Stücke werden ausgeschleust."
+    ],
+    [
+     "Schweißnähte prüfen",
+     "Die KI markiert verdächtige Nähte für eine genauere Prüfung."
+    ],
+    [
+     "Lebensmittel sortieren",
+     "Beschädigtes oder unreifes Obst wird vor dem Verpacken aussortiert."
+    ]
+   ],
+   "aufwand": 3,
+   "daten": 3,
+   "typ": "analytisch",
+   "ethik": [
+    "ZUV-3"
+   ]
+  },
+  {
+   "name": "Gesichter erkennen und vergleichen",
+   "text": "Die KI erkennt Gesichter auf Bildern und vergleicht zwei Gesichter, um zu prüfen, ob es dieselbe Person ist. Rechtlich besonders heikel: nur mit Einwilligung und mit einem Weg ohne Gesichtserkennung.",
+   "cases": [
+    [
+     "Online-Identitätsprüfung",
+     "Beim Kontoeröffnen wird das Selfie mit dem Ausweisfoto abgeglichen."
+    ],
+    [
+     "Zutritt zu Sicherheitsbereichen",
+     "Mitarbeitende öffnen Türen per Gesicht. Wer das nicht möchte, nutzt weiter die Karte."
+    ],
+    [
+     "Fotos anonymisieren",
+     "Gesichter in Bildern für Berichte werden automatisch unkenntlich gemacht."
+    ]
+   ],
+   "aufwand": 2,
+   "daten": 2,
+   "typ": "analytisch",
+   "ethik": [
+    "V-1",
+    "DAT-4",
+    "KON-4",
+    "FAI-2"
+   ]
+  },
+  {
+   "name": "Text in Bildern lesen",
+   "text": "Die KI liest gedruckte und handgeschriebene Schrift aus Fotos und Scans, auch alte Schriftarten, und macht daraus durchsuchbaren Text, der sich weiterbearbeiten lässt. Fachbegriff: OCR.",
+   "cases": [
+    [
+     "Zählerstände erfassen",
+     "Wer den Stromzähler fotografiert, muss den Wert nicht mehr eintippen."
+    ],
+    [
+     "Typenschilder ablesen",
+     "Im Service wird das Typenschild fotografiert, Modell und Seriennummer landen im Auftrag."
+    ],
+    [
+     "Archive erschließen",
+     "Handschriftliche Protokolle und jahrzehntealte Akten werden digital durchsuchbar."
+    ]
+   ],
+   "aufwand": 1,
+   "daten": 1,
+   "typ": "analytisch",
+   "ethik": [
+    "ZUV-3"
+   ]
+  },
+  {
+   "name": "Bewegungen und Körperhaltung erkennen",
+   "text": "Die KI erkennt in Videos, wie sich Menschen bewegen und welche Haltung sie einnehmen, etwa ob jemand sich bückt, stürzt oder eine Bewegung falsch ausführt.",
+   "cases": [
+    [
+     "Ergonomie am Arbeitsplatz",
+     "Belastende Hebebewegungen im Lager werden sichtbar und können verbessert werden."
+    ],
+    [
+     "Sturzerkennung in der Pflege",
+     "Das Pflegepersonal wird alarmiert, wenn eine Person stürzt."
+    ],
+    [
+     "Fitness- und Reha-Apps",
+     "Die App gibt Hinweise, wenn eine Übung falsch ausgeführt wird."
+    ]
+   ],
+   "aufwand": 3,
+   "daten": 2,
+   "typ": "analytisch",
+   "ethik": [
+    "DAT-4",
+    "KON-4"
+   ]
+  },
+  {
+   "name": "Bilder in Bereiche zerlegen",
+   "text": "Die KI teilt ein Bild punktgenau in Bereiche auf, zum Beispiel Straße, Gebäude, Pflanzen oder Gewebe. So lassen sich Flächen genau messen. Fachbegriff: Segmentierung.",
+   "cases": [
+    [
+     "Dachflächen für Solar bewerten",
+     "Aus Luftbildern wird die nutzbare Dachfläche berechnet."
+    ],
+    [
+     "Medizinische Bildgebung",
+     "Auffällige Bereiche in MRT-Bildern werden für das ärztliche Team vormarkiert."
+    ],
+    [
+     "Landwirtschaft",
+     "Felder werden in gesunde und gestresste Pflanzenbereiche eingeteilt."
+    ]
+   ],
+   "aufwand": 3,
+   "daten": 3,
+   "typ": "analytisch",
+   "ethik": [
+    "KON-4",
+    "ZUV-3"
+   ]
+  },
+  {
+   "name": "Objekte verfolgen und zählen",
+   "text": "Die KI verfolgt Dinge oder Personen über mehrere Videobilder hinweg und kann so zählen, wie viele vorbeikommen und welchen Weg sie nehmen.",
+   "cases": [
+    [
+     "Besucherströme messen",
+     "Ein Geschäft sieht, welche Bereiche viel und welche wenig besucht werden."
+    ],
+    [
+     "Verkehrsplanung",
+     "Die Stadt zählt Fahrräder, Autos und Menschen zu Fuß an Kreuzungen."
+    ],
+    [
+     "Warteschlangen steuern",
+     "Bei langen Schlangen wird automatisch eine weitere Kasse angefordert."
+    ]
+   ],
+   "aufwand": 2,
+   "daten": 1,
+   "typ": "analytisch",
+   "ethik": [
+    "DAT-4"
+   ]
+  },
+  {
+   "name": "Räume und Tiefe erfassen",
+   "text": "Die KI schätzt aus Kamerabildern ab, wie weit Dinge entfernt sind, und erzeugt daraus ein räumliches Modell. So entsteht ein digitales Abbild von Räumen oder Gegenständen.",
+   "cases": [
+    [
+     "Aufmaß per Smartphone",
+     "Handwerksbetriebe vermessen Räume per Video statt mit dem Zollstock."
+    ],
+    [
+     "Baufortschritt prüfen",
+     "Die Bauleitung vergleicht den Stand auf der Baustelle mit dem Plan."
+    ],
+    [
+     "Möbel virtuell platzieren",
+     "Auf dem Handy ist zu sehen, wie das Sofa im eigenen Wohnzimmer wirkt."
+    ]
+   ],
+   "aufwand": 2,
+   "daten": 1,
+   "typ": "analytisch",
+   "ethik": [
+    "ZUV-3"
+   ]
+  },
+  {
+   "name": "Bildinhalte beschreiben",
+   "text": "Die KI schaut sich ein Bild an und beschreibt in ganzen Sätzen, was darauf zu sehen ist. Man kann ihr auch Fragen zum Bild stellen.",
+   "cases": [
+    [
+     "Barrierefreie Websites",
+     "Für jedes Produktbild entsteht ein Alternativtext für Screenreader."
+    ],
+    [
+     "Bildarchive durchsuchbar machen",
+     "Tausende Fotos bekommen automatisch Beschreibungen und Schlagworte."
+    ],
+    [
+     "Fehlermeldungen mit Foto",
+     "Der Service versteht, was auf dem Foto eines defekten Geräts zu sehen ist."
+    ]
+   ],
+   "aufwand": 1,
+   "daten": 1,
+   "typ": "generativ",
+   "ethik": [
+    "ZUV-1"
+   ]
+  },
+  {
+   "name": "Videos verstehen und durchsuchen",
+   "text": "Die KI wertet ganze Videos aus: Sie fasst zusammen, was passiert, findet bestimmte Szenen und beantwortet Fragen zum Inhalt.",
+   "cases": [
+    [
+     "Schulungsvideos",
+     "Aus einer Aufzeichnung entstehen Kapitel, Zusammenfassung und Stichwortliste."
+    ],
+    [
+     "Montage und Wartung",
+     "Aus einem Video vom Arbeitsablauf wird eine bebilderte Anleitung."
+    ],
+    [
+     "Medienarchiv",
+     "Die Redaktion findet in vielen Stunden Material die Stelle, an der ein Thema vorkommt."
+    ]
+   ],
+   "aufwand": 1,
+   "daten": 1,
+   "typ": "generativ",
+   "ethik": [
+    "ZUV-1",
+    "DAT-1"
+   ]
+  }
+ ],
+ "AUD": [
+  {
+   "name": "Gesprochenes verschriftlichen",
+   "text": "Die KI hört Sprache und schreibt sie als Text mit, meist auch bei mehreren Personen. Starke Dialekte und Lärm senken die Qualität. Fachbegriff: Speech-to-Text.",
+   "cases": [
+    [
+     "Meeting-Protokolle",
+     "Mit Einverständnis aller werden Besprechungen mitgeschrieben und sind danach durchsuchbar."
+    ],
+    [
+     "Befunde diktieren",
+     "Das ärztliche Team spricht den Befund, der Text erscheint direkt in der Akte."
+    ],
+    [
+     "Untertitel für Videos",
+     "Schulungsvideos bekommen automatisch Untertitel."
+    ]
+   ],
+   "aufwand": 1,
+   "daten": 1,
+   "typ": "analytisch",
+   "ethik": [
+    "DAT-1"
+   ]
+  },
+  {
+   "name": "Stimmen unterscheiden",
+   "text": "Die KI erkennt in einer Aufnahme, wann eine andere Person spricht, und trennt die Stimmen sauber voneinander. Die Namen ordnet ein Mensch zu.",
+   "cases": [
+    [
+     "Gesprächsprotokolle zuordnen",
+     "Im Protokoll steht, wer welche Aussage gemacht hat."
+    ],
+    [
+     "Redeanteile sichtbar machen",
+     "Ein Team sieht nach dem Workshop, wie sich die Redezeit verteilt hat."
+    ],
+    [
+     "Interview-Auswertung",
+     "Forschungsinterviews werden sauber nach Fragenden und Befragten getrennt."
+    ]
+   ],
+   "aufwand": 1,
+   "daten": 1,
+   "typ": "analytisch",
+   "ethik": [
+    "DAT-1",
+    "DAT-4"
+   ]
+  },
+  {
+   "name": "Stimmung in der Stimme erkennen",
+   "text": "Die KI achtet auf Tonfall, Tempo und Lautstärke und schätzt daraus ab, ob jemand ruhig, gestresst oder verärgert klingt. Bei Beschäftigten und in der Bildung in der EU verboten, bei Kundschaft nur mit Information der Betroffenen.",
+   "cases": [
+    [
+     "Eskalationen an der Hotline",
+     "Klingt jemand am Telefon hörbar verärgert, übernimmt eine erfahrene Person aus dem Team."
+    ],
+    [
+     "Gesprächsverläufe verbessern",
+     "Über viele Anrufe hinweg zeigt sich, welche Gesprächsphasen oft zu Frust führen."
+    ],
+    [
+     "Freiwilliges Training",
+     "Wer möchte, übt Verkaufsgespräche mit einer App. Der Arbeitgeber sieht nichts davon."
+    ]
+   ],
+   "aufwand": 2,
+   "daten": 2,
+   "typ": "analytisch",
+   "ethik": [
+    "V-1",
+    "DAT-4",
+    "KON-4"
+   ]
+  },
+  {
+   "name": "Geräusche erkennen",
+   "text": "Die KI erkennt bestimmte Geräusche wie Glasbruch, Alarme oder das Klopfen einer Maschine und kann daraus Rückschlüsse ziehen.",
+   "cases": [
+    [
+     "Maschinen abhören",
+     "Ungewöhnliche Lagergeräusche verraten einen Schaden, bevor die Maschine ausfällt."
+    ],
+    [
+     "Gebäudesicherheit",
+     "Glasbruch oder Hilferufe lösen einen Alarm aus."
+    ],
+    [
+     "Lärmmessung in Städten",
+     "Die Stadt erkennt, ob Lärm von Verkehr, Baustellen oder Veranstaltungen stammt."
+    ]
+   ],
+   "aufwand": 3,
+   "daten": 3,
+   "typ": "analytisch",
+   "ethik": [
+    "ZUV-3"
+   ]
+  },
+  {
+   "name": "Sprachbefehle verstehen",
+   "text": "Die KI versteht gesprochene Anweisungen und setzt sie in Aktionen um. Man kann Geräte und Software steuern, ohne die Hände zu benutzen.",
+   "cases": [
+    [
+     "Freihändig im Lager",
+     "Beim Kommissionieren werden Entnahmen per Stimme bestätigt, die Hände bleiben frei."
+    ],
+    [
+     "Service-Hotline",
+     "Anrufende sagen ihr Anliegen, statt sich durch Tastenmenüs zu drücken."
+    ],
+    [
+     "Wartung vor Ort",
+     "Schaltpläne erscheinen per Sprachbefehl auf dem Tablet."
+    ]
+   ],
+   "aufwand": 2,
+   "daten": 1,
+   "typ": "analytisch",
+   "ethik": [
+    "FAI-2",
+    "FAI-4"
+   ]
+  },
+  {
+   "name": "Live dolmetschen",
+   "text": "Die KI übersetzt Gesprochenes fast in Echtzeit in eine andere Sprache, als Text oder wieder als Sprache. Bei wichtigen Gesprächen sollte ein Mensch gegenprüfen.",
+   "cases": [
+    [
+     "Internationale Meetings",
+     "Alle Teilnehmenden lesen Untertitel in ihrer eigenen Sprache mit."
+    ],
+    [
+     "Behördengespräche",
+     "Mitarbeitende verständigen sich mit Menschen ohne gemeinsame Sprache."
+    ],
+    [
+     "Kundenservice",
+     "Ein deutsches Team betreut Anrufe aus mehreren Ländern."
+    ]
+   ],
+   "aufwand": 1,
+   "daten": 1,
+   "typ": "generativ",
+   "ethik": [
+    "ZUV-1",
+    "KON-1"
+   ]
+  }
+ ],
+ "NLP": [
+  {
+   "name": "Texte einordnen",
+   "text": "Die KI liest einen Text, erkennt das Anliegen dahinter und ordnet ihn einem Thema zu, etwa „Reklamation“, „Kündigung“ oder „Adresse ändern“. Auf Wunsch vergibt sie auch Schlagworte.",
+   "cases": [
+    [
+     "E-Mails verteilen",
+     "Eingehende Mails landen direkt im zuständigen Team."
+    ],
+    [
+     "Tickets priorisieren",
+     "Dringende Störungsmeldungen werden vor allgemeinen Fragen bearbeitet."
+    ],
+    [
+     "Anliegen im Chat erkennen",
+     "Aus „Ich bin umgezogen“ wird der Ablauf „Adresse ändern“ gestartet."
+    ]
+   ],
+   "aufwand": 2,
+   "daten": 2,
+   "typ": "analytisch",
+   "ethik": [
+    "ZUV-3"
+   ]
+  },
+  {
+   "name": "Stimmung und Meinung erkennen",
+   "text": "Die KI erkennt, ob ein Text positiv, negativ oder neutral gemeint ist, und auf welchen Aspekt sich die Meinung bezieht, etwa Preis, Lieferung oder Qualität. Fachbegriff: Sentiment-Analyse.",
+   "cases": [
+    [
+     "Produktbewertungen auswerten",
+     "Das Produktteam sieht, was an einem Artikel besonders stört."
+    ],
+    [
+     "Befragungen im Unternehmen",
+     "Freitextantworten werden nach Themen und Stimmung zusammengefasst, nie für einzelne Personen und erst ab einer Mindestgruppengröße."
+    ],
+    [
+     "Markenwahrnehmung beobachten",
+     "Die Kommunikation erkennt früh, wenn die Stimmung in sozialen Medien kippt."
+    ]
+   ],
+   "aufwand": 1,
+   "daten": 1,
+   "typ": "analytisch",
+   "ethik": [
+    "DAT-4",
+    "DAT-1"
+   ]
+  },
+  {
+   "name": "Angaben aus Texten herausziehen",
+   "text": "Die KI findet in einem Text wichtige Angaben wie Personen, Firmen, Orte, Beträge oder Termine und legt sie strukturiert ab.",
+   "cases": [
+    [
+     "Verträge auswerten",
+     "Laufzeiten, Kündigungsfristen und Vertragspartner werden in eine Übersicht übernommen."
+    ],
+    [
+     "Bestellungen per E-Mail",
+     "Artikel, Mengen und Liefertermin werden aus der Mail in den Auftrag übernommen."
+    ],
+    [
+     "Bewerbungen sichten",
+     "Qualifikationen und Stationen werden aus Lebensläufen in ein einheitliches Format gebracht."
+    ]
+   ],
+   "aufwand": 2,
+   "daten": 2,
+   "typ": "analytisch",
+   "ethik": [
+    "KON-4",
+    "FAI-3",
+    "FAI-1"
+   ]
+  },
+  {
+   "name": "Texte zusammenfassen",
+   "text": "Die KI liest lange Texte und schreibt eine kurze Zusammenfassung mit den wichtigsten Punkten, auf Wunsch in einer bestimmten Länge oder für eine bestimmte Zielgruppe.",
+   "cases": [
+    [
+     "Berichte für die Geschäftsleitung",
+     "Aus 40 Seiten wird eine Seite mit den Kernaussagen."
+    ],
+    [
+     "Lange E-Mail-Verläufe",
+     "Wer neu in ein Projekt kommt, erhält den bisherigen Stand in fünf Sätzen."
+    ],
+    [
+     "Studien und Gutachten",
+     "Aus einem langen Gutachten entstehen die Kernaussagen mit Seitenangabe."
+    ]
+   ],
+   "aufwand": 1,
+   "daten": 1,
+   "typ": "generativ",
+   "ethik": [
+    "ZUV-1"
+   ]
+  },
+  {
+   "name": "Texte übersetzen",
+   "text": "Die KI überträgt Texte in eine andere Sprache und achtet dabei auf Zusammenhang und Tonfall, nicht nur auf einzelne Wörter.",
+   "cases": [
+    [
+     "Produkttexte für neue Märkte",
+     "Ein Onlineshop erscheint in kurzer Zeit in mehreren Sprachen."
+    ],
+    [
+     "Interne Kommunikation",
+     "Mitteilungen erreichen alle Standorte in deren Landessprache."
+    ],
+    [
+     "Technische Dokumentation",
+     "Handbücher werden vorübersetzt und von Fachleuten nur noch geprüft."
+    ]
+   ],
+   "aufwand": 1,
+   "daten": 1,
+   "typ": "generativ",
+   "ethik": [
+    "ZUV-1"
+   ]
+  },
+  {
+   "name": "Texte vergleichen",
+   "text": "Die KI erkennt, ob zwei Texte inhaltlich dasselbe sagen oder wo sie sich unterscheiden, auch wenn sie unterschiedlich formuliert sind.",
+   "cases": [
+    [
+     "Vertragsversionen abgleichen",
+     "Die Rechtsabteilung sieht, welche Klauseln die Gegenseite inhaltlich verändert hat."
+    ],
+    [
+     "Doppelte Tickets finden",
+     "Mehrere Meldungen zum selben Problem werden zusammengeführt."
+    ],
+    [
+     "Plagiate prüfen",
+     "Eingereichte Texte werden mit bekannten Quellen verglichen. Den Treffer bewertet ein Mensch."
+    ]
+   ],
+   "aufwand": 1,
+   "daten": 2,
+   "typ": "analytisch",
+   "ethik": [
+    "KON-1",
+    "TRA-4"
+   ]
+  },
+  {
+   "name": "Sprache vereinfachen",
+   "text": "Die KI formuliert schwierige Texte so um, dass sie leichter zu verstehen sind, etwa ohne Fachjargon. „Leichte Sprache“ folgt festen Regeln und braucht eine Prüfung durch die Zielgruppe.",
+   "cases": [
+    [
+     "Behördenbriefe",
+     "Bescheide werden zusätzlich in leicht verständlicher Sprache verschickt."
+    ],
+    [
+     "Versicherungsbedingungen",
+     "Versicherte erhalten eine verständliche Erklärung, was ihr Tarif abdeckt."
+    ],
+    [
+     "Fachwissen für alle",
+     "Technische Änderungen werden für Vertrieb und Service verständlich erklärt."
+    ]
+   ],
+   "aufwand": 1,
+   "daten": 1,
+   "typ": "generativ",
+   "ethik": [
+    "ZUV-1"
+   ]
+  },
+  {
+   "name": "Sensible Inhalte erkennen",
+   "text": "Die KI findet in Texten Inhalte, die besonderen Schutz brauchen oder nicht veröffentlicht werden sollen, etwa personenbezogene Daten, Beleidigungen oder Geschäftsgeheimnisse.",
+   "cases": [
+    [
+     "Dokumente schwärzen",
+     "Namen und Adressen werden vor der Weitergabe automatisch unkenntlich gemacht."
+    ],
+    [
+     "Community moderieren",
+     "Hasskommentare im Kundenforum werden zur Prüfung zurückgehalten."
+    ],
+    [
+     "Datenabfluss verhindern",
+     "Die KI warnt, bevor vertrauliche Inhalte nach außen gemailt werden."
+    ]
+   ],
+   "aufwand": 2,
+   "daten": 2,
+   "typ": "analytisch",
+   "ethik": [
+    "FAI-2",
+    "TRA-4",
+    "DAT-4"
+   ]
+  }
+ ],
+ "DOK": [
+  {
+   "name": "Formulare automatisch auslesen",
+   "text": "Die KI erkennt den Aufbau eines Formulars und überträgt die eingetragenen Werte in die richtigen Felder eines Systems, auch wenn jedes Formular etwas anders aussieht.",
+   "cases": [
+    [
+     "Rechnungseingang",
+     "Rechnungsnummer, Betrag und Lieferant landen direkt in der Buchhaltung."
+    ],
+    [
+     "Lieferscheine",
+     "Wareneingänge werden ohne Abtippen gebucht."
+    ],
+    [
+     "Anträge bearbeiten",
+     "Kreditanträge werden vorab vollständig erfasst."
+    ]
+   ],
+   "aufwand": 2,
+   "daten": 2,
+   "typ": "analytisch",
+   "ethik": [
+    "KON-1"
+   ]
+  },
+  {
+   "name": "Tabellen aus Dokumenten holen",
+   "text": "Die KI erkennt Tabellen in PDFs, Scans oder Bildern und überführt sie in eine saubere Tabelle, mit der man weiterrechnen kann.",
+   "cases": [
+    [
+     "Geschäftsberichte analysieren",
+     "Kennzahlen vieler Unternehmen werden vergleichbar gemacht."
+    ],
+    [
+     "Preislisten von Lieferanten",
+     "PDF-Preislisten fließen direkt in den Einkaufsvergleich."
+    ],
+    [
+     "Laborberichte",
+     "Messwerte aus Prüfberichten werden automatisch ausgewertet."
+    ]
+   ],
+   "aufwand": 1,
+   "daten": 2,
+   "typ": "analytisch",
+   "ethik": [
+    "ZUV-3"
+   ]
+  },
+  {
+   "name": "Dokumente auf Vollständigkeit prüfen",
+   "text": "Die KI prüft, ob in einem Dokument oder einer Unterlagensammlung alles Nötige vorhanden ist, etwa Unterschriften, Pflichtangaben oder Anlagen.",
+   "cases": [
+    [
+     "Kreditunterlagen",
+     "Fehlende Gehaltsnachweise werden sofort nachgefordert."
+    ],
+    [
+     "Bauanträge",
+     "Das Amt sieht vorab, ob alle Pläne und Nachweise vorliegen."
+    ],
+    [
+     "Onboarding neuer Mitarbeitender",
+     "Die Personalabteilung erkennt, welche Unterlagen noch fehlen."
+    ]
+   ],
+   "aufwand": 2,
+   "daten": 2,
+   "typ": "analytisch",
+   "ethik": [
+    "KON-1"
+   ]
+  },
+  {
+   "name": "Daten bereinigen und vereinheitlichen",
+   "text": "Die KI erkennt Tippfehler, doppelte Einträge und uneinheitliche Schreibweisen in Datenbeständen und bringt sie in eine einheitliche Form.",
+   "cases": [
+    [
+     "Kundenstammdaten",
+     "„Müller GmbH“ und „Mueller G.m.b.H.“ werden als dieselbe Firma erkannt."
+    ],
+    [
+     "Artikeldaten zusammenführen",
+     "Nach einer Firmenübernahme werden zwei Produktkataloge vereinheitlicht."
+    ],
+    [
+     "Adressen korrigieren",
+     "Fehlerhafte Lieferadressen werden vor dem Versand verbessert."
+    ]
+   ],
+   "aufwand": 2,
+   "daten": 3,
+   "typ": "analytisch",
+   "ethik": [
+    "DAT-1"
+   ]
+  },
+  {
+   "name": "Diagramme und Pläne verstehen",
+   "text": "Die KI liest technische Zeichnungen, Grundrisse oder Diagramme und erkennt deren Bestandteile, etwa Bauteile, Maße oder Verbindungen.",
+   "cases": [
+    [
+     "Kalkulation im Bau",
+     "Aus dem Grundriss werden Wandflächen und Materialmengen abgeschätzt."
+    ],
+    [
+     "Ersatzteile finden",
+     "Aus einer Explosionszeichnung wird das passende Teil im Katalog gefunden."
+    ],
+    [
+     "Altpläne digitalisieren",
+     "Papierpläne von Anlagen werden in digitale Modelle überführt."
+    ]
+   ],
+   "aufwand": 3,
+   "daten": 2,
+   "typ": "analytisch",
+   "ethik": [
+    "ZUV-3",
+    "KON-1"
+   ]
+  }
+ ]
+}
